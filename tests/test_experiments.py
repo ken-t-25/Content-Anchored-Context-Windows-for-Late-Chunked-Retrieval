@@ -219,3 +219,95 @@ def test_no_shared_eligible_documents_still_report_coverage(study_encoder, manif
     assert result["coverage"]["eligible_documents"] == 0
     assert result["coverage"]["excluded_documents"]["B"]["wrapped_tokens"] == 1537
     assert calls == []
+
+def test_anchored_prefix_uses_title_or_lead_without_pooling_prompt(study_encoder, manifest):
+    from latechunk.study_experiment import encode_policy
+
+    encoder, calls = study_encoder
+    data, write = manifest
+    titled = data["documents"][0] | {"title": "title " * 80, "chunks": data["documents"][0]["chunks"][1:]}
+    docs = [titled, data["documents"][2]]
+    queries = [data["queries"][0] | {"relevance": {"A:2": 2}}, data["queries"][2]]
+    dataset = prepare_native(encoder, load_native(write("anchored-prefix.json", documents=docs, queries=queries)))
+
+    encode_policy(encoder, dataset, "content_anchored", StudyConfig())
+    assert {seq for batch in calls for seq in batch} == {tuple(doc.chunked.input_ids) for doc in dataset.documents}
+
+    calls.clear()
+    vectors = encode_policy(encoder, dataset, "content_anchored", StudyConfig(anchor_prefix=True))
+    tok = encoder.tokenizer
+    prefix = [tok.convert_tokens_to_ids("title")] * 64
+    body_a, body_c = [list(doc.chunks[0].token_ids) for doc in dataset.documents]
+    wrapped_a = tok.build_inputs_with_special_tokens(prefix + body_a)
+    wrapped_c = tok.build_inputs_with_special_tokens(body_c + body_c)
+    assert {seq for batch in calls for seq in batch} == {tuple(wrapped_a), tuple(wrapped_c)}
+    expected = torch.tensor([
+        [sum(body_a) / len(body_a), 66.5, len(wrapped_a)],
+        [sum(body_c) / len(body_c), 4.5, len(wrapped_c)],
+    ])
+    torch.testing.assert_close(vectors, torch.nn.functional.normalize(expected, dim=-1))
+
+
+def test_frozen_per_policy_settings_drive_quality_and_edit_rebuilds(study_encoder, manifest, tmp_path, monkeypatch):
+    from latechunk import study_experiment
+    from scripts.pilot_anchored import _snapshots
+    from scripts.run_study_edits import run_sequence
+
+    encoder, _ = study_encoder
+    encoder.max_length = 8192
+    data, write = manifest
+    docs, queries = [data["documents"][0]], [data["queries"][0] | {"relevance": {"A:2": 2}}]
+    dataset = prepare_native(encoder, load_native(write("selected.json", documents=docs, queries=queries)))
+    config = StudyConfig(context_cap=4096, overlap=1536, batch_size=1)
+    overrides = dict.fromkeys(POLICIES, {}) | {
+        "long_late": {"context_cap": 2048, "overlap": 256},
+        "local_contextual": {"context_cap": 1024},
+        "content_anchored": {"context_cap": 1024, "anchor_k": 8, "anchor_prefix": True},
+    }
+    path = tmp_path / "selected-frozen.json"
+    write_frozen_config(path, dataset, config, {"max_length": 8192}, encoder)
+    frozen = read_frozen_config(path)
+    frozen["policy_configs"] = overrides
+    path.write_text(json.dumps(frozen), encoding="utf-8")
+    assert read_frozen_config(path) == frozen
+
+    configs = study_experiment.resolve_policy_configs(config, overrides)
+    with pytest.raises(ValueError, match="all seven"):
+        study_experiment.resolve_policy_configs(config, {"late": {}})
+    with pytest.raises(ValueError, match="frozen settings for policy late"):
+        study_experiment.resolve_policy_configs(config, overrides | {"late": {"anchor_prefix": True}})
+    observed = {}
+    original = study_experiment.encode_policy
+
+    def record(encoder, dataset, method, effective):
+        observed[method] = effective
+        return original(encoder, dataset, method, effective)
+
+    monkeypatch.setattr(study_experiment, "encode_policy", record)
+    result = run_quality(encoder, dataset, config, policy_configs=overrides)
+    assert observed == configs
+    assert result["config"]["policy_configs"]["long_late"]["overlap"] == 256
+    assert result["config"]["policy_configs"]["content_anchored"]["anchor_prefix"] is True
+
+    doc = dataset.documents[0]
+    sequence = _snapshots(encoder.tokenizer, doc.chunks, 1)
+    events = run_sequence(encoder, doc, sequence, configs)["events"]
+    assert events["title_prefix"]["content_anchored"]["rewritten_vectors"] == len(doc.chunks)
+    assert events["title_prefix"]["content_anchored"]["max_rebuild_error"] == 0
+    assert events["title_prefix"]["long_late"]["encoder_calls"] == 0
+    assert events["noop_title"]["content_anchored"]["encoder_calls"] == 0
+
+
+@pytest.mark.parametrize("block_size", [1, 2, 4, 8192])
+def test_tiled_native_rank_matches_dense_stable_order_across_blocks(block_size):
+    from latechunk.study_experiment import _rank
+
+    ids = ["A:10", "A:2", "A:3", "A:4", "B:0", "B:1", "C:0"]
+    dataset = SimpleNamespace(
+        level="chunk", documents=[SimpleNamespace(chunks=[SimpleNamespace(chunk_id=key) for key in ids])],
+    )
+    chunks = torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.0, 2.0], [1.0, 0.0]])
+    queries = torch.tensor([[1.0, 0.0], [0.0, 1.0], [0.0, 0.0]])
+    indices = torch.argsort(queries @ chunks.T, stable=True, descending=True)[:, :3]
+    expected = [[ids[index] for index in row] for row in indices.tolist()]
+    assert _rank(queries, chunks, dataset, 3, candidate_block_size=block_size) == expected

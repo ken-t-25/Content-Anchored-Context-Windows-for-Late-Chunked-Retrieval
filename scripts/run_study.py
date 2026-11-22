@@ -24,7 +24,7 @@ from latechunk.study_experiment import (
 )
 
 DEFAULT_MODEL = "jinaai/jina-embeddings-v2-small-en"
-STUDY_OVERRIDES = ("context_cap", "overlap", "anchor_k", "local_radius", "batch_size", "query_batch_size")
+STUDY_OVERRIDES = ("context_cap", "overlap", "anchor_k", "anchor_prefix", "local_radius", "batch_size", "query_batch_size")
 ENCODER_OVERRIDES = ("model", "model_revision", "tokenizer_revision", "max_length")
 
 
@@ -48,6 +48,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--context-cap", type=int, choices=CONTEXT_CAPS)
     parser.add_argument("--overlap", type=int, help="Number of content tokens shared by adjacent Long Late windows")
     parser.add_argument("--anchor-k", type=int)
+    parser.add_argument("--anchor-prefix", action="store_true", default=None,
+                        help="Add up to 64 tokens of title or lead to Content-Anchored groups")
     parser.add_argument("--local-radius", type=int)
     parser.add_argument("--batch-size", type=int)
     parser.add_argument("--query-batch-size", type=int)
@@ -100,7 +102,8 @@ def main() -> None:
         chunk_size = 256 if args.chunk_size is None else args.chunk_size
         dataset = prepare_scifact(encoder, args.scifact, chunk_size=chunk_size, limit_docs=args.limit_docs)
     validate_phase(args.phase, dataset, frozen, encoder)
-    result = run_quality(encoder, dataset, config) | {
+    policy_configs = frozen.get("policy_configs") if frozen else None
+    result = run_quality(encoder, dataset, config, policy_configs=policy_configs) | {
         "phase": args.phase,
         "scope": "smoke" if args.smoke or args.limit_docs is not None else args.phase,
         "encoder_settings": settings,

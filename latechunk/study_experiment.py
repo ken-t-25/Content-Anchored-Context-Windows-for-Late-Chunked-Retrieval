@@ -6,7 +6,7 @@ import json
 import platform
 import random
 import subprocess
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from importlib.metadata import version
 from pathlib import Path
 from statistics import mean
@@ -26,6 +26,15 @@ CONTEXT_CAPS = (1024, 2048, 4096)
 LONG_SPECIAL_TOKENS = "wrap"
 CONFIG_SCHEMA = "latechunk.study.config.v1"
 NONINFERIORITY_MARGIN = -0.02
+POLICY_SETTING_FIELDS = {
+    "naive": (),
+    "naive_prefix": ("context_cap",),
+    "late": (),
+    "long_late": ("context_cap", "overlap"),
+    "local_contextual": ("context_cap", "local_radius"),
+    "sticky": ("context_cap",),
+    "content_anchored": ("context_cap", "anchor_k", "anchor_prefix"),
+}
 
 
 @dataclass(frozen=True)
@@ -37,15 +46,36 @@ class StudyConfig:
     batch_size: int = 16
     query_batch_size: int = 64
     k: int = 10
+    anchor_prefix: bool = False
 
-    def validate(self, max_length: int) -> None:
+    def validate(self, max_length: int, *, method: str | None = None) -> None:
         if self.context_cap not in CONTEXT_CAPS:
             raise ValueError(f"context_cap must be one of {CONTEXT_CAPS}")
         if min(self.anchor_k, self.batch_size, self.query_batch_size, self.k) < 1 or self.local_radius < 0:
             raise ValueError("Study settings require positive anchor_k, batch sizes, and k, and nonnegative local_radius")
-        from .encoding import validate_long_window
+        if not isinstance(self.anchor_prefix, bool):
+            raise ValueError("anchor_prefix must be a boolean")
+        if method is None or method == "long_late":
+            from .encoding import validate_long_window
 
-        validate_long_window(self.context_cap, self.overlap, max_length, special_tokens=LONG_SPECIAL_TOKENS)
+            validate_long_window(self.context_cap, self.overlap, max_length, special_tokens=LONG_SPECIAL_TOKENS)
+        elif self.context_cap > max_length:
+            raise ValueError(f"context_cap={self.context_cap} exceeds max_length={max_length}")
+
+
+def resolve_policy_configs(config: StudyConfig, policy_configs: dict | None = None) -> dict[str, StudyConfig]:
+    """Apply a complete set of frozen policy overrides to the common study settings."""
+    if policy_configs is None:
+        return dict.fromkeys(POLICIES, config)
+    if not isinstance(policy_configs, dict) or policy_configs.keys() != POLICY_SETTING_FIELDS.keys():
+        raise ValueError("policy_configs must contain all seven study policies")
+    resolved = {}
+    for method in POLICIES:
+        overrides = policy_configs[method]
+        if not isinstance(overrides, dict) or overrides.keys() - POLICY_SETTING_FIELDS[method]:
+            raise ValueError(f"Invalid frozen settings for policy {method}")
+        resolved[method] = replace(config, **overrides)
+    return resolved
 
 
 def write_new_json(path: Path, payload: dict) -> None:
@@ -87,6 +117,8 @@ def read_frozen_config(path: Path) -> dict:
     frozen = json.loads(path.read_text(encoding="utf-8"))
     if frozen.get("schema") != CONFIG_SCHEMA:
         raise ValueError("Unsupported frozen study configuration")
+    if "policy_configs" in frozen:
+        resolve_policy_configs(StudyConfig(**frozen["study_config"]), frozen["policy_configs"])
     return frozen
 
 
@@ -164,24 +196,41 @@ def encode_policy(encoder, dataset: StudyDataset, method: str, config: StudyConf
     if method == "sticky":
         return encode_sticky(encoder, docs, batch_size=config.batch_size, token_cap=config.context_cap)
     if method == "content_anchored":
+        from .study_refresh import study_prefix
+
+        prefixes = {doc.doc_id: study_prefix(doc) for doc in dataset.documents} if config.anchor_prefix else None
         return encode_content_anchored(
             encoder, docs, batch_size=config.batch_size, token_cap=config.context_cap, anchor_k=config.anchor_k,
+            prefixes=prefixes,
         )
     raise ValueError(f"Unknown study policy {method!r}")
 
 
-def _rank(queries: torch.Tensor, chunks: torch.Tensor, dataset: StudyDataset, k: int) -> list[list[str]]:
+def _rank(
+    queries: torch.Tensor, chunks: torch.Tensor, dataset: StudyDataset, k: int, *,
+    candidate_block_size: int = 8192,
+) -> list[list[str]]:
     if dataset.level == "document":
         owners = [index for index, doc in enumerate(dataset.documents) for _ in doc.chunks]
         _, top = search_docs(queries, chunks, owners, len(dataset.documents), top_k=k)
         ids = [doc.doc_id for doc in dataset.documents]
         return [[ids[index] for index in row] for row in top.tolist()]
+    if candidate_block_size <= 0:
+        raise ValueError("candidate_block_size must be positive")
     ids = [chunk.chunk_id for doc in dataset.documents for chunk in doc.chunks]
     rankings = []
     for batch in queries.split(32):
-        similarities = batch @ chunks.T
-        # Stable sorting resolves exact ties by the common retrieval order.
-        top = torch.argsort(similarities, descending=True, stable=True)[:, :k]
+        scores = batch.new_empty((len(batch), 0))
+        top = torch.empty((len(batch), 0), dtype=torch.long, device=batch.device)
+        for start in range(0, len(chunks), candidate_block_size):
+            similarities = batch @ chunks[start:start + candidate_block_size].T
+            # Stable block ranking and earlier blocks first preserve candidate order on ties.
+            block_top = torch.argsort(similarities, descending=True, stable=True)[:, :k]
+            scores = torch.cat((scores, similarities.gather(1, block_top)), dim=1)
+            top = torch.cat((top, block_top + start), dim=1)
+            merged = torch.argsort(scores, descending=True, stable=True)[:, :k]
+            scores = scores.gather(1, merged)
+            top = top.gather(1, merged)
         rankings.extend([ids[index] for index in row] for row in top.tolist())
     return rankings
 
@@ -225,8 +274,11 @@ def source_paired_bootstrap(
     }
 
 
-def run_quality(encoder, dataset: StudyDataset, config: StudyConfig) -> dict:
+def run_quality(encoder, dataset: StudyDataset, config: StudyConfig, *, policy_configs: dict | None = None) -> dict:
     config.validate(encoder.max_length)
+    configs = resolve_policy_configs(config, policy_configs)
+    for method, settings in configs.items():
+        settings.validate(encoder.max_length, method=method)
     result = {
         "config": asdict(config) | {
             "long_late_special_tokens": LONG_SPECIAL_TOKENS,
@@ -243,6 +295,8 @@ def run_quality(encoder, dataset: StudyDataset, config: StudyConfig) -> dict:
         "encoder": encoder_provenance(encoder),
         "runtime": runtime_provenance(encoder),
     }
+    if policy_configs is not None:
+        result["config"]["policy_configs"] = {method: asdict(settings) for method, settings in configs.items()}
     metrics = (f"ndcg@{config.k}", f"recall@{config.k}")
     if not dataset.documents or not dataset.queries:
         return result | {
@@ -256,9 +310,9 @@ def run_quality(encoder, dataset: StudyDataset, config: StudyConfig) -> dict:
     query_vectors = encoder.encode_texts([q.text for q in dataset.queries], batch_size=config.query_batch_size)
     query_seconds = perf_counter() - started
     methods = {}
-    for method in POLICIES:
+    for method, settings in configs.items():
         started = perf_counter()
-        chunk_vectors = encode_policy(encoder, dataset, method, config)
+        chunk_vectors = encode_policy(encoder, dataset, method, settings)
         encode_seconds = perf_counter() - started
         if chunk_vectors.shape[0] != expected_rows:
             raise ValueError(f"{method} returned {chunk_vectors.shape[0]} vectors for {expected_rows} retrieval chunks")
@@ -268,7 +322,7 @@ def run_quality(encoder, dataset: StudyDataset, config: StudyConfig) -> dict:
             **{metric: mean(row[metric] for row in rows.values()) for metric in metrics},
             "encode_seconds": encode_seconds,
             "retrieve_evaluate_seconds": perf_counter() - started,
-            "batch_size": config.batch_size,
+            "batch_size": settings.batch_size,
             "chunks": expected_rows,
             "chunk_fingerprint": dataset.fingerprints["chunks"],
             "per_query": rows,

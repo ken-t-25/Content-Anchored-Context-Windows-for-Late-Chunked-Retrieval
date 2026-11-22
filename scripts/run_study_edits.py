@@ -19,7 +19,8 @@ from latechunk.positional_refresh import PositionalRefresh  # noqa: E402
 from latechunk.sticky import RefreshStats, StickyChunk, StickyGroups  # noqa: E402
 from latechunk.study_data import load_native, prepare_native, prepare_scifact  # noqa: E402
 from latechunk.study_experiment import (  # noqa: E402
-    CONTEXT_CAPS, StudyConfig, encoder_provenance, read_frozen_config, validate_phase, write_new_json,
+    CONTEXT_CAPS, StudyConfig, encoder_provenance, read_frozen_config, resolve_policy_configs, validate_phase,
+    write_new_json,
 )
 from latechunk.study_refresh import (  # noqa: E402
     STATELESS_METHODS, StatelessRefresh, build_stateless_units, encode_study_long_late, study_prefix,
@@ -40,32 +41,43 @@ def _verify(operation, stats, ids, current, rebuilt):
     return asdict(stats) | {"max_rebuild_error": (actual - expected).abs().max().item()}
 
 
-def _rebuild_stateless(encoder, method, snapshot, edited, ids, prefix, args):
+def _rebuild_stateless(encoder, method, snapshot, edited, ids, prefix, config):
     if method == "late":
-        vectors = encode_late(encoder, [edited], batch_size=args.batch_size)
+        vectors = encode_late(encoder, [edited], batch_size=config.batch_size)
         return dict(zip(ids, vectors, strict=True))
-    units = build_stateless_units(encoder, snapshot, method=method, token_cap=args.context_cap,
-                                   local_radius=args.local_radius, prefix=prefix)
+    units = build_stateless_units(encoder, snapshot, method=method, token_cap=config.context_cap,
+                                   local_radius=config.local_radius, prefix=prefix)
     inputs = list(dict.fromkeys(unit for unit, _ in units.values()))
-    vectors = dict(zip(inputs, encode_group_inputs(encoder, inputs, args.batch_size), strict=True))
+    vectors = dict(zip(inputs, encode_group_inputs(encoder, inputs, config.batch_size), strict=True))
     return {key: vectors[unit][index] for key, (unit, index) in units.items()}
 
 
-def run_sequence(encoder, doc, sequence, args):
+def run_sequence(encoder, doc, sequence, configs):
     replacement, inserted, snapshots = sequence
-    settings = {"token_cap": args.context_cap, "batch_size": args.batch_size}
-    positional_settings = {"window": args.context_cap, "overlap": args.overlap,
-                           "batch_size": args.batch_size, "special_tokens": "wrap", "oversized_singleton": True}
+    long_late = configs["long_late"]
+    sticky_config = configs["sticky"]
+    anchor = configs["content_anchored"]
+    sticky_settings = {"token_cap": sticky_config.context_cap, "batch_size": sticky_config.batch_size}
+    anchor_settings = {"token_cap": anchor.context_cap, "batch_size": anchor.batch_size, "anchor_k": anchor.anchor_k}
     original = doc.chunks
     ids = tuple(chunk.chunk_id for chunk in original)
-    stateless = {method: StatelessRefresh(encoder, method=method, local_radius=args.local_radius,
-                                          **settings) for method in STATELESS_METHODS}
+    stateless = {
+        method: StatelessRefresh(
+            encoder, method=method, local_radius=configs[method].local_radius,
+            token_cap=configs[method].context_cap, batch_size=configs[method].batch_size,
+        )
+        for method in STATELESS_METHODS
+    }
     baseline_prefix = study_prefix(doc)
     initial = {method: asdict(state.refresh(original, prefix=baseline_prefix)) for method, state in stateless.items()}
-    positional = PositionalRefresh(encoder, **positional_settings)
+    positional = PositionalRefresh(
+        encoder, window=long_late.context_cap, overlap=long_late.overlap, batch_size=long_late.batch_size,
+        special_tokens="wrap", oversized_singleton=True,
+    )
     initial["long_late"] = asdict(positional.refresh(doc.chunked, ids))
-    sticky = StickyGroups(encoder, _as_sticky(original), **settings)
-    anchored = AnchoredGroups(encoder, original, anchor_k=args.anchor_k, **settings)
+    sticky = StickyGroups(encoder, _as_sticky(original), **sticky_settings)
+    anchored = AnchoredGroups(encoder, original, prefix=baseline_prefix if anchor.anchor_prefix else "",
+                              **anchor_settings)
     initial["sticky"] = asdict(sticky.stats) | {"group_map": sticky.group_map}
     initial["content_anchored"] = asdict(anchored.stats) | {"group_map": anchored.group_map}
     sticky_edits = {
@@ -88,14 +100,17 @@ def run_sequence(encoder, doc, sequence, args):
             stats = state.refresh(snapshot, prefix=prefix)
             reference = (method, snapshot, prefix if method == "naive_prefix" else "")
             if reference not in fresh_references:
-                fresh_references[reference] = _rebuild_stateless(encoder, method, snapshot, edited, ids, prefix, args)
+                fresh_references[reference] = _rebuild_stateless(
+                    encoder, method, snapshot, edited, ids, prefix, configs[method],
+                )
             row[method] = _verify(operation, stats, ids, state.vectors, fresh_references[reference])
 
         stats = positional.refresh(edited, ids)
         reference = ("long_late", snapshot)
         if reference not in fresh_references:
             fresh = encode_study_long_late(encoder, [replace(doc, chunks=snapshot, chunked=edited)],
-                                           token_cap=args.context_cap, overlap=args.overlap, batch_size=args.batch_size)
+                                           token_cap=long_late.context_cap, overlap=long_late.overlap,
+                                           batch_size=long_late.batch_size)
             fresh_references[reference] = dict(zip(ids, fresh, strict=True))
         row["long_late"] = _verify(operation, stats, ids, positional.vectors, fresh_references[reference])
 
@@ -104,15 +119,18 @@ def run_sequence(encoder, doc, sequence, args):
             raise AssertionError(f"{operation} changed Sticky content or order")
         reference = ("sticky", snapshot, sticky.group_map)
         if reference not in fresh_references:
-            fresh_references[reference] = StickyGroups(encoder, sticky.chunks, group_map=sticky.group_map, **settings)
+            fresh_references[reference] = StickyGroups(
+                encoder, sticky.chunks, group_map=sticky.group_map, **sticky_settings,
+            )
         sticky_rebuild = fresh_references[reference]
         row["sticky"] = _verify(operation, stats, ids, sticky.vectors, sticky_rebuild.vectors) | {
             "group_map": sticky.group_map,
         }
-        stats = anchored.refresh(snapshot)
-        reference = ("content_anchored", snapshot)
+        anchor_prefix = prefix if anchor.anchor_prefix else ""
+        stats = anchored.refresh(snapshot, prefix=anchor_prefix)
+        reference = ("content_anchored", snapshot, anchor_prefix)
         if reference not in fresh_references:
-            fresh_references[reference] = AnchoredGroups(encoder, snapshot, anchor_k=args.anchor_k, **settings)
+            fresh_references[reference] = AnchoredGroups(encoder, snapshot, prefix=anchor_prefix, **anchor_settings)
         anchored_rebuild = fresh_references[reference]
         if anchored.group_map != anchored_rebuild.group_map:
             raise AssertionError(f"{operation} changed the deterministic anchor partition")
@@ -158,6 +176,8 @@ def main():
     parser.add_argument("--context-cap", type=int, choices=CONTEXT_CAPS)
     parser.add_argument("--overlap", type=int)
     parser.add_argument("--anchor-k", type=int)
+    parser.add_argument("--anchor-prefix", action="store_true", default=None,
+                        help="Add up to 64 tokens of title or lead to Content-Anchored groups")
     parser.add_argument("--local-radius", type=int)
     parser.add_argument("--batch-size", type=int)
     parser.add_argument("--chunk-size", type=int, default=256)
@@ -174,7 +194,7 @@ def main():
         parser.error("Require positive limits and chunk size")
     if args.out.exists():
         parser.error(f"Output already exists: {args.out}")
-    study_keys = ("context_cap", "overlap", "anchor_k", "local_radius", "batch_size")
+    study_keys = ("context_cap", "overlap", "anchor_k", "anchor_prefix", "local_radius", "batch_size")
     model_defaults = {"model": "jinaai/jina-embeddings-v2-small-en", "max_length": 8192,
                       "model_revision": None, "tokenizer_revision": None}
     if args.frozen_config:
@@ -199,6 +219,10 @@ def main():
                prepare_scifact(encoder, args.scifact, chunk_size=args.chunk_size))
     if frozen:
         validate_phase("held-out", dataset, frozen, encoder)
+    policy_configs = frozen.get("policy_configs") if frozen else None
+    configs = resolve_policy_configs(config, policy_configs)
+    for method, settings in configs.items():
+        settings.validate(encoder.max_length, method=method)
     positions = ("early", "middle", "late") if args.edit_position == "all" else (args.edit_position,)
     documents, excluded = {}, {}
     for doc in dataset.documents:
@@ -215,7 +239,7 @@ def main():
             continue
         documents[doc.doc_id] = {}
         for position, sequence in sequences.items():
-            documents[doc.doc_id][position] = run_sequence(encoder, doc, sequence, args)
+            documents[doc.doc_id][position] = run_sequence(encoder, doc, sequence, configs)
             print(f"Verified {doc.doc_id} at position {position}", flush=True)
         print(f"Verified {len(documents)} / {args.limit_docs} documents", flush=True)
         if len(documents) == args.limit_docs:
@@ -237,6 +261,8 @@ def main():
         "totals": _summarize(documents, positions),
         "documents": documents,
     }
+    if policy_configs is not None:
+        results["config"]["policy_configs"] = {method: asdict(settings) for method, settings in configs.items()}
     write_new_json(args.out, results)
     print(f"Saved refresh pilot to {args.out}")
 
