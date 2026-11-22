@@ -53,7 +53,9 @@ def main() -> None:
     revision = HfApi().dataset_info(args.repo, revision=args.revision).sha
     if not revision:
         raise ValueError(f"Could not resolve dataset revision {args.revision!r}")
-    settings = {"split": args.source_split, "revision": revision}
+    # The eager builder prepares every split of the config before returning one split.
+    # Stream the requested split so development exports do not read evaluation rows.
+    settings = {"split": args.source_split, "revision": revision, "streaming": True}
     documents = load_dataset(args.repo, "documents", **settings)
     queries = load_dataset(args.repo, "queries", **settings)
     payload = manifest(documents, queries, dataset=args.dataset, split=args.split,

@@ -1,5 +1,7 @@
 """Regression checks at the native data and matched positional policy boundaries."""
 
+import json
+import sys
 from types import SimpleNamespace
 
 import torch
@@ -8,7 +10,7 @@ from latechunk.chunking import ChunkedDoc
 from latechunk.encoding import Encoder, encode_late
 from latechunk.positional_refresh import PositionalRefresh
 from latechunk.study_refresh import encode_study_long_late
-from scripts.prepare_conteb import manifest
+from scripts.prepare_conteb import main as export_conteb, manifest
 
 
 def test_export_groups_by_published_id_and_preserves_qrels():
@@ -21,6 +23,29 @@ def test_export_groups_by_published_id_and_preserves_qrels():
     ]}]
     assert data["queries"][0]["source_doc_id"] == "doc_a"
     assert data["queries"][0]["relevance"] == {"doc_a_10": 1}
+
+
+def test_export_requests_only_the_named_streamed_split(tmp_path, monkeypatch):
+    calls = []
+
+    def load_dataset(repo, config, **options):
+        calls.append((repo, config, options))
+        if config == "documents":
+            return iter([{"chunk_id": "doc_0", "chunk": "Training text"}])
+        return iter([{"chunk_id": "doc_0", "query": "Training question"}])
+
+    repo = "illuin-conteb/mldr-conteb-train"
+    monkeypatch.setitem(sys.modules, "datasets", SimpleNamespace(load_dataset=load_dataset))
+    monkeypatch.setitem(sys.modules, "huggingface_hub", SimpleNamespace(
+        HfApi=lambda: SimpleNamespace(dataset_info=lambda *_, **__: SimpleNamespace(sha="pinned"))
+    ))
+    output = tmp_path / "training.json"
+    monkeypatch.setattr(sys, "argv", ["prepare_conteb", "--repo", repo, "--source-split", "train",
+                                     "--dataset", "conteb-mldr", "--split", "train", "--out", str(output)])
+    export_conteb()
+    assert calls == [(repo, config, {"revision": "pinned", "split": "train", "streaming": True})
+                     for config in ("documents", "queries")]
+    assert json.loads(output.read_text())["source"] == {"repo": repo, "revision": "pinned", "split": "train"}
 
 
 def test_matched_positional_singleton_pools_full_chunk_and_reuses_other_inputs():
