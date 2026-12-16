@@ -155,11 +155,15 @@ class AnchoredGroups:
         """The current chunk vectors. Treat the tensor values as read-only."""
         return MappingProxyType(self._vectors)
 
+    def _groups(self, chunks, prefix):
+        """Allow alternate boundary rules to share the exact same cache and pooling."""
+        return _plan(self._encoder, chunks, self._token_cap, self._anchor_k, prefix)
+
     def refresh(self, chunks: Sequence[AnchoredChunk], *, prefix: str | None = None) -> RefreshStats:
         """Derive the next partition from content and reuse exact input matches."""
         started = perf_counter()
         prefix = self._prefix if prefix is None else prefix
-        groups = _plan(self._encoder, chunks, self._token_cap, self._anchor_k, prefix)
+        groups = self._groups(chunks, prefix)
         identity = encoder_cache_identity(self._encoder)
         same_encoder = identity == self._identity
         locations = {

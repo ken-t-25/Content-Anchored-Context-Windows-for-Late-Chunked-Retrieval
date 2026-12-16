@@ -52,7 +52,12 @@ def _rebuild_stateless(encoder, method, snapshot, edited, ids, prefix, config):
     return {key: vectors[unit][index] for key, (unit, index) in units.items()}
 
 
-def run_sequence(encoder, doc, sequence, configs):
+def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_references=None):
+    """Run one edit history. Optional instrumentation wraps only the incremental calls.
+
+    A reference cache, when supplied, must be scoped to one document and configuration.
+    Stateless policies already measured at an identical setting can be omitted.
+    """
     replacement, inserted, snapshots = sequence
     long_late = configs["long_late"]
     sticky_config = configs["sticky"]
@@ -66,7 +71,7 @@ def run_sequence(encoder, doc, sequence, configs):
             encoder, method=method, local_radius=configs[method].local_radius,
             token_cap=configs[method].context_cap, batch_size=configs[method].batch_size,
         )
-        for method in STATELESS_METHODS
+        for method in STATELESS_METHODS if method in configs
     }
     baseline_prefix = study_prefix(doc)
     initial = {method: asdict(state.refresh(original, prefix=baseline_prefix)) for method, state in stateless.items()}
@@ -81,13 +86,15 @@ def run_sequence(encoder, doc, sequence, configs):
     initial["sticky"] = asdict(sticky.stats) | {"group_map": sticky.group_map}
     initial["content_anchored"] = asdict(anchored.stats) | {"group_map": anchored.group_map}
     sticky_edits = {
-        "replace": lambda: sticky.replace(StickyChunk(replacement.chunk_id, replacement.token_ids)),
-        "insert": lambda: sticky.insert(StickyChunk(inserted.chunk_id, inserted.token_ids),
-                                       after_id=replacement.chunk_id),
-        "delete": lambda: sticky.delete(inserted.chunk_id),
+        "replace": lambda state: state.replace(StickyChunk(replacement.chunk_id, replacement.token_ids)),
+        "insert": lambda state: state.insert(StickyChunk(inserted.chunk_id, inserted.token_ids),
+                                             after_id=replacement.chunk_id),
+        "delete": lambda state: state.delete(inserted.chunk_id),
     }
 
-    events, fresh_references = {}, {}
+    events = {}
+    if fresh_references is None:
+        fresh_references = {}
     for operation, snapshot in (*snapshots.items(), ("title_prefix", snapshots["delete"]),
                                 ("noop_title", snapshots["delete"])):
         ids = tuple(chunk.chunk_id for chunk in snapshot)
@@ -96,8 +103,14 @@ def run_sequence(encoder, doc, sequence, configs):
         if operation in {"title_prefix", "noop_title"}:
             prefix = "Updated document title. " + prefix
         row = {}
+
+        def update(method, state, change):
+            if measure is None:
+                return change(state)
+            return measure(operation, method, state, change)
+
         for method, state in stateless.items():
-            stats = state.refresh(snapshot, prefix=prefix)
+            stats = update(method, state, lambda s: s.refresh(snapshot, prefix=prefix))
             reference = (method, snapshot, prefix if method == "naive_prefix" else "")
             if reference not in fresh_references:
                 fresh_references[reference] = _rebuild_stateless(
@@ -105,7 +118,7 @@ def run_sequence(encoder, doc, sequence, configs):
                 )
             row[method] = _verify(operation, stats, ids, state.vectors, fresh_references[reference])
 
-        stats = positional.refresh(edited, ids)
+        stats = update("long_late", positional, lambda s: s.refresh(edited, ids))
         reference = ("long_late", snapshot)
         if reference not in fresh_references:
             fresh = encode_study_long_late(encoder, [replace(doc, chunks=snapshot, chunked=edited)],
@@ -114,7 +127,7 @@ def run_sequence(encoder, doc, sequence, configs):
             fresh_references[reference] = dict(zip(ids, fresh, strict=True))
         row["long_late"] = _verify(operation, stats, ids, positional.vectors, fresh_references[reference])
 
-        stats = sticky_edits.get(operation, sticky.refresh)()
+        stats = update("sticky", sticky, sticky_edits.get(operation, lambda s: s.refresh()))
         if sticky.chunks != _as_sticky(snapshot):
             raise AssertionError(f"{operation} changed Sticky content or order")
         reference = ("sticky", snapshot, sticky.group_map)
@@ -127,7 +140,7 @@ def run_sequence(encoder, doc, sequence, configs):
             "group_map": sticky.group_map,
         }
         anchor_prefix = prefix if anchor.anchor_prefix else ""
-        stats = anchored.refresh(snapshot, prefix=anchor_prefix)
+        stats = update("content_anchored", anchored, lambda s: s.refresh(snapshot, prefix=anchor_prefix))
         reference = ("content_anchored", snapshot, anchor_prefix)
         if reference not in fresh_references:
             fresh_references[reference] = AnchoredGroups(encoder, snapshot, prefix=anchor_prefix, **anchor_settings)

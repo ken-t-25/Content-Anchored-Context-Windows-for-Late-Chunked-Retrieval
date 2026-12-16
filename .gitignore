@@ -3,3 +3,11 @@ results/
 __pycache__/
 .pytest_cache/
 third_party/
+
+# Local course submission files and generated Colab bundles contain IDs or raw text.
+/output/CSC2508-project-report-v1/sections/authors.local.tex
+/output/CSC2508-Report-Source-v1.zip
+/output/pdf/CSC2508-Project-Report-v1.pdf
+/output/CSC2508-selective-gpu/
+/output/**/selective-input.zip
+/tmp/

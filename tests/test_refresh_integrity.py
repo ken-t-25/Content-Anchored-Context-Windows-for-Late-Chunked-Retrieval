@@ -60,6 +60,44 @@ def _counts(stats):
     return stats.refreshed_groups, stats.refreshed_input_tokens, stats.encoder_calls, stats.rewritten_vectors
 
 
+def test_measured_study_edits_replay_cold_and_reused_inputs(harness):
+    from latechunk.development_checkpoint import MeasuredForwards
+    from latechunk.study_data import StudyDocument
+    from latechunk.study_experiment import POLICIES, StudyConfig
+    from scripts.run_mldr_edits import sequence_record
+    from scripts.run_study_edits import run_sequence
+
+    encoder, calls = harness
+    chunks = tuple(AnchoredChunk(str(i), word, tuple(encoder.tokenizer(
+        word, add_special_tokens=False)["input_ids"])) for i, word in enumerate(
+            ["alpha two", "beta three", "delta", "theta tea", "gamma"]))
+    doc = StudyDocument("doc", "", chunks, _as_document(encoder.tokenizer, "doc", chunks))
+    seq = _snapshots(encoder.tokenizer, chunks, 0)
+    config = StudyConfig(context_cap=9, overlap=2, anchor_k=8, batch_size=16)
+    configs = dict.fromkeys(POLICIES, config)
+    plain = run_sequence(encoder, doc, seq, configs)
+    meter = MeasuredForwards(encoder, max_attention_cells=32)
+    meter.install()
+    try:
+        result = sequence_record(encoder, doc, seq, configs, meter, {})
+        for op, methods in result["events"].items():
+            for method, row in methods.items():
+                assert len(row["timing_trials"]) == 2
+                assert row["refreshed_input_tokens"] == plain["events"][op][method]["refreshed_input_tokens"]
+                assert len(row["changed_ids"]) == row["rewritten_vectors"]
+                assert row["removed_ids"] == ([seq[1].chunk_id] if op == "delete" else [])
+                if op.startswith("noop"):
+                    assert row["encoder_calls"] == 0
+        prefix = result["events"]["title_prefix"]["naive_prefix"]
+        assert prefix["encoder_calls"] > prefix["logical_batches"] == 1
+        assert prefix["rewritten_vectors"] == len(chunks)
+        subset = {p: configs[p] for p in ("long_late", "local_contextual", "sticky", "content_anchored")}
+        partial = sequence_record(encoder, doc, seq, subset, meter, {})
+        assert partial["events"]["insert"].keys() == subset.keys()
+    finally:
+        meter.close()
+
+
 def _assert_rebuild(actual, expected):
     assert actual.keys() == expected.keys()
     for chunk_id, vector in actual.items():
