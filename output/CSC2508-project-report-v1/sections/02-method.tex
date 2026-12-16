@@ -1,0 +1,34 @@
+\section{Seven policies for the same index}
+
+A retrieval chunk is the unit that can be returned and judged. An encoding group is the text a model reads together. Changing retrieval granularity changes the candidates themselves~\cite{chen}. Late Chunking instead pools spans after contextual encoding~\cite{late}. ConTEB supplies native chunks and labels for evaluating that distinction~\cite{conteb}.
+
+Prior work measures recomputation when documents are re-chunked~\cite{bian} and compares the retrieval and indexing costs of different chunking choices~\cite{caspari}. Content-defined cuts and update caches also appear in Steadlith and KARA~\cite{stead,kara}. We ask which contextual vectors depend on an edit when all surviving chunks keep their identity.
+
+\tabtitle{Which text can affect a stored vector?}
+{\small
+\begin{tabularx}{\linewidth}{@{}P{.225\linewidth}Y Y@{}}
+\toprule
+\textbf{Policy} & \textbf{Encoder input} & \textbf{Effect of an edit} \\
+\midrule
+Independent & Target chunk alone. & Only new or changed chunks need encoding. \\
+Independent + Prefix & Up to 64 title or lead tokens and the target. & A new shared prefix can invalidate the whole document. \\
+Full Late & One complete document. & Re-encode the edited document. \\
+Long Late & Bounded, overlapping token windows. Earlier windows own overlap tokens. & A shift can change every later window. A target may span multiple windows. \\
+Local Contextual & Target and up to one neighbour on each side, within the cap. & Refresh targets whose local input or pooling span changed. \\
+Sticky ID Groups & Whole chunks in a stored partition keyed by stable IDs. & Refresh affected groups, including any split or merge. \\
+\textbf{Content-Anchored} & Whole chunks packed to a content cut or a capacity limit. & A surviving cut can restore the original downstream groups. \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsection{Content determines where packing restarts}
+For chunk $c_i$ we close the current group after $i$ if
+\[
+ \operatorname{BLAKE2b}_{64}\bigl(\mathrm{UTF8}(c_i)\bigr)\bmod k=0,\qquad k\in\{4,8\}.
+\]
+We read the eight bytes as an unsigned big-endian integer. Before appending a chunk, we close a nonempty group if the new input would exceed its budget. The cap counts special tokens and any prefix. A chunk that exceeds the group budget runs alone if it fits the model. The mark uses neither query text nor relevance labels.
+
+\topic{Sticky as a stateful control.}
+An insertion joins its predecessor's group. If the group overflows, we split it locally. After deletion we try to merge a surviving group below half capacity with an adjacent group that fits, checking the left side first. We retain the resulting partition.
+
+\subsection{What the cache can reuse}
+We key encoder outputs by model and tokenizer revisions and the complete wrapped token sequence, including prompts. Pooled vectors also depend on the owned target spans. An exact input hit can avoid a forward pass even when the target requires new pooling. Stable IDs determine which vectors to write or remove. Content anchors reconstruct the partition from the current input, while the index still maintains IDs and a cache.

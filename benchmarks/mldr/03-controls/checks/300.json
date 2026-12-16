@@ -1,0 +1,28 @@
+{
+  "archive": "mldr-p3-300-20261216T075852Z.zip",
+  "sha256": "182ccd7444dfefe5631f2ea638480e0cfb7ff52328c5539cdfb1cc6a07add0bc",
+  "run": "26bfa0d80dce2921b60b00cabfb89d0ba5450f5bd3ee53e7659a7f4dc5ba40ea",
+  "gpu": "Tesla T4",
+  "fingerprints": {
+    "source": "68cb25c78294ce5d101edf6f357ef2c679d474eb70a19bfbb881793017c160ea",
+    "corpus": "5fc34052b0bc59ca63048e1c7ec82a9c202e19e82a8056d6da684dd4632c951f",
+    "chunks": "45f9f265ab678d1863e872c20b30a02ca3607f9f98f52f668fca8748b4fdbf47",
+    "queries": "4444bd771d617cdb4e07542db6dc2ff2aefc91f9aeb5a5e36e49eb66a3204ac3",
+    "qrels": "c6d74df87d26cd2b16003df693b5dbc17240789734a00b0b9de352bc6e2327d2"
+  },
+  "configs": 24,
+  "queries": 100,
+  "per_query_rows": 2400,
+  "query_hash": "e7a7717fbc263bea8653cdda61d52f6dd05c717433f2fdf2c2914b1b39b9d952",
+  "verified_cap_documents": 300,
+  "events": 36000,
+  "trials": 72000,
+  "noops": 14400,
+  "noop_calls": 0,
+  "max_rebuild_error": 3.0547380447387695e-07,
+  "warnings": [
+    "[W1216 07:02:26.061498280 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 490733568 bytes (free: 205324288, total: 15637086208)."
+  ],
+  "phase2_rows": 6000,
+  "phase2_costs_sha256": "6bd51bddc98584735cd2355835414202fcfbfa3cfa1640100547327d2bb5f98f"
+}

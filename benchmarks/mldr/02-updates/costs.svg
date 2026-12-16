@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1200 501" width="1200" height="501">
+<title id="title">MLDR update costs and pre-edit quality</title>
+<desc id="desc">Mean refreshed tokens, written vectors and warmed latency per edit on 100 documents. The final column reports original Phase 1 nDCG.</desc>
+<rect width="1200" height="501" rx="10" fill="#fafbfd"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="24" y="36" font-size="24" font-weight="700" fill="#20344c" text-anchor="start">MLDR  /  Cost per body edit</text>
+<text x="24" y="65" font-size="16" font-weight="400" fill="#486277" text-anchor="start">Frozen primary settings · 100 documents · 900 updates per policy · Tesla T4</text>
+<text x="24" y="107" font-size="16" font-weight="600" fill="#20344c" text-anchor="start">Policy</text>
+<text x="234" y="107" font-size="16" font-weight="600" fill="#20344c" text-anchor="start">Mean input tokens</text>
+<text x="496" y="107" font-size="16" font-weight="600" fill="#20344c" text-anchor="start">Vectors written</text>
+<text x="758" y="107" font-size="16" font-weight="600" fill="#20344c" text-anchor="start">Mean latency (ms)</text>
+<text x="1168" y="107" font-size="16" font-weight="600" fill="#20344c" text-anchor="end">Pre-edit nDCG@10</text>
+<path d="M24 120H1170" stroke="#cbd6df"/>
+<text x="24" y="151" font-size="17" font-weight="500" fill="#36526c" text-anchor="start">Independent</text>
+<rect x="234" y="138" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="234" y="138" width="5.934" height="14" fill="#96acbd" rx="3"/>
+<text x="448" y="151" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">98.5</text>
+<rect x="496" y="138" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="496" y="138" width="6.117" height="14" fill="#96acbd" rx="3"/>
+<text x="710" y="151" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">0.67</text>
+<rect x="758" y="138" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="758" y="138" width="7.383" height="14" fill="#96acbd" rx="3"/>
+<text x="972" y="151" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">4.00</text>
+<text x="1168" y="151" font-size="17" font-weight="600" fill="#36526c" text-anchor="end">0.74065</text>
+<text x="24" y="195" font-size="17" font-weight="500" fill="#36526c" text-anchor="start">Independent + Prefix</text>
+<rect x="234" y="182" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="234" y="182" width="29.314" height="14" fill="#96acbd" rx="3"/>
+<text x="448" y="195" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">486.8</text>
+<rect x="496" y="182" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="496" y="182" width="20.758" height="14" fill="#96acbd" rx="3"/>
+<text x="710" y="195" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">2.26</text>
+<rect x="758" y="182" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="758" y="182" width="20.881" height="14" fill="#96acbd" rx="3"/>
+<text x="972" y="195" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">11.30</text>
+<text x="1168" y="195" font-size="17" font-weight="600" fill="#36526c" text-anchor="end">0.63600</text>
+<text x="24" y="239" font-size="17" font-weight="500" fill="#36526c" text-anchor="start">Full Late</text>
+<rect x="234" y="226" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="234" y="226" width="144.000" height="14" fill="#96acbd" rx="3"/>
+<text x="448" y="239" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">2,391.1</text>
+<rect x="496" y="226" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="496" y="226" width="144.000" height="14" fill="#96acbd" rx="3"/>
+<text x="710" y="239" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">15.69</text>
+<rect x="758" y="226" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="758" y="226" width="144.000" height="14" fill="#96acbd" rx="3"/>
+<text x="972" y="239" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">77.93</text>
+<text x="1168" y="239" font-size="17" font-weight="600" fill="#36526c" text-anchor="end">0.75270</text>
+<text x="24" y="283" font-size="17" font-weight="500" fill="#244c87" text-anchor="start">Long Late</text>
+<rect x="234" y="270" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="234" y="270" width="140.787" height="14" fill="#3266aa" rx="3"/>
+<text x="448" y="283" font-size="16" font-weight="600" fill="#244c87" text-anchor="end">2,337.8</text>
+<rect x="496" y="270" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="496" y="270" width="139.106" height="14" fill="#3266aa" rx="3"/>
+<text x="710" y="283" font-size="16" font-weight="600" fill="#244c87" text-anchor="end">15.16</text>
+<rect x="758" y="270" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="758" y="270" width="138.256" height="14" fill="#3266aa" rx="3"/>
+<text x="972" y="283" font-size="16" font-weight="600" fill="#244c87" text-anchor="end">74.82</text>
+<text x="1168" y="283" font-size="17" font-weight="600" fill="#244c87" text-anchor="end">0.75270</text>
+<text x="24" y="327" font-size="17" font-weight="500" fill="#36526c" text-anchor="start">Local Contextual</text>
+<rect x="234" y="314" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="234" y="314" width="56.559" height="14" fill="#96acbd" rx="3"/>
+<text x="448" y="327" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">939.2</text>
+<rect x="496" y="314" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="496" y="314" width="20.391" height="14" fill="#96acbd" rx="3"/>
+<text x="710" y="327" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">2.22</text>
+<rect x="758" y="314" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="758" y="314" width="34.545" height="14" fill="#96acbd" rx="3"/>
+<text x="972" y="327" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">18.69</text>
+<text x="1168" y="327" font-size="17" font-weight="600" fill="#36526c" text-anchor="end">0.74141</text>
+<text x="24" y="371" font-size="17" font-weight="500" fill="#36526c" text-anchor="start">Sticky ID Groups</text>
+<rect x="234" y="358" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="234" y="358" width="137.086" height="14" fill="#96acbd" rx="3"/>
+<text x="448" y="371" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">2,276.3</text>
+<rect x="496" y="358" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="496" y="358" width="136.924" height="14" fill="#96acbd" rx="3"/>
+<text x="710" y="371" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">14.92</text>
+<rect x="758" y="358" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="758" y="358" width="134.237" height="14" fill="#96acbd" rx="3"/>
+<text x="972" y="371" font-size="16" font-weight="600" fill="#36526c" text-anchor="end">72.64</text>
+<text x="1168" y="371" font-size="17" font-weight="600" fill="#36526c" text-anchor="end">0.75270</text>
+<rect x="13" y="388" width="1174" height="43" rx="5" fill="#e0f1ec"/>
+<text x="24" y="415" font-size="17" font-weight="700" fill="#00655d" text-anchor="start">Content-Anchored</text>
+<rect x="234" y="402" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="234" y="402" width="71.410" height="14" fill="#057d72" rx="3"/>
+<text x="448" y="415" font-size="16" font-weight="600" fill="#00655d" text-anchor="end">1,185.8</text>
+<rect x="496" y="402" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="496" y="402" width="70.440" height="14" fill="#057d72" rx="3"/>
+<text x="710" y="415" font-size="16" font-weight="600" fill="#00655d" text-anchor="end">7.68</text>
+<rect x="758" y="402" width="144" height="14" fill="#e5eaf0" rx="3"/>
+<rect x="758" y="402" width="56.647" height="14" fill="#057d72" rx="3"/>
+<text x="972" y="415" font-size="16" font-weight="600" fill="#00655d" text-anchor="end">30.66</text>
+<text x="1168" y="415" font-size="17" font-weight="600" fill="#00655d" text-anchor="end">0.75460</text>
+<text x="24" y="453" font-size="15" font-weight="400" fill="#486277" text-anchor="start">Each cost column starts at zero and uses its own scale. Latency includes regrouping, encoding, pooling and in-memory writes.</text>
+<text x="24" y="479" font-size="15" font-weight="400" fill="#486277" text-anchor="start">Edits cover replacement, insertion and deletion. Retrieval quality was measured once on the original labeled corpus.</text>
+</g></svg>

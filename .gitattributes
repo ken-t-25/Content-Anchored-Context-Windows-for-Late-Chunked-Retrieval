@@ -1,0 +1,7 @@
+# PDF cross-reference offsets depend on the exact file bytes.
+*.pdf binary
+*.png binary
+
+# Match the line endings of the Python evidence exports on every checkout.
+output/CSC2508-project-report-v1/*.csv text eol=lf
+output/CSC2508-project-report-v1/figure-values.json text eol=lf

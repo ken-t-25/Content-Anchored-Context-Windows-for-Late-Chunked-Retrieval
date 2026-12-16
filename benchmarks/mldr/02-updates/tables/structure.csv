@@ -1,0 +1,13 @@
+cap,operation,events,sticky_splits,sticky_merges,sticky_empty_removals,sticky_map_differs_from_greedy,sticky_excess_groups,anchor_nonempty_suffix,protected_suffix_vectors,protected_suffix_rewrites,anchored_retained,anchored_rerun_inputs,anchored_reused_inputs
+1024,body,900,182,2,31,292,271,372,3207,0,9331,1142,2485
+1024,replace,300,0,0,0,0,0,124,1069,0,3153,339,843
+1024,insert,300,182,0,0,143,122,124,1069,0,3089,442,821
+1024,delete,300,0,2,31,149,149,124,1069,0,3089,361,821
+2048,body,900,106,3,10,175,174,372,3207,0,7837,977,1834
+2048,replace,300,0,0,0,0,0,124,1069,0,2533,319,596
+2048,insert,300,106,0,0,82,81,124,1069,0,2652,362,619
+2048,delete,300,0,3,10,93,93,124,1069,0,2652,296,619
+4096,body,900,15,0,1,25,25,372,3207,0,7215,933,1722
+4096,replace,300,0,0,0,0,0,124,1069,0,2305,315,552
+4096,insert,300,15,0,0,11,11,124,1069,0,2455,336,585
+4096,delete,300,0,0,1,14,14,124,1069,0,2455,282,585

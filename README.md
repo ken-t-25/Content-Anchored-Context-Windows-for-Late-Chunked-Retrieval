@@ -1,5 +1,20 @@
 # Content-Anchored Context Windows for Late-Chunked Retrieval
 
+This CSC2508 project studies how much of a late-chunked index must be recomputed after a document changes. The seven policies keep the searchable chunks fixed and vary how they share encoder inputs.
+
+**[Project report · PDF](output/pdf/CSC2508-Project-Report-v1-public.pdf)** · [Report source](output/CSC2508-project-report-v1/README.md) · [中文大纲](output/CSC2508-Outline-v1.md) · [MLDR results](benchmarks/mldr/README.md)
+
+Across 900 matched edits, Content-Anchored refreshed 49.28% fewer input tokens than the development-selected Long Late baseline. On the 100 original held-out queries, the paired nDCG@10 difference was +0.00190 with a 95% interval of [−0.02333, +0.02807]. The lower bound missed the prespecified −0.02 margin, so quality retention remains uncertain.
+
+| Start here | Contents |
+| --- | --- |
+| [Study protocol](STUDY.md) and [API contract](API_contract.md) | Chunk identity, pooling, edit semantics and validation |
+| [Development sweep](benchmarks/mldr/development/README.md) and [checkpoint guide](MLDR_COLAB_RESUME.md) | All 27 MLDR train settings and recoverable Colab batches |
+| [Retrieval](benchmarks/mldr/01-retrieval/README.md) and [incremental updates](benchmarks/mldr/02-updates/README.md) | Frozen comparisons of the seven strategies |
+| [Boundary controls](benchmarks/mldr/03-controls/README.md) and [resynchronization](benchmarks/mldr/04-resynchronization/README.md) | How shifts affect cache reuse |
+| [Phases 5–9](benchmarks/mldr/05-09/README.md) and [Phases 10–19](benchmarks/mldr/10-19/README.md) | Exploratory checks on natural revisions, context and alternative grouping policies |
+| [Neighbor analysis](output/CSC2508-neighbor-diagnostic/README.md) and [selective context](SELECTIVE.md) | Follow-up prototypes. Real-model evaluation of these two extensions is pending. |
+
 ## 5.1 Reproduction: independent vs. late chunking (Late Chunking paper, Sec. 4.1)
 
 Setup: `jina-embeddings-v2-small-en`, fixed 256-token chunks, BEIR SciFact (test split), exact search,

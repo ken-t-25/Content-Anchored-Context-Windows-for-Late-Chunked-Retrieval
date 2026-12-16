@@ -1,0 +1,36 @@
+\section{What the project establishes}
+
+\subsection{Is there an advantage to reconstructing groups from text?}
+We used reconstructed paragraphs from 104 three-version arXivEdits papers~\cite{jiang}. Among 1,261 unchanged, uniquely matched paragraphs that moved, 24.43\% kept their exact encoder input and target span under text anchors. Ordinal hashing retained 1.06\% and token hashing 25.69\%. These are natural revisions without retrieval labels.
+
+With fresh IDs at each revision, an alternative to text anchors is to carry aliases forward by matching identical token sequences in occurrence order. We call this control \emph{exact carry}. It differs from Sticky. Direct and sequential ingestion can assign different aliases to the same final text. On the final papers, 1,047 of 3,941 carry vectors changed by over $10^{-5}$ in some coordinate across paths. None did for text or ordinal marks. Each policy passed its own rebuild checks.
+
+On a separate MLDR training panel (768 queries, 20,498 chunks), we removed an interior quarter of each source. We restored the original chunks either at once or in two steps, issuing fresh IDs at each revision. Exact carry changed the first result for 50 queries and top-ten membership for 392. Mean overlap was still 92.88\%. The sequential minus direct \nd{} difference was $+0.00447$ $[-0.00226,+0.01155]$. This measures path sensitivity under an imposed ID contract.
+
+On the same reduced candidate pool, hashing each chunk's token IDs scored 0.72984 for \nd{}, versus 0.71218 for its raw text. Text minus tokens was $-0.01766$ $[-0.03158,-0.00440]$. This single pair of hash settings does not establish a general ordering.
+
+\subsection{How close is the stateful alternative?}
+\tabtitle{Matched caps on the same 900 edits. The last column counts histories where Sticky's final partition differs from fresh greedy packing after the inserted copy is removed.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Mean refreshed tokens per edit} & \\
+\cmidrule(lr){2-4}
+Cap & Long Late & Sticky & Anchor & Sticky map changed\\
+\midrule
+1,024 & 1,482.1 & 752.4 & 821.5 & 149 / 300\\
+2,048 & 1,940.6 & 1,490.1 & 1,076.1 & 93 / 300\\
+4,096 & 2,337.8 & 2,276.3 & 1,185.8 & 14 / 300\\
+\bottomrule
+\end{tabular*}\par}
+Sticky was cheaper at 1,024. It averaged 17.60~ms versus 19.11~ms for \ca{}. A changed map is a valid outcome of the stored policy. It matters when rebuilding from text alone.
+
+\subsection{Answers to the proposal}
+\topic{RQ1.}
+Independent minimized refresh cost and led development \nd{}. Local Contextual averaged 18.69~ms per edit but repeated context during initial indexing. Full Late and Long Late found the positive in 95 of 100 held-out queries, at more than 2,300 refreshed tokens per edit.
+
+\topic{RQ2.}
+Content anchors saved work against tuned Long Late and the selected Sticky setting. They outscored lead-prefixed Independent at higher refresh cost. Independent, Local Contextual and \ca{} form the observed frontier for original \nd{} versus either tokens or warm time. These are point estimates. The quality-retention test did not pass.
+
+\topic{Design implication.}
+For shifting text and fresh IDs, content cuts can protect later vectors and reconstruct groups from the current chunks. With stable IDs, compare ID cuts or Sticky at the intended cap. We find no unique advantage of the raw text hash.

@@ -1,0 +1,9 @@
+profile,primary,method_a,method_b,metric,delta_a_minus_b,lower_95,upper_95,sources,replicates,seed,wins,ties,losses,margin,noninferiority_established
+overall,True,content_anchored-cap4096-k8-prefix0,long_late-cap4096-overlap512,ndcg@10,0.001900331871623342,-0.023334020154032156,0.028070431178045106,100,10000,0,10,76,14,-0.02,False
+overall,True,content_anchored-cap4096-k8-prefix0,long_late-cap4096-overlap512,recall@10,0.0,0.0,0.0,100,10000,0,0,100,0,,
+cap1024,False,content_anchored-cap1024-k8-prefix0,long_late-cap1024-overlap128,ndcg@10,0.0020857557553673905,-0.0287599280298809,0.03366884346373169,100,10000,0,15,70,15,-0.02,False
+cap1024,False,content_anchored-cap1024-k8-prefix0,long_late-cap1024-overlap128,recall@10,-0.01,-0.03,0.0,100,10000,0,0,99,1,,
+cap2048,False,content_anchored-cap2048-k8-prefix0,long_late-cap2048-overlap256,ndcg@10,-0.005944378318267437,-0.03055665482152573,0.019226780854770146,100,10000,0,10,76,14,-0.02,False
+cap2048,False,content_anchored-cap2048-k8-prefix0,long_late-cap2048-overlap256,recall@10,0.0,0.0,0.0,100,10000,0,0,100,0,,
+cap4096,False,content_anchored-cap4096-k8-prefix0,long_late-cap4096-overlap512,ndcg@10,0.001900331871623342,-0.023334020154032156,0.028070431178045106,100,10000,0,10,76,14,-0.02,False
+cap4096,False,content_anchored-cap4096-k8-prefix0,long_late-cap4096-overlap512,recall@10,0.0,0.0,0.0,100,10000,0,0,100,0,,

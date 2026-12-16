@@ -1,0 +1,817 @@
+{
+  "role": "supplementary checks only",
+  "run_identity": "c712e224be3a91a544be13feed277149182ecf29d44d86375dbb6aeea083d739",
+  "gpu": "Tesla T4",
+  "caps": {
+    "4096": {
+      "doc_id": "12",
+      "donor_id": "2_0",
+      "donor_tokens": 279,
+      "after_id": "12_19",
+      "original": [
+        [
+          "12_0",
+          "12_1",
+          "12_2",
+          "12_3",
+          "12_4",
+          "12_5",
+          "12_6",
+          "12_7",
+          "12_8",
+          "12_9",
+          "12_10",
+          "12_11",
+          "12_12",
+          "12_13",
+          "12_14",
+          "12_15",
+          "12_16",
+          "12_17",
+          "12_18",
+          "12_19",
+          "12_20"
+        ],
+        [
+          "12_21"
+        ]
+      ],
+      "untouched_ids": [
+        "12_21"
+      ],
+      "events": {
+        "split": {
+          "refreshed_groups": 2,
+          "refreshed_input_tokens": 4342,
+          "encoder_calls": 2,
+          "rewritten_vectors": 22,
+          "removed_vectors": 0,
+          "regroup_seconds": 0.0004491059999054414,
+          "encode_seconds": 0.16037463900011062,
+          "write_seconds": 0.00564636299986887,
+          "total_seconds": 0.16647010799988493,
+          "max_rebuild_error": 4.842877388000488e-08,
+          "logical_batches": 1,
+          "reused_inputs": 1,
+          "padded_tokens": 4342,
+          "max_input": 3855,
+          "changed_ids": [
+            "12:merge-probe",
+            "12_0",
+            "12_1",
+            "12_10",
+            "12_11",
+            "12_12",
+            "12_13",
+            "12_14",
+            "12_15",
+            "12_16",
+            "12_17",
+            "12_18",
+            "12_19",
+            "12_2",
+            "12_20",
+            "12_3",
+            "12_4",
+            "12_5",
+            "12_6",
+            "12_7",
+            "12_8",
+            "12_9"
+          ],
+          "removed_ids": [],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.0004491059999054414,
+              "encode_seconds": 0.16037463900011062,
+              "write_seconds": 0.00564636299986887,
+              "total_seconds": 0.16647010799988493
+            },
+            {
+              "regroup_seconds": 0.0004712459999609564,
+              "encode_seconds": 0.15239643699987937,
+              "write_seconds": 0.005465813000228081,
+              "total_seconds": 0.1583334960000684
+            }
+          ],
+          "group_map": [
+            [
+              "12_0",
+              "12_1",
+              "12_2",
+              "12_3",
+              "12_4",
+              "12_5",
+              "12_6",
+              "12_7",
+              "12_8",
+              "12_9",
+              "12_10",
+              "12_11",
+              "12_12",
+              "12_13",
+              "12_14",
+              "12_15",
+              "12_16",
+              "12_17",
+              "12_18",
+              "12_19"
+            ],
+            [
+              "12:merge-probe",
+              "12_20"
+            ],
+            [
+              "12_21"
+            ]
+          ]
+        },
+        "merge": {
+          "refreshed_groups": 1,
+          "refreshed_input_tokens": 4061,
+          "encoder_calls": 1,
+          "rewritten_vectors": 21,
+          "removed_vectors": 1,
+          "regroup_seconds": 0.0004760809997605975,
+          "encode_seconds": 0.15577391700026055,
+          "write_seconds": 0.005070417999831989,
+          "total_seconds": 0.16132041599985314,
+          "max_rebuild_error": 0.0,
+          "logical_batches": 1,
+          "reused_inputs": 1,
+          "padded_tokens": 4061,
+          "max_input": 4061,
+          "changed_ids": [
+            "12_0",
+            "12_1",
+            "12_10",
+            "12_11",
+            "12_12",
+            "12_13",
+            "12_14",
+            "12_15",
+            "12_16",
+            "12_17",
+            "12_18",
+            "12_19",
+            "12_2",
+            "12_20",
+            "12_3",
+            "12_4",
+            "12_5",
+            "12_6",
+            "12_7",
+            "12_8",
+            "12_9"
+          ],
+          "removed_ids": [
+            "12:merge-probe"
+          ],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.0004760809997605975,
+              "encode_seconds": 0.15577391700026055,
+              "write_seconds": 0.005070417999831989,
+              "total_seconds": 0.16132041599985314
+            },
+            {
+              "regroup_seconds": 0.00037805000010848744,
+              "encode_seconds": 0.156717886000024,
+              "write_seconds": 0.004888371999641095,
+              "total_seconds": 0.1619843079997736
+            }
+          ],
+          "group_map": [
+            [
+              "12_0",
+              "12_1",
+              "12_2",
+              "12_3",
+              "12_4",
+              "12_5",
+              "12_6",
+              "12_7",
+              "12_8",
+              "12_9",
+              "12_10",
+              "12_11",
+              "12_12",
+              "12_13",
+              "12_14",
+              "12_15",
+              "12_16",
+              "12_17",
+              "12_18",
+              "12_19",
+              "12_20"
+            ],
+            [
+              "12_21"
+            ]
+          ]
+        },
+        "noop_restored": {
+          "refreshed_groups": 0,
+          "refreshed_input_tokens": 0,
+          "encoder_calls": 0,
+          "rewritten_vectors": 0,
+          "removed_vectors": 0,
+          "regroup_seconds": 0.00016847699998834287,
+          "encode_seconds": 7.749599990347633e-05,
+          "write_seconds": 2.843999936885666e-06,
+          "total_seconds": 0.00024881699982870487,
+          "max_rebuild_error": 0.0,
+          "logical_batches": 0,
+          "reused_inputs": 2,
+          "padded_tokens": 0,
+          "max_input": 0,
+          "changed_ids": [],
+          "removed_ids": [],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.00016847699998834287,
+              "encode_seconds": 7.749599990347633e-05,
+              "write_seconds": 2.843999936885666e-06,
+              "total_seconds": 0.00024881699982870487
+            },
+            {
+              "regroup_seconds": 9.198699990520254e-05,
+              "encode_seconds": 8.99490000847436e-05,
+              "write_seconds": 5.286000032356242e-06,
+              "total_seconds": 0.00018722200002230238
+            }
+          ],
+          "group_map": [
+            [
+              "12_0",
+              "12_1",
+              "12_2",
+              "12_3",
+              "12_4",
+              "12_5",
+              "12_6",
+              "12_7",
+              "12_8",
+              "12_9",
+              "12_10",
+              "12_11",
+              "12_12",
+              "12_13",
+              "12_14",
+              "12_15",
+              "12_16",
+              "12_17",
+              "12_18",
+              "12_19",
+              "12_20"
+            ],
+            [
+              "12_21"
+            ]
+          ]
+        }
+      }
+    },
+    "1024": {
+      "doc_id": "0",
+      "donor_id": "1_0",
+      "donor_tokens": 183,
+      "after_id": "0_6",
+      "original": [
+        [
+          "0_0",
+          "0_1",
+          "0_2",
+          "0_3",
+          "0_4",
+          "0_5",
+          "0_6",
+          "0_7"
+        ],
+        [
+          "0_8",
+          "0_9",
+          "0_10",
+          "0_11",
+          "0_12",
+          "0_13",
+          "0_14",
+          "0_15",
+          "0_16",
+          "0_17",
+          "0_18"
+        ],
+        [
+          "0_19",
+          "0_20",
+          "0_21",
+          "0_22"
+        ]
+      ],
+      "untouched_ids": [
+        "0_8",
+        "0_9",
+        "0_10",
+        "0_11",
+        "0_12",
+        "0_13",
+        "0_14",
+        "0_15",
+        "0_16",
+        "0_17",
+        "0_18",
+        "0_19",
+        "0_20",
+        "0_21",
+        "0_22"
+      ],
+      "events": {
+        "split": {
+          "refreshed_groups": 2,
+          "refreshed_input_tokens": 1150,
+          "encoder_calls": 1,
+          "rewritten_vectors": 9,
+          "removed_vectors": 0,
+          "regroup_seconds": 0.0002590600001894927,
+          "encode_seconds": 0.030917098999907466,
+          "write_seconds": 0.0016484560001117643,
+          "total_seconds": 0.03282461500020872,
+          "max_rebuild_error": 1.4156103134155273e-07,
+          "logical_batches": 1,
+          "reused_inputs": 2,
+          "padded_tokens": 1688,
+          "max_input": 844,
+          "changed_ids": [
+            "0:merge-probe",
+            "0_0",
+            "0_1",
+            "0_2",
+            "0_3",
+            "0_4",
+            "0_5",
+            "0_6",
+            "0_7"
+          ],
+          "removed_ids": [],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.0002590600001894927,
+              "encode_seconds": 0.030917098999907466,
+              "write_seconds": 0.0016484560001117643,
+              "total_seconds": 0.03282461500020872
+            },
+            {
+              "regroup_seconds": 0.00022923000005903305,
+              "encode_seconds": 0.03095692200031408,
+              "write_seconds": 0.0016984059998321754,
+              "total_seconds": 0.03288455800020529
+            }
+          ],
+          "group_map": [
+            [
+              "0_0",
+              "0_1",
+              "0_2",
+              "0_3",
+              "0_4",
+              "0_5",
+              "0_6"
+            ],
+            [
+              "0:merge-probe",
+              "0_7"
+            ],
+            [
+              "0_8",
+              "0_9",
+              "0_10",
+              "0_11",
+              "0_12",
+              "0_13",
+              "0_14",
+              "0_15",
+              "0_16",
+              "0_17",
+              "0_18"
+            ],
+            [
+              "0_19",
+              "0_20",
+              "0_21",
+              "0_22"
+            ]
+          ]
+        },
+        "merge": {
+          "refreshed_groups": 1,
+          "refreshed_input_tokens": 965,
+          "encoder_calls": 1,
+          "rewritten_vectors": 8,
+          "removed_vectors": 1,
+          "regroup_seconds": 0.00023439200003849692,
+          "encode_seconds": 0.01768384699971648,
+          "write_seconds": 0.0015116610002223752,
+          "total_seconds": 0.01942989999997735,
+          "max_rebuild_error": 1.0989606380462646e-07,
+          "logical_batches": 1,
+          "reused_inputs": 2,
+          "padded_tokens": 965,
+          "max_input": 965,
+          "changed_ids": [
+            "0_0",
+            "0_1",
+            "0_2",
+            "0_3",
+            "0_4",
+            "0_5",
+            "0_6",
+            "0_7"
+          ],
+          "removed_ids": [
+            "0:merge-probe"
+          ],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.00023439200003849692,
+              "encode_seconds": 0.01768384699971648,
+              "write_seconds": 0.0015116610002223752,
+              "total_seconds": 0.01942989999997735
+            },
+            {
+              "regroup_seconds": 0.0002107840000462602,
+              "encode_seconds": 0.017173028999877715,
+              "write_seconds": 0.0015047710003273096,
+              "total_seconds": 0.018888584000251285
+            }
+          ],
+          "group_map": [
+            [
+              "0_0",
+              "0_1",
+              "0_2",
+              "0_3",
+              "0_4",
+              "0_5",
+              "0_6",
+              "0_7"
+            ],
+            [
+              "0_8",
+              "0_9",
+              "0_10",
+              "0_11",
+              "0_12",
+              "0_13",
+              "0_14",
+              "0_15",
+              "0_16",
+              "0_17",
+              "0_18"
+            ],
+            [
+              "0_19",
+              "0_20",
+              "0_21",
+              "0_22"
+            ]
+          ]
+        },
+        "noop_restored": {
+          "refreshed_groups": 0,
+          "refreshed_input_tokens": 0,
+          "encoder_calls": 0,
+          "rewritten_vectors": 0,
+          "removed_vectors": 0,
+          "regroup_seconds": 0.00021849499989912147,
+          "encode_seconds": 0.00010605800025587087,
+          "write_seconds": 4.4990001697442494e-06,
+          "total_seconds": 0.0003290520003247366,
+          "max_rebuild_error": 1.0989606380462646e-07,
+          "logical_batches": 0,
+          "reused_inputs": 3,
+          "padded_tokens": 0,
+          "max_input": 0,
+          "changed_ids": [],
+          "removed_ids": [],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.00021849499989912147,
+              "encode_seconds": 0.00010605800025587087,
+              "write_seconds": 4.4990001697442494e-06,
+              "total_seconds": 0.0003290520003247366
+            },
+            {
+              "regroup_seconds": 0.00015141599988055532,
+              "encode_seconds": 7.943900027385098e-05,
+              "write_seconds": 6.447000032494543e-06,
+              "total_seconds": 0.00023730200018690084
+            }
+          ],
+          "group_map": [
+            [
+              "0_0",
+              "0_1",
+              "0_2",
+              "0_3",
+              "0_4",
+              "0_5",
+              "0_6",
+              "0_7"
+            ],
+            [
+              "0_8",
+              "0_9",
+              "0_10",
+              "0_11",
+              "0_12",
+              "0_13",
+              "0_14",
+              "0_15",
+              "0_16",
+              "0_17",
+              "0_18"
+            ],
+            [
+              "0_19",
+              "0_20",
+              "0_21",
+              "0_22"
+            ]
+          ]
+        }
+      }
+    },
+    "2048": {
+      "doc_id": "0",
+      "donor_id": "2_1",
+      "donor_tokens": 293,
+      "after_id": "0_17",
+      "original": [
+        [
+          "0_0",
+          "0_1",
+          "0_2",
+          "0_3",
+          "0_4",
+          "0_5",
+          "0_6",
+          "0_7",
+          "0_8",
+          "0_9",
+          "0_10",
+          "0_11",
+          "0_12",
+          "0_13",
+          "0_14",
+          "0_15",
+          "0_16",
+          "0_17",
+          "0_18"
+        ],
+        [
+          "0_19",
+          "0_20",
+          "0_21",
+          "0_22"
+        ]
+      ],
+      "untouched_ids": [
+        "0_19",
+        "0_20",
+        "0_21",
+        "0_22"
+      ],
+      "events": {
+        "split": {
+          "refreshed_groups": 2,
+          "refreshed_input_tokens": 2219,
+          "encoder_calls": 1,
+          "rewritten_vectors": 20,
+          "removed_vectors": 0,
+          "regroup_seconds": 0.0003729360000761517,
+          "encode_seconds": 0.08480708500019318,
+          "write_seconds": 0.003398735999780911,
+          "total_seconds": 0.08857875700005025,
+          "max_rebuild_error": 1.6763806343078613e-07,
+          "logical_batches": 1,
+          "reused_inputs": 1,
+          "padded_tokens": 3512,
+          "max_input": 1756,
+          "changed_ids": [
+            "0:merge-probe",
+            "0_0",
+            "0_1",
+            "0_10",
+            "0_11",
+            "0_12",
+            "0_13",
+            "0_14",
+            "0_15",
+            "0_16",
+            "0_17",
+            "0_18",
+            "0_2",
+            "0_3",
+            "0_4",
+            "0_5",
+            "0_6",
+            "0_7",
+            "0_8",
+            "0_9"
+          ],
+          "removed_ids": [],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.0003729360000761517,
+              "encode_seconds": 0.08480708500019318,
+              "write_seconds": 0.003398735999780911,
+              "total_seconds": 0.08857875700005025
+            },
+            {
+              "regroup_seconds": 0.0003057510002690833,
+              "encode_seconds": 0.08464055700005702,
+              "write_seconds": 0.0031469900000047346,
+              "total_seconds": 0.08809329800033083
+            }
+          ],
+          "group_map": [
+            [
+              "0_0",
+              "0_1",
+              "0_2",
+              "0_3",
+              "0_4",
+              "0_5",
+              "0_6",
+              "0_7",
+              "0_8",
+              "0_9",
+              "0_10",
+              "0_11",
+              "0_12",
+              "0_13",
+              "0_14",
+              "0_15",
+              "0_16",
+              "0_17"
+            ],
+            [
+              "0:merge-probe",
+              "0_18"
+            ],
+            [
+              "0_19",
+              "0_20",
+              "0_21",
+              "0_22"
+            ]
+          ]
+        },
+        "merge": {
+          "refreshed_groups": 1,
+          "refreshed_input_tokens": 1924,
+          "encoder_calls": 1,
+          "rewritten_vectors": 19,
+          "removed_vectors": 1,
+          "regroup_seconds": 0.0002611310001157108,
+          "encode_seconds": 0.04621545999998489,
+          "write_seconds": 0.0032337409998035582,
+          "total_seconds": 0.049710331999904156,
+          "max_rebuild_error": 1.210719347000122e-07,
+          "logical_batches": 1,
+          "reused_inputs": 1,
+          "padded_tokens": 1924,
+          "max_input": 1924,
+          "changed_ids": [
+            "0_0",
+            "0_1",
+            "0_10",
+            "0_11",
+            "0_12",
+            "0_13",
+            "0_14",
+            "0_15",
+            "0_16",
+            "0_17",
+            "0_18",
+            "0_2",
+            "0_3",
+            "0_4",
+            "0_5",
+            "0_6",
+            "0_7",
+            "0_8",
+            "0_9"
+          ],
+          "removed_ids": [
+            "0:merge-probe"
+          ],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.0002611310001157108,
+              "encode_seconds": 0.04621545999998489,
+              "write_seconds": 0.0032337409998035582,
+              "total_seconds": 0.049710331999904156
+            },
+            {
+              "regroup_seconds": 0.0002654170002642786,
+              "encode_seconds": 0.046117275999677076,
+              "write_seconds": 0.0031337489999714307,
+              "total_seconds": 0.049516441999912786
+            }
+          ],
+          "group_map": [
+            [
+              "0_0",
+              "0_1",
+              "0_2",
+              "0_3",
+              "0_4",
+              "0_5",
+              "0_6",
+              "0_7",
+              "0_8",
+              "0_9",
+              "0_10",
+              "0_11",
+              "0_12",
+              "0_13",
+              "0_14",
+              "0_15",
+              "0_16",
+              "0_17",
+              "0_18"
+            ],
+            [
+              "0_19",
+              "0_20",
+              "0_21",
+              "0_22"
+            ]
+          ]
+        },
+        "noop_restored": {
+          "refreshed_groups": 0,
+          "refreshed_input_tokens": 0,
+          "encoder_calls": 0,
+          "rewritten_vectors": 0,
+          "removed_vectors": 0,
+          "regroup_seconds": 0.00015418399971167673,
+          "encode_seconds": 0.00011476300005597295,
+          "write_seconds": 4.851000085182022e-06,
+          "total_seconds": 0.0002737979998528317,
+          "max_rebuild_error": 1.210719347000122e-07,
+          "logical_batches": 0,
+          "reused_inputs": 2,
+          "padded_tokens": 0,
+          "max_input": 0,
+          "changed_ids": [],
+          "removed_ids": [],
+          "timing_trials": [
+            {
+              "regroup_seconds": 0.00015418399971167673,
+              "encode_seconds": 0.00011476300005597295,
+              "write_seconds": 4.851000085182022e-06,
+              "total_seconds": 0.0002737979998528317
+            },
+            {
+              "regroup_seconds": 0.0001547920001030434,
+              "encode_seconds": 5.789399983768817e-05,
+              "write_seconds": 4.602999979397282e-06,
+              "total_seconds": 0.00021728899992012884
+            }
+          ],
+          "group_map": [
+            [
+              "0_0",
+              "0_1",
+              "0_2",
+              "0_3",
+              "0_4",
+              "0_5",
+              "0_6",
+              "0_7",
+              "0_8",
+              "0_9",
+              "0_10",
+              "0_11",
+              "0_12",
+              "0_13",
+              "0_14",
+              "0_15",
+              "0_16",
+              "0_17",
+              "0_18"
+            ],
+            [
+              "0_19",
+              "0_20",
+              "0_21",
+              "0_22"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

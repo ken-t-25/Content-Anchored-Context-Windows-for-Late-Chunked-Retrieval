@@ -1,0 +1,22 @@
+{
+  "status": "verified",
+  "sha256": "a7763554e8e38662c16a42abfb2d3c461888b806bf37b80db5d0c9155505d207",
+  "run_identity": "c712e224be3a91a544be13feed277149182ecf29d44d86375dbb6aeea083d739",
+  "documents": 100,
+  "chunks": 1536,
+  "profiles": 4,
+  "settings": 15,
+  "verified_events": 31500,
+  "warmed_trials": 63000,
+  "noops": 13500,
+  "noop_calls": 0,
+  "max_rebuild_error": 3.0547380447387695e-07,
+  "batch_splits": 86,
+  "table_digests": {
+    "bootstrap.csv": "17aacb1f0b59b60d7d0d10e81a67ceaff3a44255d27eb770f5b13bf5ab72b285",
+    "events.csv": "0b7ff7c4d4f7578c4c845d1ae6c74aaba056ec8686ec607be40db1a963b0f7b8",
+    "metrics.csv": "11c1f2ecf11de9d7a7102df9ffcea4db10144f7eb4f86c7a97cedc4a42adee24",
+    "structure.csv": "8a7bc4857f5a448424f950b8db0daa0b4ed4ca71449e6aa84ff09c857e85da28",
+    "subgroups.csv": "1c8be0d6ae73ec70e78fadb59b3eef48584a76a962343257c538ef33245e1370"
+  }
+}

@@ -1,0 +1,13 @@
+segment,comparator,queries,independent_hits,additional_candidates,misses_adjacent,misses_offset_two,misses_uniform_expected,rescued,lost,rescued_adjacent,rescued_offset_two,rescued_uniform_expected,rescued_seed_above_gold,rescued_both_top10
+all,Anchor,8606,7427,116706,409,283,284.9503,346,480,223,132,122.3159,171,215
+all,Full,8606,7427,116706,409,283,284.9503,390,473,241,147,134.8834,178,224
+all,Local,8606,7427,116706,409,283,284.9503,365,453,267,131,136.4455,154,232
+higher,Anchor,7640,6936,103174,182,125,128.3293,178,412,94,53,54.9644,69,90
+higher,Full,7640,6936,103174,182,125,128.3293,204,410,107,68,62.7506,73,97
+higher,Local,7640,6936,103174,182,125,128.3293,192,384,119,64,64.4287,62,95
+low_with_neighbor,Anchor,428,172,5972,177,89,93.8961,128,24,115,59,53.9558,93,113
+low_with_neighbor,Full,428,172,5972,177,89,93.8961,136,16,115,58,56.5547,92,110
+low_with_neighbor,Local,428,172,5972,177,89,93.8961,142,20,128,55,62.7709,82,122
+low_without_neighbor,Anchor,538,319,7560,50,69,62.725,40,44,14,20,13.3956,9,12
+low_without_neighbor,Full,538,319,7560,50,69,62.725,50,47,19,21,15.5781,13,17
+low_without_neighbor,Local,538,319,7560,50,69,62.725,31,49,20,12,9.2459,10,15

@@ -1,0 +1,191 @@
+{
+  "status": "verified",
+  "rankings": 1500,
+  "slots": 15000,
+  "development_queries": 8606,
+  "overlapping_query_hashes": 0,
+  "overlapping_source_ids": 0,
+  "overlapping_chunk_ids": 0,
+  "fingerprints_verified": [
+    "source",
+    "corpus",
+    "chunks",
+    "queries",
+    "qrels"
+  ],
+  "wrapped_doc_tokens": {
+    "min": 875,
+    "median": 2194.0,
+    "p95": 4120.7,
+    "max": 4503
+  },
+  "chunk_tokens": {
+    "min": 1,
+    "median": 166.0,
+    "p95": 240.0,
+    "max": 506
+  },
+  "chunks_per_doc": {
+    "min": 5,
+    "median": 14.0,
+    "p95": 28.05,
+    "max": 33
+  },
+  "wrapped_query_tokens": {
+    "min": 8,
+    "median": 16.0,
+    "p95": 23.0,
+    "max": 28
+  },
+  "full_late_input_tokens": 234254,
+  "max_chunk_plus_special_tokens": 508,
+  "documents_above_cap": {
+    "1024": 91,
+    "2048": 54,
+    "4096": 7
+  },
+  "paired_checks": {
+    "overall": {
+      "ndcg@10": {
+        "estimate": 0.001900331871623342,
+        "interval_95": [
+          -0.023334020154032156,
+          0.028070431178045103
+        ],
+        "wins": 10,
+        "ties": 76,
+        "losses": 14,
+        "differing_top10": 93
+      },
+      "recall@10": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 100,
+        "losses": 0,
+        "differing_top10": 93
+      }
+    },
+    "cap4096": {
+      "ndcg@10": {
+        "estimate": 0.001900331871623342,
+        "interval_95": [
+          -0.023334020154032156,
+          0.028070431178045103
+        ],
+        "wins": 10,
+        "ties": 76,
+        "losses": 14,
+        "differing_top10": 93
+      },
+      "recall@10": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 100,
+        "losses": 0,
+        "differing_top10": 93
+      }
+    },
+    "cap1024": {
+      "ndcg@10": {
+        "estimate": 0.0020857557553673905,
+        "interval_95": [
+          -0.028759928029880893,
+          0.03366884346373169
+        ],
+        "wins": 15,
+        "ties": 70,
+        "losses": 15,
+        "differing_top10": 100
+      },
+      "recall@10": {
+        "estimate": -0.01,
+        "interval_95": [
+          -0.03,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 99,
+        "losses": 1,
+        "differing_top10": 100
+      }
+    },
+    "cap2048": {
+      "ndcg@10": {
+        "estimate": -0.005944378318267437,
+        "interval_95": [
+          -0.030556654821525725,
+          0.01922678085477015
+        ],
+        "wins": 10,
+        "ties": 76,
+        "losses": 14,
+        "differing_top10": 94
+      },
+      "recall@10": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 100,
+        "losses": 0,
+        "differing_top10": 94
+      }
+    }
+  },
+  "supplementary_ndcg": {
+    "late_minus_long_late": {
+      "estimate": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0,
+      "differing_top10": 9
+    },
+    "late_minus_sticky": {
+      "estimate": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0,
+      "differing_top10": 12
+    },
+    "late_minus_naive": {
+      "estimate": 0.012042243726298509,
+      "interval_95": [
+        -0.032013889772807655,
+        0.056176704916072
+      ],
+      "wins": 25,
+      "ties": 58,
+      "losses": 17,
+      "differing_top10": 100
+    },
+    "content_anchored_minus_naive": {
+      "estimate": 0.01394257559792185,
+      "interval_95": [
+        -0.03116694913679588,
+        0.05922449380630551
+      ],
+      "wins": 23,
+      "ties": 60,
+      "losses": 17,
+      "differing_top10": 100
+    }
+  }
+}
