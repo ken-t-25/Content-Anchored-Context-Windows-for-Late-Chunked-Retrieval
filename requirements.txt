@@ -2,3 +2,7 @@ torch>=2.1
 transformers>=4.40,<5  # jina-bert remote code imports find_pruneable_heads_and_indices, removed in v5
 einops  # harmless if unused; some jina remote-code revisions import it
 pytest
+datasets>=3,<5  # prepare_conteb.py exports
+huggingface-hub>=0.34,<1.0  # newer releases break transformers 4.57
+filelock
+numpy

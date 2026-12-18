@@ -1,0 +1,397 @@
+{
+  "phase": "transfer",
+  "scope": "transfer",
+  "primary": "overall",
+  "source": {
+    "repo": "illuin-conteb/covid-qa",
+    "revision": "df9373821efad895edf07b50a31ecd652b679b93",
+    "split": "train"
+  },
+  "dataset": "conteb-covid-qa",
+  "evaluation_level": "chunk",
+  "coverage": {
+    "document_limit": null,
+    "source_documents": 115,
+    "candidate_documents": 115,
+    "eligible_documents": 112,
+    "candidate_chunks": 3351,
+    "eligible_chunks": 3203,
+    "excluded_documents": {
+      "a8b0b5bd5861355cfdefda4c01164d1d": {
+        "reason": "full_late_document_exceeds_model_limit",
+        "wrapped_tokens": 8598,
+        "model_limit": 8192
+      },
+      "169ebffcc9f9181bb8518fe92b2ca023": {
+        "reason": "full_late_document_exceeds_model_limit",
+        "wrapped_tokens": 8903,
+        "model_limit": 8192
+      },
+      "8348d54305c0b4db33e2fcb73a55c871": {
+        "reason": "full_late_document_exceeds_model_limit",
+        "wrapped_tokens": 8402,
+        "model_limit": 8192
+      }
+    },
+    "source_queries": 1111,
+    "eligible_queries": 998,
+    "eligible_query_source_documents": 109,
+    "excluded_queries": {
+      "test:343": "source_document_outside_eligible_corpus",
+      "test:344": "source_document_outside_eligible_corpus",
+      "test:345": "source_document_outside_eligible_corpus",
+      "test:405": "source_document_outside_eligible_corpus",
+      "test:406": "source_document_outside_eligible_corpus",
+      "test:407": "source_document_outside_eligible_corpus",
+      "test:408": "source_document_outside_eligible_corpus",
+      "test:798": "source_document_outside_eligible_corpus",
+      "test:799": "source_document_outside_eligible_corpus",
+      "test:800": "source_document_outside_eligible_corpus",
+      "test:801": "source_document_outside_eligible_corpus",
+      "test:802": "source_document_outside_eligible_corpus",
+      "test:803": "source_document_outside_eligible_corpus",
+      "test:804": "source_document_outside_eligible_corpus",
+      "test:805": "source_document_outside_eligible_corpus",
+      "test:806": "source_document_outside_eligible_corpus",
+      "test:807": "source_document_outside_eligible_corpus",
+      "test:808": "source_document_outside_eligible_corpus",
+      "test:809": "source_document_outside_eligible_corpus",
+      "test:810": "source_document_outside_eligible_corpus",
+      "test:811": "source_document_outside_eligible_corpus",
+      "test:812": "source_document_outside_eligible_corpus",
+      "test:813": "source_document_outside_eligible_corpus",
+      "test:814": "source_document_outside_eligible_corpus",
+      "test:815": "source_document_outside_eligible_corpus",
+      "test:816": "source_document_outside_eligible_corpus",
+      "test:817": "source_document_outside_eligible_corpus",
+      "test:818": "source_document_outside_eligible_corpus",
+      "test:819": "source_document_outside_eligible_corpus",
+      "test:820": "source_document_outside_eligible_corpus",
+      "test:821": "source_document_outside_eligible_corpus",
+      "test:822": "source_document_outside_eligible_corpus",
+      "test:823": "source_document_outside_eligible_corpus",
+      "test:824": "source_document_outside_eligible_corpus",
+      "test:825": "source_document_outside_eligible_corpus",
+      "test:826": "source_document_outside_eligible_corpus",
+      "test:827": "source_document_outside_eligible_corpus",
+      "test:828": "source_document_outside_eligible_corpus",
+      "test:829": "source_document_outside_eligible_corpus",
+      "test:830": "source_document_outside_eligible_corpus",
+      "test:831": "source_document_outside_eligible_corpus",
+      "test:832": "source_document_outside_eligible_corpus",
+      "test:833": "source_document_outside_eligible_corpus",
+      "test:834": "source_document_outside_eligible_corpus",
+      "test:835": "source_document_outside_eligible_corpus",
+      "test:836": "source_document_outside_eligible_corpus",
+      "test:837": "source_document_outside_eligible_corpus",
+      "test:838": "source_document_outside_eligible_corpus",
+      "test:839": "source_document_outside_eligible_corpus",
+      "test:840": "source_document_outside_eligible_corpus",
+      "test:841": "source_document_outside_eligible_corpus",
+      "test:842": "source_document_outside_eligible_corpus",
+      "test:843": "source_document_outside_eligible_corpus",
+      "test:844": "source_document_outside_eligible_corpus",
+      "test:845": "source_document_outside_eligible_corpus",
+      "test:846": "source_document_outside_eligible_corpus",
+      "test:847": "source_document_outside_eligible_corpus",
+      "test:848": "source_document_outside_eligible_corpus",
+      "test:849": "source_document_outside_eligible_corpus",
+      "test:850": "source_document_outside_eligible_corpus",
+      "test:851": "source_document_outside_eligible_corpus",
+      "test:852": "source_document_outside_eligible_corpus",
+      "test:853": "source_document_outside_eligible_corpus",
+      "test:854": "source_document_outside_eligible_corpus",
+      "test:855": "source_document_outside_eligible_corpus",
+      "test:856": "source_document_outside_eligible_corpus",
+      "test:857": "source_document_outside_eligible_corpus",
+      "test:858": "source_document_outside_eligible_corpus",
+      "test:859": "source_document_outside_eligible_corpus",
+      "test:860": "source_document_outside_eligible_corpus",
+      "test:861": "source_document_outside_eligible_corpus",
+      "test:862": "source_document_outside_eligible_corpus",
+      "test:863": "source_document_outside_eligible_corpus",
+      "test:864": "source_document_outside_eligible_corpus",
+      "test:865": "source_document_outside_eligible_corpus",
+      "test:866": "source_document_outside_eligible_corpus",
+      "test:867": "source_document_outside_eligible_corpus",
+      "test:868": "source_document_outside_eligible_corpus",
+      "test:869": "source_document_outside_eligible_corpus",
+      "test:870": "source_document_outside_eligible_corpus",
+      "test:871": "source_document_outside_eligible_corpus",
+      "test:872": "source_document_outside_eligible_corpus",
+      "test:873": "source_document_outside_eligible_corpus",
+      "test:874": "source_document_outside_eligible_corpus",
+      "test:875": "source_document_outside_eligible_corpus",
+      "test:876": "source_document_outside_eligible_corpus",
+      "test:877": "source_document_outside_eligible_corpus",
+      "test:878": "source_document_outside_eligible_corpus",
+      "test:879": "source_document_outside_eligible_corpus",
+      "test:880": "source_document_outside_eligible_corpus",
+      "test:881": "source_document_outside_eligible_corpus",
+      "test:882": "source_document_outside_eligible_corpus",
+      "test:883": "source_document_outside_eligible_corpus",
+      "test:884": "source_document_outside_eligible_corpus",
+      "test:885": "source_document_outside_eligible_corpus",
+      "test:886": "source_document_outside_eligible_corpus",
+      "test:887": "source_document_outside_eligible_corpus",
+      "test:888": "source_document_outside_eligible_corpus",
+      "test:889": "source_document_outside_eligible_corpus",
+      "test:890": "source_document_outside_eligible_corpus",
+      "test:891": "source_document_outside_eligible_corpus",
+      "test:892": "source_document_outside_eligible_corpus",
+      "test:893": "source_document_outside_eligible_corpus",
+      "test:894": "source_document_outside_eligible_corpus",
+      "test:895": "source_document_outside_eligible_corpus",
+      "test:896": "source_document_outside_eligible_corpus",
+      "test:897": "source_document_outside_eligible_corpus",
+      "test:898": "source_document_outside_eligible_corpus",
+      "test:899": "source_document_outside_eligible_corpus",
+      "test:900": "source_document_outside_eligible_corpus",
+      "test:901": "source_document_outside_eligible_corpus",
+      "test:902": "source_document_outside_eligible_corpus",
+      "test:903": "source_document_outside_eligible_corpus"
+    },
+    "eligible_positive_qrels": 998,
+    "source_positive_qrels": 1111
+  },
+  "fingerprints": {
+    "source": "67ac7772af42f22608752b404c4af1523c6237570a36e60011d54d27aeaa684d",
+    "corpus": "1584280a75862f6533f3f31d99716c5daf55f8186c3eeb43673ad6374d8bc6a6",
+    "chunks": "c93fa060d7542d16a8d29c0374ada3b0bdde716922bc09f0703147bf3c88982c",
+    "queries": "a461896691c916f98c3daf76469caf7a4f5fac4c021757fd1176ecf246bb9cdd",
+    "qrels": "3b2b57e9890771cc94fe1a40584688a5e4e93eac72bea3e842639fe201a2b067"
+  },
+  "development_selection": {
+    "summary": "benchmarks/mldr/development/comparison.json",
+    "dataset": "conteb-mldr",
+    "selection_rule": {
+      "ndcg_tolerance": 0.01,
+      "within": "Each policy's highest development nDCG@10 within the profile",
+      "order": [
+        "lowest input_tokens",
+        "highest ndcg@10",
+        "highest recall@10",
+        "variant_id"
+      ],
+      "pareto_objectives": {
+        "maximize": "ndcg@10",
+        "minimize_separately": [
+          "input_tokens",
+          "encode_seconds"
+        ]
+      }
+    },
+    "profiles": {
+      "overall": {
+        "naive": {
+          "variant_id": "naive",
+          "policy_config": {}
+        },
+        "naive_prefix": {
+          "variant_id": "naive_prefix",
+          "policy_config": {}
+        },
+        "late": {
+          "variant_id": "late",
+          "policy_config": {}
+        },
+        "long_late": {
+          "variant_id": "long_late-cap4096-overlap512",
+          "policy_config": {
+            "context_cap": 4096,
+            "overlap": 512
+          }
+        },
+        "local_contextual": {
+          "variant_id": "local_contextual-cap1024",
+          "policy_config": {
+            "context_cap": 1024
+          }
+        },
+        "sticky": {
+          "variant_id": "sticky-cap4096",
+          "policy_config": {
+            "context_cap": 4096
+          }
+        },
+        "content_anchored": {
+          "variant_id": "content_anchored-cap4096-k8-prefix0",
+          "policy_config": {
+            "context_cap": 4096,
+            "anchor_k": 8,
+            "anchor_prefix": false
+          }
+        }
+      },
+      "cap4096": {
+        "naive": {
+          "variant_id": "naive",
+          "policy_config": {}
+        },
+        "naive_prefix": {
+          "variant_id": "naive_prefix",
+          "policy_config": {}
+        },
+        "late": {
+          "variant_id": "late",
+          "policy_config": {}
+        },
+        "long_late": {
+          "variant_id": "long_late-cap4096-overlap512",
+          "policy_config": {
+            "context_cap": 4096,
+            "overlap": 512
+          }
+        },
+        "local_contextual": {
+          "variant_id": "local_contextual-cap4096",
+          "policy_config": {
+            "context_cap": 4096
+          }
+        },
+        "sticky": {
+          "variant_id": "sticky-cap4096",
+          "policy_config": {
+            "context_cap": 4096
+          }
+        },
+        "content_anchored": {
+          "variant_id": "content_anchored-cap4096-k8-prefix0",
+          "policy_config": {
+            "context_cap": 4096,
+            "anchor_k": 8,
+            "anchor_prefix": false
+          }
+        }
+      },
+      "cap1024": {
+        "naive": {
+          "variant_id": "naive",
+          "policy_config": {}
+        },
+        "naive_prefix": {
+          "variant_id": "naive_prefix",
+          "policy_config": {}
+        },
+        "late": {
+          "variant_id": "late",
+          "policy_config": {}
+        },
+        "long_late": {
+          "variant_id": "long_late-cap1024-overlap128",
+          "policy_config": {
+            "context_cap": 1024,
+            "overlap": 128
+          }
+        },
+        "local_contextual": {
+          "variant_id": "local_contextual-cap1024",
+          "policy_config": {
+            "context_cap": 1024
+          }
+        },
+        "sticky": {
+          "variant_id": "sticky-cap1024",
+          "policy_config": {
+            "context_cap": 1024
+          }
+        },
+        "content_anchored": {
+          "variant_id": "content_anchored-cap1024-k8-prefix0",
+          "policy_config": {
+            "context_cap": 1024,
+            "anchor_k": 8,
+            "anchor_prefix": false
+          }
+        }
+      },
+      "cap2048": {
+        "naive": {
+          "variant_id": "naive",
+          "policy_config": {}
+        },
+        "naive_prefix": {
+          "variant_id": "naive_prefix",
+          "policy_config": {}
+        },
+        "late": {
+          "variant_id": "late",
+          "policy_config": {}
+        },
+        "long_late": {
+          "variant_id": "long_late-cap2048-overlap256",
+          "policy_config": {
+            "context_cap": 2048,
+            "overlap": 256
+          }
+        },
+        "local_contextual": {
+          "variant_id": "local_contextual-cap2048",
+          "policy_config": {
+            "context_cap": 2048
+          }
+        },
+        "sticky": {
+          "variant_id": "sticky-cap2048",
+          "policy_config": {
+            "context_cap": 2048
+          }
+        },
+        "content_anchored": {
+          "variant_id": "content_anchored-cap2048-k8-prefix0",
+          "policy_config": {
+            "context_cap": 2048,
+            "anchor_k": 8,
+            "anchor_prefix": false
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "__init__.py": "296089cb2bd10961a78c64f58649124bd569e1d0bda92c1a5ff7440033fe5bad",
+    "anchored.py": "dc72b405c6e6bf11579d7028e31cedccdb5d3afa575f8197f5d44f02a3468c30",
+    "chunking.py": "c1d8e020f914ecda51da6863c971d87b1f2727bf031cc47e7824e64b8eed5d71",
+    "data.py": "a5bfde96a39b55d7d573fe557717aa09790d56bd6b35faaea7dcd9492c0c55f8",
+    "dependency.py": "ffd7d534537d300faa7e483c9347f660a0d8d1a68614562b04f6c4db27d61601",
+    "development_checkpoint.py": "083c7d61084171e3b466ac3aad087fb848e25a3cf35d3c1660080014e0060902",
+    "development_data.py": "3620caab6ab65858a3eaaf86eca30596bdbf6cf3abce87d5774ed81439da1840",
+    "development_selection.py": "4a2f5697083d46137778ba25c8a334db45e80cc7bf1a5a3f0e3a1de7e30842e2",
+    "directional.py": "ac70183a022611653a045d776175917085a8d0d10bba1d47fa689f004e668711",
+    "encoding.py": "86c8993055724137cc8bd56b96b782a88069624117162fe06cd19da03380ceb5",
+    "group_encoding.py": "1a36c6c4c6994cb307949cbeb09192a1b06b13ce7765819f7eeba8fc71ebabc8",
+    "positional_refresh.py": "2c38dc7090523aeb838e9c35c9b976e023b2d2fb427ca23cb2cc057ba1b7e80d",
+    "retrieval.py": "e5850abd4cff5d90b2656d5bcb97f1770229c09407907ff04eee18d6f1823878",
+    "selective.py": "94c4863cfee98540d6f382d9974e84a6746d5ae5f0e0283256b1039ec7543569",
+    "sticky.py": "7d50e1e70676e2341a320b132082737dff6a66cdbecb5d57b956291372a6856f",
+    "study_data.py": "3d2ddc772df13dea8634bcf4973dce83f378b8eb0ba7729d963036d87b58525e",
+    "study_experiment.py": "9f58c7688e22e05757a6397edb2cc0fd3d36c4dc34e8f37793f998d20d3593be",
+    "study_refresh.py": "aa375d995559f0c73e666aea4a1fbafe1d9a1a812eb0d6b562ebde989e5328a4",
+    "run_conteb_transfer.py": "495f64265ae0b8da40a69c18918a5ad36b936c09d06c2ea7547220d1e6b2bc0d"
+  },
+  "leakage_check": "skipped: cross-dataset transfer; development query hashes are not used",
+  "encoder": {
+    "model": "jinaai/jina-embeddings-v2-small-en",
+    "model_revision": "44e7d1d6caec8c883c2d4b207588504d519788d0",
+    "code_revision": "f3ec4cf7de7e561007f27c9efc7148b0bd713f81",
+    "tokenizer": "jinaai/jina-embeddings-v2-small-en",
+    "tokenizer_revision": "44e7d1d6caec8c883c2d4b207588504d519788d0",
+    "tokenizer_class": "BertTokenizerFast",
+    "tokenizer_sha256": "ee0b14dbe12a2d982076140491b1015609cd7a8730483583218651a84f0a0f49",
+    "max_length": 8192
+  },
+  "runtime": {
+    "device": "mps",
+    "python": "3.11.17",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "project_revision": "d0f6ac0599da803b6c00ffe645f30d1184ee952d"
+  },
+  "device": "mps",
+  "max_attention_cells": 8388608,
+  "replicates": 10000,
+  "seed": 0,
+  "query_batch_size": 32,
+  "noninferiority_note": "The pre-declared decision rule applies to MLDR held-out. On transfer data the Content-Anchored minus Long Late interval is descriptive.",
+  "timing": "Standalone planning, document encoding and pooling per unique selected setting. Shared queries timed separately."
+}
