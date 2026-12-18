@@ -12,7 +12,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from latechunk.anchored import AnchoredGroups  # noqa: E402
+from latechunk.anchored import AnchoredGroups, _plan  # noqa: E402
 from latechunk.encoding import Encoder, encode_late  # noqa: E402
 from latechunk.group_encoding import encode_group_inputs  # noqa: E402
 from latechunk.positional_refresh import PositionalRefresh  # noqa: E402
@@ -29,12 +29,15 @@ from scripts.pilot_anchored import _as_document, _as_sticky, _snapshots  # noqa:
 
 
 def _verify(operation, stats, ids, current, rebuilt):
+    """Compare against a fresh rebuild. With rebuilt=None, only the no-op and ID checks run."""
     if operation.startswith("noop") and any((stats.encoder_calls, stats.refreshed_groups,
                                               stats.refreshed_input_tokens, stats.rewritten_vectors,
                                               stats.removed_vectors)):
         raise AssertionError(f"{operation} refreshed unchanged inputs")
-    if set(ids) != current.keys() or set(ids) != rebuilt.keys():
+    if set(ids) != current.keys() or (rebuilt is not None and set(ids) != rebuilt.keys()):
         raise AssertionError(f"{operation} changed the retrieval units")
+    if rebuilt is None:
+        return asdict(stats) | {"max_rebuild_error": None}
     actual = torch.stack([current[key] for key in ids])
     expected = torch.stack([rebuilt[key] for key in ids])
     torch.testing.assert_close(actual, expected, rtol=1e-5, atol=1e-6)
@@ -52,8 +55,10 @@ def _rebuild_stateless(encoder, method, snapshot, edited, ids, prefix, config):
     return {key: vectors[unit][index] for key, (unit, index) in units.items()}
 
 
-def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_references=None):
+def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_references=None, verify=True):
     """Run one edit history. Optional instrumentation wraps only the incremental calls.
+    With verify=False, fresh rebuilds are skipped. No-op, retrieval-ID, Sticky content and
+    Content-Anchored partition checks still run, because they need no encoding.
 
     A reference cache, when supplied, must be scoped to one document and configuration.
     Stateless policies already measured at an identical setting can be omitted.
@@ -112,6 +117,9 @@ def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_referen
         for method, state in stateless.items():
             stats = update(method, state, lambda s: s.refresh(snapshot, prefix=prefix))
             reference = (method, snapshot, prefix if method == "naive_prefix" else "")
+            if not verify:
+                row[method] = _verify(operation, stats, ids, state.vectors, None)
+                continue
             if reference not in fresh_references:
                 fresh_references[reference] = _rebuild_stateless(
                     encoder, method, snapshot, edited, ids, prefix, configs[method],
@@ -120,34 +128,41 @@ def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_referen
 
         stats = update("long_late", positional, lambda s: s.refresh(edited, ids))
         reference = ("long_late", snapshot)
-        if reference not in fresh_references:
+        if verify and reference not in fresh_references:
             fresh = encode_study_long_late(encoder, [replace(doc, chunks=snapshot, chunked=edited)],
                                            token_cap=long_late.context_cap, overlap=long_late.overlap,
                                            batch_size=long_late.batch_size)
             fresh_references[reference] = dict(zip(ids, fresh, strict=True))
-        row["long_late"] = _verify(operation, stats, ids, positional.vectors, fresh_references[reference])
+        row["long_late"] = _verify(operation, stats, ids, positional.vectors,
+                                   fresh_references[reference] if verify else None)
 
         stats = update("sticky", sticky, sticky_edits.get(operation, lambda s: s.refresh()))
         if sticky.chunks != _as_sticky(snapshot):
             raise AssertionError(f"{operation} changed Sticky content or order")
         reference = ("sticky", snapshot, sticky.group_map)
-        if reference not in fresh_references:
+        if verify and reference not in fresh_references:
             fresh_references[reference] = StickyGroups(
                 encoder, sticky.chunks, group_map=sticky.group_map, **sticky_settings,
             )
-        sticky_rebuild = fresh_references[reference]
-        row["sticky"] = _verify(operation, stats, ids, sticky.vectors, sticky_rebuild.vectors) | {
+        sticky_rebuild = fresh_references[reference].vectors if verify else None
+        row["sticky"] = _verify(operation, stats, ids, sticky.vectors, sticky_rebuild) | {
             "group_map": sticky.group_map,
         }
         anchor_prefix = prefix if anchor.anchor_prefix else ""
         stats = update("content_anchored", anchored, lambda s: s.refresh(snapshot, prefix=anchor_prefix))
         reference = ("content_anchored", snapshot, anchor_prefix)
-        if reference not in fresh_references:
-            fresh_references[reference] = AnchoredGroups(encoder, snapshot, prefix=anchor_prefix, **anchor_settings)
-        anchored_rebuild = fresh_references[reference]
-        if anchored.group_map != anchored_rebuild.group_map:
+        if verify:
+            if reference not in fresh_references:
+                fresh_references[reference] = AnchoredGroups(encoder, snapshot, prefix=anchor_prefix,
+                                                             **anchor_settings)
+            fresh_map = fresh_references[reference].group_map
+        else:
+            fresh_map = tuple(group.chunk_ids for group in _plan(
+                encoder, snapshot, anchor.context_cap, anchor.anchor_k, anchor_prefix))
+        if anchored.group_map != fresh_map:
             raise AssertionError(f"{operation} changed the deterministic anchor partition")
-        row["content_anchored"] = _verify(operation, stats, ids, anchored.vectors, anchored_rebuild.vectors) | {
+        anchored_rebuild = fresh_references[reference].vectors if verify else None
+        row["content_anchored"] = _verify(operation, stats, ids, anchored.vectors, anchored_rebuild) | {
             "group_map": anchored.group_map,
         }
         events[operation] = row

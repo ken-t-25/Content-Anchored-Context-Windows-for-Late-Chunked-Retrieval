@@ -8,7 +8,7 @@ writes per-setting results plus, per profile, a source-paired bootstrap of Conte
 Long Late. Results are checkpointed per setting, so an interrupted run resumes where it stopped.
 
 Example:
-  python scripts/run_conteb_transfer.py --native results/conteb-transfer/covid-qa.json \
+  python scripts/run_covid_qa_transfer.py --native results/conteb-transfer/covid-qa.json \
       --out-dir results/conteb-transfer/covid-qa --device mps
 """
 

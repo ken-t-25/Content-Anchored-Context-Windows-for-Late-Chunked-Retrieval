@@ -45,8 +45,11 @@ def schedule(profiles, variants):
 class AuditUpdates:
     """Replay each warmed update on the same prior state and count physical GPU calls."""
 
-    def __init__(self, meter):
+    def __init__(self, meter, trials=TRIALS):
+        if trials < 1:
+            raise ValueError("Require at least one trial")
         self.meter = meter
+        self.trials = trials
         self.rows = {}
 
     def __call__(self, operation, method, state, change):
@@ -54,7 +57,7 @@ class AuditUpdates:
         prior_inputs = dict(state._outputs)
         # All four refresh implementations construct new dictionaries on commit.
         # Shallow copies share only the immutable pre-update data and the same encoder.
-        targets = [state, *[copy(state) for _ in range(TRIALS - 1)]]
+        targets = [state, *[copy(state) for _ in range(self.trials - 1)]]
         trials = []
         for target in targets:
             if (set(target.vectors) != previous.keys()
@@ -99,9 +102,9 @@ class AuditUpdates:
         return first
 
 
-def sequence_record(encoder, doc, seq, configs, meter, references):
-    audit = AuditUpdates(meter)
-    data = run_sequence(encoder, doc, seq, configs, measure=audit, fresh_references=references)
+def sequence_record(encoder, doc, seq, configs, meter, references, *, verify=True, trials=TRIALS):
+    audit = AuditUpdates(meter, trials)
+    data = run_sequence(encoder, doc, seq, configs, measure=audit, fresh_references=references, verify=verify)
     replacement, inserted, snapshots = seq
     if replacement.token_ids == inserted.token_ids or len(inserted.token_ids) != len(replacement.token_ids):
         raise AssertionError("Expected a token-changing equal-length replacement")

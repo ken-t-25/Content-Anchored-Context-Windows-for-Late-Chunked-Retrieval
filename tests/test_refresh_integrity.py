@@ -265,3 +265,34 @@ def test_pilot_retokenizes_insertions_and_replacements_but_keeps_retained_ids(ha
             assert stats["max_rebuild_error"] <= 1e-6
             if event.startswith("noop"):
                 assert stats["encoder_calls"] == stats["rewritten_vectors"] == 0
+
+
+def test_unverified_sequence_counts_match_verified(harness):
+    from latechunk.development_checkpoint import MeasuredForwards
+    from latechunk.study_data import StudyDocument
+    from latechunk.study_experiment import POLICIES, StudyConfig
+    from scripts.run_mldr_edits import sequence_record
+
+    encoder, _ = harness
+    chunks = tuple(AnchoredChunk(str(i), word, tuple(encoder.tokenizer(
+        word, add_special_tokens=False)["input_ids"])) for i, word in enumerate(
+            ["alpha two", "beta three", "delta", "theta tea", "gamma"]))
+    doc = StudyDocument("doc", "", chunks, _as_document(encoder.tokenizer, "doc", chunks))
+    seq = _snapshots(encoder.tokenizer, chunks, 2)
+    configs = dict.fromkeys(POLICIES, StudyConfig(context_cap=9, overlap=2, anchor_k=8, batch_size=16))
+    meter = MeasuredForwards(encoder, max_attention_cells=32)
+    meter.install()
+    try:
+        checked = sequence_record(encoder, doc, seq, configs, meter, {}, verify=True, trials=1)
+        counted = sequence_record(encoder, doc, seq, configs, meter, {}, verify=False, trials=1)
+    finally:
+        meter.close()
+    stable = ("refreshed_groups", "refreshed_input_tokens", "encoder_calls", "rewritten_vectors",
+              "removed_vectors", "changed_ids", "removed_ids", "padded_tokens")
+    for op, methods in checked["events"].items():
+        for method, row in methods.items():
+            other = counted["events"][op][method]
+            assert len(row["timing_trials"]) == len(other["timing_trials"]) == 1
+            assert row["max_rebuild_error"] is not None and other["max_rebuild_error"] is None
+            assert {k: row[k] for k in stable} == {k: other[k] for k in stable}
+            assert row.get("group_map") == other.get("group_map")

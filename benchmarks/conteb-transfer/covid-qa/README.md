@@ -53,7 +53,7 @@ The source is the ConTEB `illuin-conteb/covid-qa` dataset at revision `df9373821
 
 Three documents exceeded the 8,192-token model limit for Full Late, at 8,402, 8,598 and 8,903 wrapped tokens. They were excluded for every method. Their 113 queries were dropped. Retrieval used exact normalized-vector scores over all 3,203 eligible chunks.
 
-The encoder is `jinaai/jina-embeddings-v2-small-en` at model revision `44e7d1d6`. The runner refuses to start if the loaded encoder differs from the one pinned in the development summary. [run.json](run.json) records the source and content fingerprints, the selected settings for each profile and SHA-256 hashes of every source file. The runtime was Python 3.11.17, torch 2.15.0 and transformers 4.57.6. The recorded `project_revision` is `d0f6ac0`. `scripts/run_conteb_transfer.py` was not yet committed at that revision, so its hash in `sources` identifies the exact runner.
+The encoder is `jinaai/jina-embeddings-v2-small-en` at model revision `44e7d1d6`. The runner refuses to start if the loaded encoder differs from the one pinned in the development summary. [run.json](run.json) records the source and content fingerprints, the selected settings for each profile and SHA-256 hashes of every source file. The runtime was Python 3.11.17, torch 2.15.0 and transformers 4.57.6. The recorded `project_revision` is `d0f6ac0`. The runner was not yet committed at that revision, so its hash in `sources` identifies the exact code. It ran as `run_conteb_transfer.py` and was later renamed `scripts/run_covid_qa_transfer.py`. `sources` keeps the original name.
 
 No development-query leakage check was run, because COVID-QA shares no documents or queries with MLDR.
 
@@ -63,7 +63,7 @@ No development-query leakage check was run, because COVID-QA shares no documents
 python scripts/prepare_conteb.py --repo illuin-conteb/covid-qa \
     --revision df9373821efad895edf07b50a31ecd652b679b93 --source-split train \
     --dataset conteb-covid-qa --split test --out results/conteb-transfer/covid-qa.json
-python scripts/run_conteb_transfer.py --native results/conteb-transfer/covid-qa.json \
+python scripts/run_covid_qa_transfer.py --native results/conteb-transfer/covid-qa.json \
     --out-dir results/conteb-transfer/covid-qa --device mps
 ```
 
