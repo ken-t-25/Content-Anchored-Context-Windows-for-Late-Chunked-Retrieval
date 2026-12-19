@@ -210,12 +210,15 @@ def test_encoder_records_loaded_revisions_and_enforces_model_limit(monkeypatch, 
 
     class Model:
         config = SimpleNamespace(_commit_hash=model_commit, max_position_embeddings=64)
+        calls = []
 
         def to(self, device):
             assert device == "cpu"
+            self.calls.append("to")
             return self
 
         def eval(self):
+            self.calls.append("eval")
             return self
 
     def load_model(name, *, revision, trust_remote_code, code_revision):
@@ -246,3 +249,4 @@ def test_encoder_records_loaded_revisions_and_enforces_model_limit(monkeypatch, 
         model_name, model_commit, tokenizer_commit, code_commit
     )
     assert encoder.max_length == 64
+    assert encoder.model.calls == ["to", "eval"]

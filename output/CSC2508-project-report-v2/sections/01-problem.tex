@@ -1,0 +1,28 @@
+\begin{center}
+{\fontsize{18}{21}\selectfont\bfseries\color{ink} Content-Anchored Context Windows\\[1pt] for Late-Chunked Retrieval\par}
+\vspace{2pt}
+\ifdefined\CourseSubmission
+\input{sections/authors.local.tex}
+\else
+{\normalsize Tianlei Pang\qquad Kent Chen\par}
+\fi
+\end{center}
+\vspace{-4pt}
+\topic{Abstract}
+How many vectors must a retrieval system replace when one paragraph changes? We fix the searchable chunks and vary which chunks share an encoder input. On 900 matched edits to 100 MLDR documents, content-anchored windows refreshed 49.3\% fewer input tokens than the development-selected Long Late baseline. Mean warm refresh time fell from 74.82 to 30.66~ms. Shorter inputs explain part of this comparison. Against a control with identical initial groups, content anchors saved 20.6\% of refreshed tokens overall but cost more on equal-length replacements. On the original held-out corpus, the difference in \nd{} was $+0.00190$ with a paired 95\% interval of $[-0.02333,+0.02807]$. The interval crosses our prespecified $-0.02$ margin. Transferred unchanged to COVID-QA, the token saving rose to 61.1\%, although independent chunks retrieved best there. With a frozen InSeNT-trained ColBERT encoder, every contextual policy beat independent encoding, and content anchors trailed Long Late by 0.014 to 0.018 \nd{}. We find a measurable maintenance benefit under positional shifts, with retrieval quality still uncertain.
+
+\section{The maintenance problem}
+In a document index, a paragraph can keep its words and its identifier while its vector becomes stale. A joint encoder may have read a neighbouring paragraph that has since changed. An insertion can also shift the boundaries of later encoder inputs. We study these two sources of work separately, holding the units returned to the user fixed.
+
+\plot{insertion}
+\capfig{An observed insertion in MLDR training document 4350. Lines below the chunks mark encoder groups. The anchor after chunk 2 moves with its text, preserving ten downstream vectors. Keeping the cuts at their old positions requires rewriting all 14 vectors.}
+
+The insertion changes the first group's length from three to four chunks. A boundary that follows chunk 2 leaves the next group starting at chunk 3. A boundary after the third position now falls just before chunk 2. That single difference changes which neighbours the later chunks see.
+
+\topic{RQ1.}
+With the same encoder and retrieval chunks, how do document-wide, positional and local context compare in retrieval quality and exact refresh cost?
+
+\topic{RQ2.}
+Can content anchors reduce this cost while retaining quality relative to tuned Long Late? How do they compare with prefix enrichment and with a stored group map?
+
+Our contribution to the course project is a controlled test of the encoding-window layer. We measure how much work remains after an edit, verify every incremental build and use a matched control to separate the effect of moving boundaries from that of shorter inputs. We then transfer the frozen settings to COVID-QA and repeat the quality comparison with a trained contextual encoder.

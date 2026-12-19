@@ -653,19 +653,19 @@
     "development_data.py": "3620caab6ab65858a3eaaf86eca30596bdbf6cf3abce87d5774ed81439da1840",
     "development_selection.py": "4a2f5697083d46137778ba25c8a334db45e80cc7bf1a5a3f0e3a1de7e30842e2",
     "directional.py": "ac70183a022611653a045d776175917085a8d0d10bba1d47fa689f004e668711",
-    "encoding.py": "86c8993055724137cc8bd56b96b782a88069624117162fe06cd19da03380ceb5",
-    "group_encoding.py": "1a36c6c4c6994cb307949cbeb09192a1b06b13ce7765819f7eeba8fc71ebabc8",
+    "encoding.py": "7e73122ce988c6f1af44fbd32a8819064492c31fadf802c9e6d3efa54430fae6",
+    "group_encoding.py": "0e4e906f260f0176e67e59ec1da80f70efa5a7d8ff8263be4499e54c12663a19",
     "positional_refresh.py": "2c38dc7090523aeb838e9c35c9b976e023b2d2fb427ca23cb2cc057ba1b7e80d",
     "retrieval.py": "e5850abd4cff5d90b2656d5bcb97f1770229c09407907ff04eee18d6f1823878",
     "selective.py": "94c4863cfee98540d6f382d9974e84a6746d5ae5f0e0283256b1039ec7543569",
     "sticky.py": "7d50e1e70676e2341a320b132082737dff6a66cdbecb5d57b956291372a6856f",
     "study_data.py": "3d2ddc772df13dea8634bcf4973dce83f378b8eb0ba7729d963036d87b58525e",
-    "study_experiment.py": "9f58c7688e22e05757a6397edb2cc0fd3d36c4dc34e8f37793f998d20d3593be",
+    "study_experiment.py": "d8a21811c6da04c2d5f8330ce253818d7ad01b036303810436f288ed43fab62a",
     "study_refresh.py": "aa375d995559f0c73e666aea4a1fbafe1d9a1a812eb0d6b562ebde989e5328a4",
-    "run_conteb_updates.py": "05767db12667563b999fe378d53956acb6249ff5d58754e5ec6c3493648a3f74",
+    "run_covid_qa_updates.py": "f2a470fab8e6cd502eebc6345b7c0d50573caf9b26d90fe769616b3291203e7b",
     "run_mldr_edits.py": "bcd6387f4bf607153e874bd1c9765efb9bc49981356e4186e6113348b727b838",
     "run_study_edits.py": "3b769bb157cd3c4ea2f53c56c9203bd51d34af0bad12e0e7011d08ec043adfaa",
-    "run_conteb_transfer.py": "495f64265ae0b8da40a69c18918a5ad36b936c09d06c2ea7547220d1e6b2bc0d"
+    "run_covid_qa_transfer.py": "7310242455039d13483fbe767850d11bc54c43ae702aff57ad2fd308f4ae0948"
   },
   "encoder": {
     "model": "jinaai/jina-embeddings-v2-small-en",
@@ -682,7 +682,7 @@
     "python": "3.11.17",
     "torch": "2.15.0",
     "transformers": "4.57.6",
-    "project_revision": "c0eb8ca0883b5f1205ec090f5326bd7912432865"
+    "project_revision": "6a8586a0d755f74d0ffc07337631b1e8cdb99ab6"
   },
   "device": "mps",
   "max_attention_cells": 8388608,

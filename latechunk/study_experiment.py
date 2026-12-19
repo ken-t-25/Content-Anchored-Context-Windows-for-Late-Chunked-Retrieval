@@ -101,7 +101,8 @@ def runtime_provenance(encoder) -> dict:
 
 def encoder_provenance(encoder) -> dict:
     tokenizer = encoder.tokenizer
-    return {
+    input_format = encoder.input_format() if callable(getattr(encoder, "input_format", None)) else None
+    provenance = {
         "model": getattr(encoder, "model_name", None),
         "model_revision": getattr(encoder, "model_revision", None),
         "code_revision": getattr(encoder, "code_revision", None),
@@ -111,6 +112,9 @@ def encoder_provenance(encoder) -> dict:
         "tokenizer_sha256": fingerprint(tokenizer.backend_tokenizer.to_str()) if getattr(tokenizer, "is_fast", False) else None,
         "max_length": encoder.max_length,
     }
+    if input_format is not None:  # Absent for the Jina study format, so its provenance is unchanged.
+        provenance["input_format"] = input_format
+    return provenance
 
 
 def read_frozen_config(path: Path) -> dict:
@@ -307,7 +311,7 @@ def run_quality(encoder, dataset: StudyDataset, config: StudyConfig, *, policy_c
         }
     expected_rows = dataset.coverage["eligible_chunks"]
     started = perf_counter()
-    query_vectors = encoder.encode_texts([q.text for q in dataset.queries], batch_size=config.query_batch_size)
+    query_vectors = encoder.encode_queries([q.text for q in dataset.queries], batch_size=config.query_batch_size)
     query_seconds = perf_counter() - started
     methods = {}
     for method, settings in configs.items():

@@ -8,7 +8,7 @@ from typing import Iterator, Mapping, Sequence
 import torch
 import torch.nn.functional as F
 
-from .encoding import Encoder, _template_special_counts, _validate_batch_size, pool_spans
+from .encoding import CHUNK_SEPARATOR_ATTR, Encoder, _template_special_counts, _validate_batch_size, pool_spans
 
 
 @dataclass(frozen=True)
@@ -20,9 +20,12 @@ class GroupInput:
 def group_input(tokenizer, chunks: Sequence[Sequence[int]], prefix: Sequence[int] = ()) -> GroupInput:
     wrap = tokenizer.build_inputs_with_special_tokens
     offset, trailing = _template_special_counts(tokenizer)
+    separator = tuple(getattr(tokenizer, CHUNK_SEPARATOR_ATTR, ()))
     content = list(prefix)
     spans = []
-    for tokens in chunks:
+    for index, tokens in enumerate(chunks):
+        if index and separator:
+            content.extend(separator)  # Between chunks only. The template supplies the final [SEP].
         start = offset + len(content)
         content.extend(tokens)
         spans.append((start, offset + len(content)))

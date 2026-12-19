@@ -15,6 +15,8 @@ from .chunking import ChunkedDoc
 # Pinned revision of jinaai/jina-bert-implementation (remote modeling code for jina-embeddings-v2-*-en).
 JINA_BERT_CODE_REVISION = "f3ec4cf7de7e561007f27c9efc7148b0bd713f81"
 MAX_PREFIX_TOKENS = 64
+# Tokenizer attribute read by group_input: token IDs placed between adjacent chunks of one encoder input.
+CHUNK_SEPARATOR_ATTR = "latechunk_chunk_separator_ids"
 
 # embed_fn: list of token-id lists -> list of (len_i, d) token-embedding tensors
 EmbedFn = Callable[[Sequence[Sequence[int]]], list[torch.Tensor]]
@@ -39,6 +41,34 @@ def _validate_inputs(inputs: Sequence[Sequence[int]], max_length: int) -> None:
             raise ValueError("Encoder inputs must contain at least one token")
         if len(ids) > max_length:
             raise ValueError(f"Sequence of {len(ids)} tokens exceeds max_length={max_length}")
+
+
+def _install_single_template(tokenizer) -> None:
+    """Make build_inputs_with_special_tokens follow the tokenizer's own single-sequence template.
+
+    Generic PreTrainedTokenizerFast tokenizers (for example ModernBERT) apply [CLS] ... [SEP] only in
+    their backend post-processor, and their build_inputs_with_special_tokens returns ids unchanged.
+    The study wraps pre-tokenized ids with that method, so it would silently drop the special tokens.
+    BERT-style tokenizers, including Jina's, already wrap and are left untouched.
+    """
+    build = getattr(tokenizer, "build_inputs_with_special_tokens", None)
+    if build is None or not callable(tokenizer) or build([-1]) != [-1]:
+        return
+    content = tokenizer("a", add_special_tokens=False)["input_ids"]
+    wrapped = tokenizer("a", add_special_tokens=True)["input_ids"]
+    if wrapped == content:
+        return  # The tokenizer adds no special tokens at all.
+    starts = [i for i in range(len(wrapped) - len(content) + 1) if wrapped[i:i + len(content)] == content]
+    if len(starts) != 1:
+        raise ValueError("Cannot locate content in the tokenizer's single-sequence template")
+    leading, trailing = wrapped[:starts[0]], wrapped[starts[0] + len(content):]
+
+    def build_inputs_with_special_tokens(token_ids_0, token_ids_1=None):
+        if token_ids_1 is not None:
+            raise ValueError("Pair templates are not used by the study")
+        return [*leading, *token_ids_0, *trailing]
+
+    tokenizer.build_inputs_with_special_tokens = build_inputs_with_special_tokens
 
 
 def _resolved_tokenizer_revision(tokenizer, model_name: str, revision: str | None) -> str | None:
@@ -68,7 +98,21 @@ class Encoder:
         *,
         model_revision: str | None = None,
         tokenizer_revision: str | None = None,
+        trust_remote_code: bool = True,
+        query_prompt: str = "",
+        document_prompt: str = "",
+        chunk_separator: bool = False,
     ):
+        """The defaults reproduce the Jina study encoder exactly.
+
+        Contextual checkpoints trained with their own input format (for example InSeNT) can set:
+          query_prompt     text prepended to each query by encode_queries.
+          document_prompt  text whose tokens are inserted after [CLS] in every document-side input.
+                           Their outputs are dropped, so span positions are unchanged. max_length
+                           shrinks by the prompt length.
+          chunk_separator  place the tokenizer's [SEP] between adjacent chunks of one input. Group
+                           inputs carry it, and pooled chunk spans never include it.
+        """
         from transformers import AutoModel, AutoTokenizer
 
         if not isinstance(max_length, Integral) or isinstance(max_length, bool) or max_length <= 0:
@@ -78,20 +122,37 @@ class Encoder:
         self.model_name = model_name
         tokenizer_revision = model_revision if tokenizer_revision is None else tokenizer_revision
         self.tokenizer = AutoTokenizer.from_pretrained(model_name, revision=tokenizer_revision)
-        self.model = (
-            AutoModel.from_pretrained(
+        _install_single_template(self.tokenizer)
+        if trust_remote_code:
+            model = AutoModel.from_pretrained(
                 model_name, revision=model_revision, trust_remote_code=True, code_revision=code_revision
             )
-            .to(self.device)
-            .eval()
-        )
+        else:
+            model = AutoModel.from_pretrained(model_name, revision=model_revision)
+        self.model = model.to(self.device).eval()
         self.max_length = max_length
         model_limit = getattr(self.model.config, "max_position_embeddings", None)
         if isinstance(model_limit, Integral) and model_limit > 0:
             self.max_length = min(max_length, model_limit)
         self.model_revision = getattr(self.model.config, "_commit_hash", None) or model_revision
         self.tokenizer_revision = _resolved_tokenizer_revision(self.tokenizer, model_name, tokenizer_revision)
-        self.code_revision = code_revision
+        self.code_revision = code_revision if trust_remote_code else None
+        self.query_prompt = query_prompt
+        self.document_prompt = document_prompt
+        self.chunk_separator = chunk_separator
+        self._document_prefix_ids: tuple[int, ...] = ()
+        self._query_mode = False
+        if document_prompt:
+            self._document_prefix_ids = tuple(
+                self.tokenizer(document_prompt, add_special_tokens=False, truncation=False)["input_ids"]
+            )
+            if self.tokenizer.cls_token_id is None:
+                raise ValueError("A document prompt requires a tokenizer with a leading [CLS] token")
+            self.max_length -= len(self._document_prefix_ids)
+        if chunk_separator:
+            if self.tokenizer.sep_token_id is None:
+                raise ValueError("Chunk separators require a tokenizer [SEP] token")
+            setattr(self.tokenizer, CHUNK_SEPARATOR_ATTR, (self.tokenizer.sep_token_id,))
         model_module = type(self.model).__module__
         if model_module.startswith("transformers_modules."):
             for segment in reversed(model_module.split(".")):
@@ -105,6 +166,11 @@ class Encoder:
         _validate_inputs(batch_ids, self.max_length)
         if len(batch_ids) == 0:
             return []
+        prefix = () if getattr(self, "_query_mode", False) else getattr(self, "_document_prefix_ids", ())
+        if prefix:
+            if any(x[0] != self.tokenizer.cls_token_id for x in batch_ids):
+                raise ValueError("Document prompt insertion expects inputs that start with [CLS]")
+            batch_ids = [[x[0], *prefix, *x[1:]] for x in batch_ids]
         lens = [len(x) for x in batch_ids]
         pad = self.tokenizer.pad_token_id
         ids = torch.full((len(batch_ids), max(lens)), pad, dtype=torch.long)
@@ -114,6 +180,9 @@ class Encoder:
             mask[i, : len(x)] = 1
         out = self.model(input_ids=ids.to(self.device), attention_mask=mask.to(self.device))[0]
         out = out.float().cpu()
+        if prefix:
+            # Drop the prompt rows so positions match the caller's input exactly.
+            return [torch.cat([out[i, :1], out[i, 1 + len(prefix):n]]) for i, n in enumerate(lens)]
         return [out[i, :n] for i, n in enumerate(lens)]
 
     def embed_fn(self, batch_size: int = 16) -> EmbedFn:
@@ -136,6 +205,25 @@ class Encoder:
             return self.encode_token_ids([], batch_size=batch_size)
         enc = self.tokenizer(inputs, add_special_tokens=True, truncation=False, verbose=False)
         return self.encode_token_ids(enc["input_ids"], batch_size=batch_size)
+
+    def encode_queries(self, texts: Sequence[str], batch_size: int = 64) -> torch.Tensor:
+        """encode_texts with the query prompt and without the document prompt."""
+        self._query_mode = True
+        try:
+            prompt = getattr(self, "query_prompt", "")
+            return self.encode_texts([prompt + text for text in texts], batch_size=batch_size)
+        finally:
+            self._query_mode = False
+
+    def input_format(self) -> dict | None:
+        """Non-default input conventions, for provenance. None for the Jina study format."""
+        query = getattr(self, "query_prompt", "")
+        document = getattr(self, "document_prompt", "")
+        separator = getattr(self, "chunk_separator", False)
+        if not (query or document or separator):
+            return None
+        return {"query_prompt": query, "document_prompt": document,
+                "document_prompt_tokens": len(getattr(self, "_document_prefix_ids", ())), "chunk_separator": separator}
 
     def encode_token_ids(self, ids: Sequence[Sequence[int]], batch_size: int = 64) -> torch.Tensor:
         """Mean-pool and L2-normalize inputs that already include any special tokens."""

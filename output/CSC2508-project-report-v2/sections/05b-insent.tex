@@ -1,0 +1,33 @@
+\section{A trained contextual encoder}
+
+Jina was never trained to use late-chunking context. Do the conclusions survive an encoder that was? ConTEB's InSeNT trains with in-sequence negatives so that each chunk vector uses its surrounding document~\cite{conteb}. We evaluated released InSeNT checkpoints frozen, under the same seven policies and settings, each in its authors' input format. Nothing was trained or re-tuned.
+
+\topic{Checking the checkpoints.}
+ModernColBERT + InSeNT (149M parameters) keeps each chunk's contextualized token vectors. It scores chunks by late interaction~\cite{colbert}: each query token takes its best cosine match in the chunk, and the matches are summed. Its Full Late scores reproduced the paper exactly, with 0.901 on held-out MLDR and 0.677 on COVID-QA, against 90.1 and 67.7 published. The untrained base gave 0.836 and 0.759, against 84.1 and 75.5. The released ModernBERT-large + InSeNT checkpoint did not reproduce. Its Full Late scored 0.712 and 0.361 with mean pooling, against 88.7 and 56.0, and 0.826 and 0.712 under late interaction. Our pipeline did reproduce that model's untrained base, so we exclude that checkpoint and report ModernColBERT. Its 8,191-token limit admits all 115 COVID-QA documents and 1,111 queries.
+
+\tabtitle{ModernColBERT + InSeNT, frozen, with the Jina-selected settings.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Held-out MLDR, 100 queries} & \multicolumn{2}{c}{COVID-QA, 1,111 queries}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & \nd{} & \rec{} & \nd{} & \rec{}\\
+\midrule
+Independent & 0.82853 & 0.94 & 0.62997 & 0.7984\\
+Independent + Prefix & 0.77873 & 0.95 & 0.66489 & 0.8128\\
+\textbf{Full Late} & \textbf{0.90120} & 0.99 & \textbf{0.67667} & 0.8101\\
+Long Late & \textbf{0.90120} & 0.99 & 0.67589 & 0.8137\\
+Local Contextual & 0.88344 & 0.97 & 0.66388 & 0.8119\\
+Sticky ID Groups & 0.89989 & 0.99 & 0.67455 & 0.8155\\
+Content-Anchored & 0.88753 & 1.00 & 0.65812 & 0.8074\\
+\bottomrule
+\end{tabular*}\par}
+
+\topic{Context now helps.}
+Full Late beat Independent by $+0.07267$ $[+0.01827,+0.12942]$ on held-out MLDR and by $+0.04670$ $[+0.02339,+0.07232]$ on COVID-QA. Every contextual policy outscored Independent on both corpora. This reverses the Jina result on COVID-QA and agrees with the ConTEB paper: untrained encoders lose from late chunking, while InSeNT training makes the surrounding text useful.
+
+\topic{Content anchors trail slightly.}
+\ca{} kept most of that gain, at $+0.05900$ over Independent on MLDR and $+0.02815$ on COVID-QA. Against Long Late it scored $-0.01368$ $[-0.04460,+0.01527]$ and $-0.01777$ $[-0.03071,-0.00598]$. The MLDR interval crosses the $-0.02$ margin, as with Jina. Full Late, Long Late and Sticky led narrowly, plausibly because 4,096-token windows give each chunk more context than anchored groups.
+
+\topic{Caveats.}
+InSeNT was trained on the MLDR training split, which overlaps our development data, but not on COVID-QA. The settings were selected with Jina. ColBERT pads each query with masked tokens. We scored them as zero vectors, as FlashAttention-2 returns on CUDA. Keeping their outputs, as our laptop's attention kernel does, lowered every score by 0.6 to 11.7 points. It also moved the MLDR anchor contrast to $+0.00190$ $[-0.02790,+0.03010]$, while COVID-QA stayed negative. We did not repeat the update study with this encoder. Which inputs an edit invalidates depends on the grouping, not the weights, so only token counts would change, through the tokenizer.

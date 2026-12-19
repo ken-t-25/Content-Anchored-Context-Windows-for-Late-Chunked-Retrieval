@@ -100,7 +100,7 @@ def evaluate(encoder, dataset, variants, meter, output, run_id, query_batch_size
     width = encoder.model.config.hidden_size
     meter.reset()
     started = perf_counter()
-    queries = encoder.encode_texts([q.text for q in dataset.queries], batch_size=query_batch_size)
+    queries = encoder.encode_queries([q.text for q in dataset.queries], batch_size=query_batch_size)
     query_stats = meter.statistics | {"encode_seconds": perf_counter() - started}
     check_vectors(queries, len(dataset.queries), width)
     query_stats["vectors_sha256"] = tensor_digest(queries)

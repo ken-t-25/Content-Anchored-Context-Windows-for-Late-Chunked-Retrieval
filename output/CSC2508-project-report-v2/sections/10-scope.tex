@@ -1,0 +1,40 @@
+\appendix
+\section{Scope and reproducibility}
+
+\topic{Completed scope.}
+The study reproduced the SciFact baseline, evaluated seven frozen policies on MLDR, tested incremental correctness and measured the effect of positional shifts. It then transferred the settings to COVID-QA and evaluated frozen InSeNT checkpoints. The quality comparison on the original 100 queries is the primary held-out result. Subsequent controls using these queries and analyses on development data are exploratory. Intervals are pointwise and unadjusted for the additional comparisons.
+
+\topic{Open items from the proposal.}
+We have no descriptive Insurance evaluation or manually audited retrieval scores after semantic edits. The observations concern English text, two encoder families and the common model-eligible corpus. We cannot infer performance on longer excluded sources, new domains, or revised answers. A disjoint replication of the text versus token comparison stopped at 11 of 24 temporary GPU blocks, before ranking. No partial scores enter the analysis.
+
+\topic{Execution.}
+We used Jina v2 small English in FP32 on a Tesla T4 with PyTorch 2.14.1 and Transformers 4.57.0 for the primary MLDR runs. The encoder and tokenizer revision starts with \code{44e7d1d6}. The maximum document and query batches were 16 and 32. The source revisions for ConTEB MLDR train and evaluation start with \code{b2748b9a} and \code{c92e3959}. The archived audit verified all 1,500 rankings across 15 distinct test settings. It found no overlapping query text hashes, source IDs or chunk IDs between the two splits. The COVID-QA and InSeNT runs used Apple MPS in FP32. Their run records give revisions and source hashes.
+
+\topic{Evidence files.}
+The companion source package contains the 27-setting development summary, the seven frozen rows, figure inputs and a digest list for the archived results. Its checks operate on saved outputs. Raw documents and model weights are outside the package.
+
+\topic{Provenance.}
+Data came from the ConTEB \href{https://huggingface.co/datasets/illuin-conteb/mldr-conteb-train}{MLDR training} and \href{https://huggingface.co/datasets/illuin-conteb/mldr-conteb-eval}{evaluation} exports. The original project checkout was based on \code{e2abc96} with additional local experiment scripts. The run manifests record the actual code and data hashes. The repository revision alone does not identify all measurement code.
+
+\topic{Interpretation of timing.}
+The T4 measurements used warmed caches for refresh and separate full builds for retrieval. Source resampling does not measure hardware variation. The original runs logged memory allocation warnings. The completed runs retained the prescribed policies and passed their numerical checks.
+
+\begingroup
+\renewcommand{\refname}{References}
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.4pt}
+\setlength{\parskip}{0pt}
+\bibitem{chen} T.~Chen et al. \href{https://aclanthology.org/2024.emnlp-main.845/}{Dense X Retrieval: What Retrieval Granularity Should We Use?} EMNLP, 2024.
+\bibitem{late} M.~G\"unther et al. \href{https://arxiv.org/abs/2409.04701v3}{Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models}. arXiv:2409.04701, v3, 2025. Section 4.1, Table 2 and Algorithm 2.
+\bibitem{conteb} M.~Conti et al. \href{https://aclanthology.org/2025.emnlp-main.1150/}{Context is Gold to find the Gold Passage: Evaluating and Training Contextual Document Embeddings}. EMNLP, 2025.
+\bibitem{bian} Y.~Bian et al. \href{https://arxiv.org/abs/2610.31019}{Chunk Recomputation under Real Document Revisions: Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}. Preprint, 2026.
+\bibitem{caspari} L.~Caspari et al. \href{https://arxiv.org/abs/2608.16586}{When Is Complex Chunking Worth It? A Multi-Objective Evaluation of Chunking Methods at Scale}. Preprint, 2026.
+\bibitem{stead} Steadlith contributors. \href{https://steadlith.readthedocs.io/en/stable/algorithm/}{Content-defined chunking algorithm}. Software documentation.
+\bibitem{kara} KARA contributors. \href{https://github.com/mzakizadeh/kara}{A Python toolkit for efficient document updates in RAG systems}. Software repository.
+\bibitem{scifact} D.~Wadden et al. \href{https://aclanthology.org/2020.emnlp-main.609/}{Fact or Fiction: Verifying Scientific Claims}. EMNLP, 2020.
+\bibitem{covidqa} T.~M\"oller et al. \href{https://aclanthology.org/2020.nlpcovid19-acl.18/}{COVID-QA: A Question Answering Dataset for COVID-19}. NLP-COVID19 Workshop at ACL, 2020.
+\bibitem{colbert} O.~Khattab and M.~Zaharia. \href{https://arxiv.org/abs/2004.12832}{ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT}. SIGIR, 2020.
+\bibitem{jiang} C.~Jiang, W.~Xu and S.~Stevens. \href{https://aclanthology.org/2022.emnlp-main.641/}{arXivEdits: Understanding the Human Revision Process in Scientific Writing}. EMNLP, 2022.
+\end{thebibliography}
+\endgroup

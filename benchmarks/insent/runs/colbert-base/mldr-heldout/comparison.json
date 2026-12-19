@@ -1,0 +1,127 @@
+{
+  "status": "partial",
+  "run_identity": "9a59ee07e756d7ee20c3cebdec515a657015ef015e2a9001dda2974c033f4400",
+  "query_tokens_sha256": "19bb8c54f9227bf90ae26e4ec310011bc212a0b22543f7d9620510b39aedcf33",
+  "comparison": {
+    "methods": {
+      "naive": "naive",
+      "late": "late"
+    },
+    "source_paired_bootstrap": {
+      "late_minus_naive": {
+        "primary": {
+          "ndcg@10": {
+            "estimate": 0.002151807433407907,
+            "interval_95": [
+              -0.02535822808836815,
+              0.03010998198718104
+            ],
+            "sources": 100,
+            "replicates": 10000,
+            "seed": 0
+          },
+          "recall@10": {
+            "estimate": 0.01,
+            "interval_95": [
+              -0.02,
+              0.05
+            ],
+            "sources": 100,
+            "replicates": 10000,
+            "seed": 0
+          }
+        },
+        "expanded": {
+          "ndcg@10": {
+            "estimate": 0.031663072434328095,
+            "interval_95": [
+              -0.01862273888171505,
+              0.08580208434964337
+            ],
+            "sources": 100,
+            "replicates": 10000,
+            "seed": 0
+          },
+          "recall@10": {
+            "estimate": 0.04,
+            "interval_95": [
+              -0.01,
+              0.1
+            ],
+            "sources": 100,
+            "replicates": 10000,
+            "seed": 0
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "naive": {
+      "run_identity": "9a59ee07e756d7ee20c3cebdec515a657015ef015e2a9001dda2974c033f4400",
+      "variant_id": "naive",
+      "policy": "naive",
+      "query_tokens_sha256": "19bb8c54f9227bf90ae26e4ec310011bc212a0b22543f7d9620510b39aedcf33",
+      "encoder_calls": 96,
+      "input_tokens": 255353,
+      "padded_input_tokens": 261151,
+      "encoding_groups": 1535,
+      "encoder_seconds": 30.08067916694563,
+      "max_padded_length": 625,
+      "status": "complete",
+      "effective_config": {
+        "context_cap": 1024,
+        "overlap": 256,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "chunks": 1536,
+      "chunk_tokens": 252284,
+      "chunk_tokens_sha256": "8cb7f3c6992acc9e732b20e1b36d0365b478714e6f2e5ebf51efb62b1cf735e5",
+      "encode_seconds": 30.333860583021306,
+      "score_seconds": 1.8466732919914648,
+      "query_seconds": 0.6195635829935782,
+      "ndcg@10": 0.8341147436619851,
+      "recall@10": 0.95,
+      "ndcg@10_expanded": 0.7500051517266854,
+      "recall@10_expanded": 0.92
+    },
+    "late": {
+      "run_identity": "9a59ee07e756d7ee20c3cebdec515a657015ef015e2a9001dda2974c033f4400",
+      "variant_id": "late",
+      "policy": "late",
+      "query_tokens_sha256": "19bb8c54f9227bf90ae26e4ec310011bc212a0b22543f7d9620510b39aedcf33",
+      "encoder_calls": 74,
+      "input_tokens": 253920,
+      "padded_input_tokens": 255139,
+      "encoding_groups": 100,
+      "encoder_seconds": 53.3368935760227,
+      "max_padded_length": 4760,
+      "status": "complete",
+      "effective_config": {
+        "context_cap": 1024,
+        "overlap": 256,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "chunks": 1536,
+      "chunk_tokens": 252284,
+      "chunk_tokens_sha256": "4d56ed0d466fc197f22c8470eaf44779c14b7b9f1c8804b6dff7b4128b400906",
+      "encode_seconds": 53.5671158330224,
+      "score_seconds": 1.9012137500103563,
+      "query_seconds": 0.6195635829935782,
+      "ndcg@10": 0.8362665510953929,
+      "recall@10": 0.96,
+      "ndcg@10_expanded": 0.7816682241610134,
+      "recall@10_expanded": 0.96
+    }
+  }
+}
