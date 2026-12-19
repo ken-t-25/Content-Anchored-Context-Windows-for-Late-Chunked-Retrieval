@@ -1,0 +1,35 @@
+{
+  "method": "H",
+  "grid": {
+    "D": [
+      1,
+      0
+    ],
+    "5D+L": [
+      5,
+      1
+    ],
+    "3D+L": [
+      3,
+      1
+    ],
+    "H": [
+      2,
+      1
+    ],
+    "D+L": [
+      1,
+      1
+    ],
+    "D+2L": [
+      1,
+      2
+    ],
+    "L": [
+      0,
+      1
+    ]
+  },
+  "selection": "highest explore nDCG among seven fixed same-document weights",
+  "n": 4396
+}

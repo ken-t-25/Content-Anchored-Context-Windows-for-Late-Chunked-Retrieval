@@ -1,0 +1,17 @@
+{
+  "absent_original": 188,
+  "outside_pool": 122,
+  "full_doc_rescued": 40,
+  "M_missing_full_rescue": 14,
+  "M_unrequested_full_rescue": 14,
+  "M_rescued": 26,
+  "M_outside": 150,
+  "R_missing_full_rescue": 15,
+  "R_unrequested_full_rescue": 15,
+  "R_rescued": 26,
+  "R_outside": 153,
+  "C3_missing_full_rescue": 13,
+  "C3_unrequested_full_rescue": 13,
+  "C3_rescued": 30,
+  "C3_outside": 150
+}

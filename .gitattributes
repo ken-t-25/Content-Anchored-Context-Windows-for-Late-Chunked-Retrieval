@@ -5,3 +5,12 @@
 # Match the line endings of the Python evidence exports on every checkout.
 output/CSC2508-project-report-v1/*.csv text eol=lf
 output/CSC2508-project-report-v1/figure-values.json text eol=lf
+
+# Keep research contracts and frozen submissions stable across worktrees.
+AGENTS.md text eol=lf
+BEST_OF_N.md text eol=lf
+benchmarks/mldr/bon/** text=auto eol=lf
+
+# These sealed rounds include both CRLF and LF files. Preserve the bytes
+# recorded in each review/evidence.csv on every checkout.
+benchmarks/mldr/bon/rounds/r00[1-6]/** -text !eol whitespace=cr-at-eol

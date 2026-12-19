@@ -1,0 +1,27 @@
+{
+  "round": "r006",
+  "stage": "validation",
+  "reason": "Phase 1. End the search. Reproduce frozen r004 A3, r004 A4 and r005 A6 exactly on validation before single-use confirmation. No tuning.",
+  "rules": {
+    "split-v1.json": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+    "evaluate.py": "a169d5fbfa80af9f2e7da7e708b4edbfdd252a84e75574985e6f64a8e79a09f1",
+    "panel.py": "da34285f2360f27c6d59e4bfbfe04fb08b6650381632972537a5ba2b35779a96",
+    "bon.py": "97f2003e747b7d38c5da0566a118a871481c8717906460566ba268fecaa0eac6",
+    "retrieval.py": "e5850abd4cff5d90b2656d5bcb97f1770229c09407907ff04eee18d6f1823878"
+  },
+  "plan": "b37bfb658179e4f242713bb6877e84aa4a760541ee2751241e9b1378780a0b45",
+  "entries": {
+    "A3": {
+      "submission": "a1238afe98fc3b1381e730239323e97e9c2c695aa9c4c595b05cb64fc0089190",
+      "report": "69412293d95f34f5955dfc82ce8fa37a999a9d246e35012671a3727b4ead66cc"
+    },
+    "A4": {
+      "submission": "872839a48456bc0556db53dece07a83d910105a36b686e995bb7ce40c7ef3959",
+      "report": "3ee8de65c1c5951f1a8598d968836f46ff73ef4b79490d4ede06430773d6590d"
+    },
+    "A6": {
+      "submission": "db6ffd18799ed753818f918f7b75ab63e65cae43d774089c55cf90a53f64573f",
+      "report": "581b69979173102f510fce2b6ce76255fe4fe6b77be15978e513a9843b3d8fd3"
+    }
+  }
+}

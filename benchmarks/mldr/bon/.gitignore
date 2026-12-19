@@ -1,0 +1,8 @@
+# Only lightweight contracts, method sources, tests and reports belong in Git.
+/private/
+/ASSIGNMENT.md
+/rounds/*/agents/*/artifacts/
+/rounds/*/agents/*/submission/*.bin
+/rounds/*/review/raw/
+/rounds/*/runtime/
+/rounds/*/inputs/

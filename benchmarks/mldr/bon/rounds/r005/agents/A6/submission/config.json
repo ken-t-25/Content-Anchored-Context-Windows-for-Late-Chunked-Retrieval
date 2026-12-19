@@ -1,0 +1,14 @@
+{
+  "round": "r005",
+  "seat": "A6",
+  "primary": "final",
+  "controls": ["H", "P", "closed", "G"],
+  "policy": {
+    "GAP": 0.025,
+    "MARGIN": 0.03,
+    "EXTRAS": 4,
+    "FIRST_DOC": 0.06,
+    "FIRST_CHUNK": 0.02,
+    "LAST_PENALTY": 0.06
+  }
+}

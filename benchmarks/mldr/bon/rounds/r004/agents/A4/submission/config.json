@@ -1,0 +1,12 @@
+{
+  "model": "conditional_logit",
+  "features": ["D", "L", "adjacent_D_excess", "log_window_tokens", "seed", "first_seed", "last_seed"],
+  "normalization": "within-document centering and training RMS",
+  "loss": "mean conditional NLL + ridge * squared_norm / 2",
+  "ridge": 0.01,
+  "fold_prefix": "r004/A4/0/",
+  "folds": 5,
+  "optimizer": "damped Newton starting at zero",
+  "gradient_tolerance": 1e-8,
+  "max_steps": 50
+}

@@ -1,0 +1,39 @@
+{
+  "round": "r005",
+  "stage": "validation",
+  "reason": "Round five. Protect body ranking in the same H source slots and test a single gated r004 A3 compared with r004 A6 and always-on A3. Same K and development validation only.",
+  "rules": {
+    "split-v1.json": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+    "evaluate.py": "a169d5fbfa80af9f2e7da7e708b4edbfdd252a84e75574985e6f64a8e79a09f1",
+    "panel.py": "da34285f2360f27c6d59e4bfbfe04fb08b6650381632972537a5ba2b35779a96",
+    "bon.py": "97f2003e747b7d38c5da0566a118a871481c8717906460566ba268fecaa0eac6",
+    "retrieval.py": "e5850abd4cff5d90b2656d5bcb97f1770229c09407907ff04eee18d6f1823878"
+  },
+  "plan": "140ee3d4234ac5550857724b2b566878dfcb475911efbbeb59701def30f2e5b2",
+  "entries": {
+    "A1": {
+      "submission": "302b4a7140a7a44336fe4a1576e0d7020fc567734f0afd7daa7039cb15bb348f",
+      "report": "5899a9d5a0443a2cdad681a83c3facf6f0b9d5e4d11b80d48c86fdc50fa9fe0e"
+    },
+    "A2": {
+      "submission": "8c5345157b1501627fafc1b2749389fcd152d445fd04fc187f0bb8e187bc6f79",
+      "report": "1664334c6ad346d6d1098475cb561aef9f05dfb22719ea33133c87fe850b5954"
+    },
+    "A3": {
+      "submission": "a528cbe5c858f7bad5126a2581b5e49e939525542980e5ae9847165870cec9ae",
+      "report": "b61c89b7673d3aa5137fdaff1f43db0fd132ddefbbdbf4a83fc0bbdbd52f214f"
+    },
+    "A4": {
+      "submission": "50a3574e62ba7afec05fa6b4ca88e3cefdf31095b081c6dda6756e63ad071d7d",
+      "report": "41f639b260f3f3c5117de8fdc36392211cb6b233fc7f4d9208228f2c011bc162"
+    },
+    "A5": {
+      "submission": "3c70d6f75b16c25a577f47570a9cd4bc671470d10491603a49d7d7f09ebbebce",
+      "report": "aba7ab0b83753c9f5d163a13532dfcb582630fe3fa4ac2554cc99e28938c9ae5"
+    },
+    "A6": {
+      "submission": "db6ffd18799ed753818f918f7b75ab63e65cae43d774089c55cf90a53f64573f",
+      "report": "581b69979173102f510fce2b6ce76255fe4fe6b77be15978e513a9843b3d8fd3"
+    }
+  }
+}

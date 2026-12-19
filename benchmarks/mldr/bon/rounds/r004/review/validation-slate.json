@@ -1,0 +1,39 @@
+{
+  "round": "r004",
+  "stage": "validation",
+  "reason": "Round four. Isolate within-document chunk ordering via the fixed r003 A5 document sequence and K. Compare the single fixed gated A5 to r003 A6 and always-on A5. Paired gains, losses and matched input costs on development validation only.",
+  "rules": {
+    "split-v1.json": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+    "evaluate.py": "a169d5fbfa80af9f2e7da7e708b4edbfdd252a84e75574985e6f64a8e79a09f1",
+    "panel.py": "da34285f2360f27c6d59e4bfbfe04fb08b6650381632972537a5ba2b35779a96",
+    "bon.py": "97f2003e747b7d38c5da0566a118a871481c8717906460566ba268fecaa0eac6",
+    "retrieval.py": "e5850abd4cff5d90b2656d5bcb97f1770229c09407907ff04eee18d6f1823878"
+  },
+  "plan": "fff6a21b7392037bcd16b31d6653f0b3ca4f0fa555cc2ed36bbcff4bd90390e4",
+  "entries": {
+    "A1": {
+      "submission": "7dcb489b83f350158b1a1494bb4c89a5ad1089a9b6cff1cbde732d00843a2ef4",
+      "report": "dd3c68f612dc2735df4ec9bebeffc77e5dc8b5c62770309fbdd2dd4e0e468527"
+    },
+    "A2": {
+      "submission": "f660650e4a69b6067051de3ad329c5676ccbecf1f5de7c2a42735ecd9a381405",
+      "report": "d7b0faef8ebfe4c67e5a7a00de5c4a8b90bc40834d259219358c132eb16d26c7"
+    },
+    "A3": {
+      "submission": "a1238afe98fc3b1381e730239323e97e9c2c695aa9c4c595b05cb64fc0089190",
+      "report": "69412293d95f34f5955dfc82ce8fa37a999a9d246e35012671a3727b4ead66cc"
+    },
+    "A4": {
+      "submission": "872839a48456bc0556db53dece07a83d910105a36b686e995bb7ce40c7ef3959",
+      "report": "3ee8de65c1c5951f1a8598d968836f46ff73ef4b79490d4ede06430773d6590d"
+    },
+    "A5": {
+      "submission": "b7855bee4e30b24803c49b5343cd029b5e2dd9d4cca031e2c25e9f4b027adb1d",
+      "report": "c2c2c01b8747308e2060e8063eec67b30f9889c48575e5dbb8978120e4a48381"
+    },
+    "A6": {
+      "submission": "4e6cd62712a22c46ff22be5daa757a4e5fc821cb441a2a40301c6fb80dfd370f",
+      "report": "0a6568b4331aa62a214f3694c7fb8c29b6f40b3902bf3bf9065497f0061bcb04"
+    }
+  }
+}
