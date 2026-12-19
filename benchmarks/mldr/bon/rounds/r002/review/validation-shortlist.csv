@@ -1,0 +1,5 @@
+reference,n,different_pools,head_changed,doc_gain,doc_loss,less_diverse,more_diverse,charged_less,charged_more,added_positive,dropped_positive
+R+B,1465,825,0,0,1,372,0,448,376,10,2
+M+B,1465,1337,0,0,1,399,14,617,719,12,7
+full+B,1465,1449,0,1,0,0,102,1449,0,0,23
+C3+B,1465,1454,0,0,5,536,33,507,947,19,14

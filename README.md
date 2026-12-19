@@ -1,5 +1,7 @@
 # Content-Anchored Context Windows for Late-Chunked Retrieval
 
+**Best-of-N research starts here.** Read [the round protocol](BEST_OF_N.md) and [agent instructions](AGENTS.md) before creating an experiment or assigning a worktree. [Round 001](benchmarks/mldr/bon/rounds/r001/ROUND.md) · [Definition of Done](benchmarks/mldr/bon/rounds/r001/DOD.md) · [Main decisions](benchmarks/mldr/bon/rounds/r001/DECISION.md)
+
 This CSC2508 project studies how much of a late-chunked index must be recomputed after a document changes. The seven policies keep the searchable chunks fixed and vary how they share encoder inputs.
 
 **[Project report · PDF](output/pdf/CSC2508-Project-Report-v1-public.pdf)** · [Report source](output/CSC2508-project-report-v1/README.md) · [中文大纲](output/CSC2508-Outline-v1.md) · [MLDR results](benchmarks/mldr/README.md)

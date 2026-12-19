@@ -1,0 +1,14 @@
+{
+  "method": "K100",
+  "grid": {
+    "K0": 0.0,
+    "K25": 0.25,
+    "K50": 0.5,
+    "K75": 0.75,
+    "K100": 1.0,
+    "K125": 1.25,
+    "K150": 1.5
+  },
+  "selection": "highest explore nDCG among seven constant controls",
+  "n": 4396
+}

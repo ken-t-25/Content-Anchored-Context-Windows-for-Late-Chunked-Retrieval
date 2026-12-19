@@ -1,5 +1,7 @@
 # Integration acceptance criteria
 
+For Best-of-N algorithm search, follow [the round protocol](BEST_OF_N.md) and the current round’s own `DOD.md`. The criteria below cover the original integration work.
+
 - Use three Git worktrees with separate worker branches for encoding, refresh, and experiment infrastructure. Review each branch, integrate it on a local integration branch, and report the worker and integration commits.
 - Preserve valid SciFact reproduction behavior. Reject overlength direct inputs, invalid batch/window/overlap settings, and documents that cannot be encoded by Full Late. Fix Local Contextual's target span offset. Verify these paths with regression tests.
 - Build edited chunks from source text and verify replacement token lengths. Keep retained chunk IDs stable. Verify Sticky splits and merges, Anchored regrouping after edits, and exact incremental vectors against fresh policy builds. Verify zero encoder calls on unchanged input, namespace resets on model or tokenizer changes, and shared prefix invalidation.

@@ -1,0 +1,56 @@
+{
+  "stage": "explore",
+  "n_queries": 4396,
+  "n_sources": 4396,
+  "split": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+  "submission": null,
+  "metrics": {
+    "independent": {
+      "ndcg10": 0.7340016523980071,
+      "recall10": 0.8605550500454959,
+      "hit1": 0.6037306642402184,
+      "targets": 0.0,
+      "windows": 0.0,
+      "tokens": 0.0,
+      "active": 0.0,
+      "rescued": 0,
+      "lost": 0
+    },
+    "rrf3": {
+      "ndcg10": 0.7407704058733238,
+      "recall10": 0.8739763421292084,
+      "hit1": 0.6050955414012739,
+      "targets": 7.329162875341219,
+      "windows": 7.3284804367606915,
+      "tokens": 3214.0377616014557,
+      "active": 1.0,
+      "rescued": 75,
+      "lost": 16
+    },
+    "cos3": {
+      "ndcg10": 0.7508147138717696,
+      "recall10": 0.8739763421292084,
+      "hit1": 0.6248862602365787,
+      "targets": 13.438125568698817,
+      "windows": 13.437215650591448,
+      "tokens": 5918.223384895359,
+      "active": 1.0,
+      "rescued": 73,
+      "lost": 14
+    },
+    "cos10": {
+      "ndcg10": 0.7518421573388606,
+      "recall10": 0.8764786169244768,
+      "hit1": 0.6251137397634213,
+      "targets": 23.5721110100091,
+      "windows": 23.569836214740672,
+      "tokens": 10505.782529572338,
+      "active": 1.0,
+      "rescued": 89,
+      "lost": 19
+    }
+  },
+  "latency_ms": null,
+  "timing": "Offline replay. No GPU or end-to-end latency measurement.",
+  "per_query_sha256": "98a1a736236bb957108267cd58aed5e9b3fcdca837b3f907829205f24d3efca5"
+}
