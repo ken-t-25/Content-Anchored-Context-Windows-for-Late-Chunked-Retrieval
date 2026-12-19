@@ -87,3 +87,19 @@ def test_queries_get_query_prompt_and_no_document_prompt():
 def test_default_encoder_reports_no_input_format():
     encoder = SimpleNamespace()
     assert Encoder.input_format(encoder) is None
+
+
+def test_edited_documents_follow_the_group_input_format():
+    from latechunk.anchored import AnchoredChunk
+    from scripts.pilot_anchored import _as_document
+
+    chunks = (AnchoredChunk("a", "x", (5, 6)), AnchoredChunk("b", "y", (7,)), AnchoredChunk("c", "z", (8, 9)))
+    tok = BertLikeTokenizer()
+    plain = _as_document(tok, "d", chunks)
+    assert plain.input_ids == [CLS, 5, 6, 7, 8, 9, SEP]  # Jina format: the plain wrapped concatenation.
+    assert plain.spans == [(1, 3), (3, 4), (4, 6)]
+    setattr(tok, CHUNK_SEPARATOR_ATTR, (SEP,))
+    separated = _as_document(tok, "d", chunks)
+    unit = group_input(tok, [c.token_ids for c in chunks])
+    assert separated.input_ids == list(unit.token_ids) == [CLS, 5, 6, SEP, 7, SEP, 8, 9, SEP]
+    assert separated.spans == list(unit.spans) and separated.texts == ["x", "y", "z"]

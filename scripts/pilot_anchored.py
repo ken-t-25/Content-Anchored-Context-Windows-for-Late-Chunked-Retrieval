@@ -19,6 +19,7 @@ from latechunk.anchored import AnchoredChunk, AnchoredGroups, anchored_chunks  #
 from latechunk.chunking import ChunkedDoc, fixed_token_chunks  # noqa: E402
 from latechunk.data import doc_text, download_beir, load_beir  # noqa: E402
 from latechunk.encoding import Encoder, encode_late, validate_long_window  # noqa: E402
+from latechunk.group_encoding import group_input  # noqa: E402
 from latechunk.positional_refresh import PositionalRefresh  # noqa: E402
 from latechunk.sticky import RefreshStats, StickyChunk, StickyGroups  # noqa: E402
 
@@ -74,15 +75,13 @@ def _snapshots(tokenizer, original: tuple[AnchoredChunk, ...], index: int):
 
 
 def _as_document(tokenizer, doc_id: str, chunks: tuple[AnchoredChunk, ...]) -> ChunkedDoc:
-    """Keep the retrieval boundaries and model token IDs fixed across all policies."""
-    wrap = tokenizer.build_inputs_with_special_tokens
-    leading_specials = wrap([-1]).index(-1)
-    ids, spans = [], []
-    for chunk in chunks:
-        start = len(ids) + leading_specials
-        ids.extend(chunk.token_ids)
-        spans.append((start, len(ids) + leading_specials))
-    return ChunkedDoc(doc_id, wrap(ids), spans, [chunk.text for chunk in chunks])
+    """Keep the retrieval boundaries and model token IDs fixed across all policies.
+
+    Built like every grouped input, so an encoder's chunk separators (InSeNT) are included. Without
+    separators this is the plain wrapped concatenation of the chunk tokens.
+    """
+    group = group_input(tokenizer, [chunk.token_ids for chunk in chunks])
+    return ChunkedDoc(doc_id, list(group.token_ids), list(group.spans), [chunk.text for chunk in chunks])
 
 
 def _as_sticky(chunks: tuple[AnchoredChunk, ...]) -> tuple[StickyChunk, ...]:

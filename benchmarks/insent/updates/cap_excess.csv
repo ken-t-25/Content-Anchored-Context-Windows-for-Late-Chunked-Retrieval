@@ -1,0 +1,16 @@
+cap,policy,recorded_states,states_over_cap,documents_over_cap,max_tokens_over_cap
+cap1024,content_anchored,2415,26,14,8
+cap1024,local_contextual,2415,0,0,0
+cap1024,long_late,2415,0,0,0
+cap1024,sticky,2415,21,19,8
+cap2048,content_anchored,2415,17,10,12
+cap2048,local_contextual,2415,0,0,0
+cap2048,long_late,2415,0,0,0
+cap2048,sticky,2415,33,28,12
+cap4096,content_anchored,2415,1,1,4
+cap4096,late,2415,0,0,0
+cap4096,local_contextual,2415,0,0,0
+cap4096,long_late,2415,0,0,0
+cap4096,naive,2415,0,0,0
+cap4096,naive_prefix,2415,0,0,0
+cap4096,sticky,2415,46,30,27

@@ -1,6 +1,6 @@
 # InSeNT · frozen contextual-encoder check
 
-**With an encoder trained for contextual chunk embeddings, every contextual policy beat independent encoding, and Content-Anchored stayed slightly behind Long Late.** The released ModernColBERT + InSeNT checkpoint reproduces the ConTEB paper exactly: Full Late scored 0.90120 on MLDR held-out and 0.67667 on COVID-QA, against 90.1 and 67.7 reported. Under it, Full Late beat Independent by +0.07267 [+0.01827, +0.12942] on MLDR and +0.04670 [+0.02339, +0.07232] on COVID-QA. Content-Anchored minus Long Late was −0.01368 [−0.04460, +0.01527] on MLDR and −0.01777 [−0.03071, −0.00598] on COVID-QA.
+**With an encoder trained for contextual chunk embeddings, every contextual policy beat independent encoding, and Content-Anchored stayed slightly behind Long Late.** The released ModernColBERT + InSeNT checkpoint reproduces the ConTEB paper exactly: Full Late scored 0.90120 on MLDR held-out and 0.67667 on COVID-QA, against 90.1 and 67.7 reported. Under it, Full Late beat Independent by +0.07267 [+0.01827, +0.12942] on MLDR and +0.04670 [+0.02339, +0.07232] on COVID-QA. Content-Anchored minus Long Late was −0.01368 [−0.04460, +0.01527] on MLDR and −0.01777 [−0.03071, −0.00598] on COVID-QA. Under the same encoder, Content-Anchored re-encoded 62.8% fewer tokens per COVID-QA body edit than Long Late, against 61.1% with Jina ([update cost](#update-cost)).
 
 This reverses the Jina result for Independent. With Jina, Independent tied Full Late on MLDR held-out and beat every contextual method on COVID-QA by about 0.11. The Content-Anchored versus Long Late comparison did not change direction. It was close to zero with Jina and is slightly negative here.
 
@@ -77,7 +77,25 @@ Only `primary` reproduces the paper. `expanded` scores 0.6 to 11.7 points lower 
 
 Jina values come from [MLDR Phase 1](../mldr/01-retrieval/README.md) and [COVID-QA transfer](../conteb-transfer/covid-qa/README.md). The COVID-QA query sets differ. Jina's 8,192-token limit excluded 3 documents and 113 queries, while both ModernBERT encoders cover all 115 documents and 1,111 queries.
 
-The paper reports the same pattern for untrained encoders: ModernBERT-large falls from 61.7 to 40.0 on COVID-QA with late chunking. Mean-pooling a chunk after it attends to the whole document dilutes its local signal unless the encoder was trained to use the context. InSeNT training fixes this, and every contextual policy then gains from context. Content-Anchored keeps most of that gain over Independent. It loses about 0.013 to 0.019 against Full Late, Long Late and Sticky, plausibly because its anchored groups give each chunk less context than 4,096-token windows. Its case therefore rests on update cost, which this check does not measure.
+The paper reports the same pattern for untrained encoders: ModernBERT-large falls from 61.7 to 40.0 on COVID-QA with late chunking. Mean-pooling a chunk after it attends to the whole document dilutes its local signal unless the encoder was trained to use the context. InSeNT training fixes this, and every contextual policy then gains from context. Content-Anchored keeps most of that gain over Independent. It loses about 0.013 to 0.019 against Full Late, Long Late and Sticky, plausibly because its anchored groups give each chunk less context than 4,096-token windows. Its case therefore rests on update cost, measured next.
+
+## Update cost
+
+The COVID-QA update study was repeated with ModernColBERT + InSeNT, using the same lean design as the [Jina study](../conteb-transfer/covid-qa-updates/README.md): three histories per document, each replacing one chunk at equal token length, inserting the original text under a new ID, then deleting it. All 115 documents fit the encoder, so there were 1,035 body edits per setting, against 963 over 107 documents with Jina.
+
+| Cap | Overlap | Anchored tokens | Long Late tokens | Token saving | 95% interval, tokens per edit | Vector saving | Cheaper / same / costlier | Jina token saving |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4,096 | 512 | 1,387.4 | 3,731.2 | **62.8%** | [−2,580.6, −2,107.4] | 60.5% | 927 / 79 / 29 | 61.1% |
+| 2,048 | 256 | 1,155.8 | 2,790.7 | **58.6%** | [−1,784.9, −1,483.4] | 54.6% | 895 / 53 / 87 | 57.0% |
+| 1,024 | 128 | 878.7 | 2,279.3 | **61.4%** | [−1,538.8, −1,262.6] | 57.7% | 870 / 17 / 148 | 60.8% |
+
+The saving matched Jina's within two points at every cap. This is expected: which inputs an edit invalidates depends on the grouping, not the weights, and the two tokenizers count similar lengths. Intervals resample 115 source documents 10,000 times with seed 0. At 4,096, Content-Anchored also made 23.9% fewer model calls per edit and rewrote 66.7% fewer downstream vectors. As with Jina, Sticky was cheaper at 1,024 (772.1 tokens against 878.7) and costlier at 2,048 and 4,096 (1,591.6 and 2,947.9).
+
+Every check passed. Title-only edits refreshed nothing except Independent + Prefix, and no-op edits did no work. For a length-stratified sample of 10 documents, all 3,150 updated states matched a fresh rebuild, with a largest absolute difference of 2.4 × 10⁻⁷. The rebuild check compares the mean-pooled hidden states of each chunk, before the 128-dimensional projection. Each update was timed once on Apple MPS, so timings are indicative only.
+
+This study found and fixed a bug in the edited-document builder (`_as_document` in `scripts/pilot_anchored.py`), which dropped the `[SEP]` between chunks. Jina inputs have no separators, so the Jina studies are unaffected. A test now covers it.
+
+[Per-setting means](updates/metrics.csv) · [Paired intervals](updates/bootstrap.csv) · [Inputs over cap](updates/cap_excess.csv) · [Run record](updates/run.json) · [Summary](updates/summary.json)
 
 ## Input formats
 
@@ -92,6 +110,8 @@ Every policy builds its encoder inputs exactly as in the Jina study, then applie
 | Model limit after prompt | 8,188 | 8,191 |
 
 The prompt rows are dropped from document outputs, so spans and token counts match the Jina study. `[SEP]` sits between chunks and never inside a span. There is no skiplist. One difference from the authors remains: their first chunk of each ColBERT input also includes the `[CLS]` and `[D]` rows. Despite this, our ColBERT Full Late token vectors agreed with a direct reimplementation of the authors' procedure at cosine ≥ 0.9999997.
+
+**The token caps are soft for these encoders.** The group planners count chunk tokens and the `[CLS]` and final `[SEP]`, but not the `[SEP]` between chunks or the `[D]` / `search_document:` prompt. A grouped input can therefore exceed its cap by up to one token per chunk boundary, plus the prompt. The retrieval runs above used these groups, and so did the update study. There, refreshed inputs went over their cap in at most 2% of edit events per setting, all for Sticky or Content-Anchored, by at most 27 tokens at 4,096 and 12 at 2,048 or 1,024 ([details](updates/cap_excess.csv); these counts include separators but not the prompt token). No input came near the model's limit. Full Late, Long Late, Local Contextual and the independent policies never exceeded their caps.
 
 The late-interaction runners keep each span's tokens by replacing the pooling step while a policy encodes. The replacement returns rows that carry the span index through each policy's selection and normalization. For the bi-encoder, the captured spans' means reproduced the mean-pooled run's vector hashes exactly for all eight settings.
 
@@ -135,8 +155,11 @@ python scripts/run_insent_check.py --native results/insent/mldr-test.json --out-
     --policies naive naive_prefix late long_late local_contextual sticky content_anchored
 python scripts/run_insent_maxsim.py --native results/insent/mldr-test.json --mean-run results/insent/mldr-heldout \
     --out-dir results/insent-maxsim/mldr-heldout
+# ModernColBERT + InSeNT update cost on COVID-QA
+python scripts/run_colbert_updates.py --native results/insent/covid-qa.json \
+    --out-dir results/colbert-insent-updates/covid-qa
 ```
 
 The runners read their settings from [the MLDR development summary](../mldr/development/comparison.json). They save each setting as it finishes and resume after an interruption. Per-query rankings stay in `results/` and are not copied here.
 
-[All settings](metrics.csv) · [Paired intervals](bootstrap.csv) · [Run records](runs/)
+[All settings](metrics.csv) · [Paired intervals](bootstrap.csv) · [Run records](runs/) · [Update cost](updates/)

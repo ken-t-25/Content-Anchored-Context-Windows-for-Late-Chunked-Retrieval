@@ -30,7 +30,7 @@ Sticky was cheaper at 1,024. It averaged 17.60~ms versus 19.11~ms for \ca{}. A c
 Independent minimized refresh cost and led development \nd{}. Local Contextual averaged 18.69~ms per edit but repeated context during initial indexing. Full Late and Long Late found the positive in 95 of 100 held-out queries, at more than 2,300 refreshed tokens per edit.
 
 \topic{RQ2.}
-Content anchors saved work against tuned Long Late and the selected Sticky setting. They outscored lead-prefixed Independent at higher refresh cost. Independent, Local Contextual and \ca{} form the observed frontier for original \nd{} versus either tokens or warm time. These are point estimates. The quality-retention test did not pass. The saving rose to 61.1\% on COVID-QA. With InSeNT, context helped, but anchors trailed Long Late by 0.014 to 0.018.
+Content anchors saved work against tuned Long Late and the selected Sticky setting. They outscored lead-prefixed Independent at higher refresh cost. Independent, Local Contextual and \ca{} form the observed frontier for original \nd{} versus either tokens or warm time. These are point estimates. The quality-retention test did not pass. Savings reached 61.1\% on COVID-QA and 62.8\% with InSeNT, whose anchors trailed Long Late slightly.
 
 \topic{Design implication.}
 For shifting text and fresh IDs, content cuts can protect later vectors and reconstruct groups from the current chunks. With stable IDs, compare ID cuts or Sticky at the intended cap. We find no unique advantage of the raw text hash.

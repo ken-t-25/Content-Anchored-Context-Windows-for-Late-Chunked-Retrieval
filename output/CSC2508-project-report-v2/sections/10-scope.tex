@@ -2,7 +2,7 @@
 \section{Scope and reproducibility}
 
 \topic{Completed scope.}
-The study reproduced the SciFact baseline, evaluated seven frozen policies on MLDR, tested incremental correctness and measured the effect of positional shifts. It then transferred the settings to COVID-QA and evaluated frozen InSeNT checkpoints. The quality comparison on the original 100 queries is the primary held-out result. Subsequent controls using these queries and analyses on development data are exploratory. Intervals are pointwise and unadjusted for the additional comparisons.
+The study reproduced the SciFact baseline, evaluated seven frozen policies on MLDR, tested incremental correctness and measured the effect of positional shifts. It then transferred the settings to COVID-QA and evaluated frozen InSeNT checkpoints, including their update cost. The quality comparison on the original 100 queries is the primary held-out result. Subsequent controls using these queries and analyses on development data are exploratory. Intervals are pointwise and unadjusted for the additional comparisons.
 
 \topic{Open items from the proposal.}
 We have no descriptive Insurance evaluation or manually audited retrieval scores after semantic edits. The observations concern English text, two encoder families and the common model-eligible corpus. We cannot infer performance on longer excluded sources, new domains, or revised answers. A disjoint replication of the text versus token comparison stopped at 11 of 24 temporary GPU blocks, before ranking. No partial scores enter the analysis.
