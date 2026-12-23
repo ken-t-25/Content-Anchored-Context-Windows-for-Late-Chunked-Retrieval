@@ -288,15 +288,21 @@ def plan_long_windows(
     special_tokens: str = "raw",
     cls_id: int | None = None,
     sep_id: int | None = None,
+    prefix_ids: Sequence[int] = (),
 ) -> list[tuple[int, int, int, int, list[int]]]:
     """Plan windows as (doc_start, doc_end, owned_start, window_offset, input_ids).
 
     A document position p maps to p - doc_start + window_offset in the input.
     In wrap mode only content positions are owned, since each window has new specials.
+    With prefix_ids (wrap mode only), every window reads [CLS] prefix content [SEP] and stays within
+    the window; the prefix positions are context only and are never owned.
     """
     validate_long_window(window, overlap, window, special_tokens)
     if len(input_ids) == 0:
         raise ValueError("Long Late requires a nonempty sequence")
+    prefix = list(prefix_ids)
+    if prefix and special_tokens != "wrap":
+        raise ValueError("A Long Late prefix requires wrap mode")
     if special_tokens == "raw":
         return [
             (start, end, start + keep_from, 0, list(input_ids[start:end]))
@@ -306,8 +312,8 @@ def plan_long_windows(
     _validate_wrap_input(input_ids, cls_id, sep_id)
     content = input_ids[1:-1]
     return [
-        (start + 1, end + 1, start + keep_from + 1, 1, [cls_id, *content[start:end], sep_id])
-        for start, end, keep_from in macro_windows(len(content), window - 2, overlap)
+        (start + 1, end + 1, start + keep_from + 1, 1 + len(prefix), [cls_id, *prefix, *content[start:end], sep_id])
+        for start, end, keep_from in macro_windows(len(content), window - 2 - len(prefix), overlap)
     ]
 
 
@@ -319,9 +325,10 @@ def long_late_token_embeddings(
     special_tokens: str = "raw",
     cls_id: int | None = None,
     sep_id: int | None = None,
+    prefix_ids: Sequence[int] = (),
 ) -> torch.Tensor:
     """Stitch one embedding per document position from overlapping windows."""
-    windows = plan_long_windows(input_ids, window, overlap, special_tokens, cls_id, sep_id)
+    windows = plan_long_windows(input_ids, window, overlap, special_tokens, cls_id, sep_id, prefix_ids)
     embeddings = embed_fn([ids for _, _, _, _, ids in windows])
     pieces = []
     for (start, end, owned, offset, ids), rows in zip(windows, embeddings, strict=True):
@@ -493,9 +500,16 @@ def encode_late(
     long_window: int | None = None,
     long_overlap: int = 0,
     special_tokens: str = "raw",
+    long_prefixes: Sequence[Sequence[int]] | None = None,
 ) -> torch.Tensor:
-    """Encode each full document once, or explicitly use Long Late Chunking."""
+    """Encode each full document once, or explicitly use Long Late Chunking.
+
+    long_prefixes (one token list per document, wrap mode) prepends each document's prefix to every
+    Long Late window, including a document that fits in a single window.
+    """
     _validate_batch_size(batch_size)
+    if long_prefixes is not None and (long_window is None or len(long_prefixes) != len(docs)):
+        raise ValueError("long_prefixes requires long_window and one prefix per document")
     window = encoder.max_length if long_window is None else long_window
     validate_long_window(window, long_overlap, encoder.max_length, special_tokens)
     tok = encoder.tokenizer
@@ -518,7 +532,8 @@ def encode_late(
 
     out: list[torch.Tensor | None] = [None] * len(docs)
     # Batch documents which fit in one forward sequence.
-    single = [i for i, d in enumerate(docs) if len(d.input_ids) <= window and d.spans]
+    single = [] if long_prefixes is not None else [
+        i for i, d in enumerate(docs) if len(d.input_ids) <= window and d.spans]
     single.sort(key=lambda i: len(docs[i].input_ids))
     for b in range(0, len(single), batch_size):
         idx = single[b : b + batch_size]
@@ -530,7 +545,8 @@ def encode_late(
         for i, d in enumerate(docs):
             if out[i] is None and d.spans:
                 t = long_late_token_embeddings(
-                    d.input_ids, embed, window, long_overlap, special_tokens, cls_id, sep_id
+                    d.input_ids, embed, window, long_overlap, special_tokens, cls_id, sep_id,
+                    () if long_prefixes is None else long_prefixes[i],
                 )
                 out[i] = pool_spans(t, d.spans)
 

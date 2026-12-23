@@ -1,0 +1,529 @@
+{
+  "status": "complete",
+  "run_identity": "488f521cd744e27398394da26f0628215e2530fb5f704bb820be7d136fac316b",
+  "checks": {
+    "updates": 21420,
+    "noop_updates_with_zero_work": 9180,
+    "rebuild_verified_updates": 1260,
+    "max_abs_rebuild_error": 0.0,
+    "tolerance": {
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    "title_prefix_control_totals": {
+      "long_late_prefix-cap512-overlap64": {
+        "refreshed_input_tokens": 994674,
+        "rewritten_vectors": 10194,
+        "encoder_calls": 510
+      },
+      "content_anchored-cap512-k4-prefix1": {
+        "refreshed_input_tokens": 967290,
+        "rewritten_vectors": 10194,
+        "encoder_calls": 510
+      },
+      "long_late_prefix-cap1024-overlap128": {
+        "refreshed_input_tokens": 936015,
+        "rewritten_vectors": 10227,
+        "encoder_calls": 510
+      },
+      "content_anchored-cap1024-k4-prefix1": {
+        "refreshed_input_tokens": 954555,
+        "rewritten_vectors": 10227,
+        "encoder_calls": 533
+      },
+      "long_late_prefix-cap2048-overlap256": {
+        "refreshed_input_tokens": 874737,
+        "rewritten_vectors": 10230,
+        "encoder_calls": 510
+      },
+      "content_anchored-cap2048-k4-prefix1": {
+        "refreshed_input_tokens": 948923,
+        "rewritten_vectors": 10230,
+        "encoder_calls": 592
+      }
+    }
+  },
+  "profiles": {
+    "overall": {
+      "methods": {
+        "content_anchored": {
+          "variant_id": "content_anchored-cap512-k4-prefix1",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 485.3254901960784,
+          "mean_rewritten_vectors": 5.810457516339869,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 0.9326797385620915,
+          "mean_refreshed_groups": 1.7261437908496733,
+          "mean_downstream_rewrites": 3.8947712418300653,
+          "mean_total_seconds": 0.01823451999613705,
+          "total_refreshed_input_tokens": 742548,
+          "total_rewritten_vectors": 8890,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1427,
+          "total_refreshed_groups": 2641,
+          "total_downstream_rewrites": 5959
+        },
+        "long_late_prefix": {
+          "variant_id": "long_late_prefix-cap512-overlap64",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 1134.5254901960784,
+          "mean_rewritten_vectors": 12.032679738562091,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 1.0,
+          "mean_refreshed_groups": 2.541176470588235,
+          "mean_downstream_rewrites": 8.5,
+          "mean_total_seconds": 0.032128094542380484,
+          "total_refreshed_input_tokens": 1735824,
+          "total_rewritten_vectors": 18410,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1530,
+          "total_refreshed_groups": 3888,
+          "total_downstream_rewrites": 13005
+        }
+      },
+      "content_anchored_minus_long_late_prefix": {
+        "refreshed_input_tokens": {
+          "estimate": -649.2,
+          "interval_95": [
+            -708.1555555555556,
+            -592.3973856209151
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 57.22216077205984,
+          "lower_same_higher": [
+            1369,
+            10,
+            151
+          ]
+        },
+        "rewritten_vectors": {
+          "estimate": -6.222222222222222,
+          "interval_95": [
+            -6.576470588235294,
+            -5.877124183006536
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 51.71102661596958,
+          "lower_same_higher": [
+            1224,
+            227,
+            79
+          ]
+        },
+        "encoder_calls": {
+          "estimate": -0.0673202614379085,
+          "interval_95": [
+            -0.07777777777777778,
+            -0.056862745098039215
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 6.732026143790848,
+          "lower_same_higher": [
+            103,
+            1427,
+            0
+          ]
+        },
+        "downstream_rewrites": {
+          "estimate": -4.605228758169934,
+          "interval_95": [
+            -4.954248366013072,
+            -4.267320261437908
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 54.17916186082277,
+          "lower_same_higher": [
+            731,
+            757,
+            42
+          ]
+        },
+        "total_seconds": {
+          "estimate": -0.013893574546243435,
+          "interval_95": [
+            -0.015150899149316175,
+            -0.012677972792233858
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 43.24431543214081,
+          "lower_same_higher": [
+            1253,
+            0,
+            277
+          ]
+        }
+      }
+    },
+    "cap512": {
+      "methods": {
+        "content_anchored": {
+          "variant_id": "content_anchored-cap512-k4-prefix1",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 485.3254901960784,
+          "mean_rewritten_vectors": 5.810457516339869,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 0.9326797385620915,
+          "mean_refreshed_groups": 1.7261437908496733,
+          "mean_downstream_rewrites": 3.8947712418300653,
+          "mean_total_seconds": 0.01823451999613705,
+          "total_refreshed_input_tokens": 742548,
+          "total_rewritten_vectors": 8890,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1427,
+          "total_refreshed_groups": 2641,
+          "total_downstream_rewrites": 5959
+        },
+        "long_late_prefix": {
+          "variant_id": "long_late_prefix-cap512-overlap64",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 1134.5254901960784,
+          "mean_rewritten_vectors": 12.032679738562091,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 1.0,
+          "mean_refreshed_groups": 2.541176470588235,
+          "mean_downstream_rewrites": 8.5,
+          "mean_total_seconds": 0.032128094542380484,
+          "total_refreshed_input_tokens": 1735824,
+          "total_rewritten_vectors": 18410,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1530,
+          "total_refreshed_groups": 3888,
+          "total_downstream_rewrites": 13005
+        }
+      },
+      "content_anchored_minus_long_late_prefix": {
+        "refreshed_input_tokens": {
+          "estimate": -649.2,
+          "interval_95": [
+            -708.1555555555556,
+            -592.3973856209151
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 57.22216077205984,
+          "lower_same_higher": [
+            1369,
+            10,
+            151
+          ]
+        },
+        "rewritten_vectors": {
+          "estimate": -6.222222222222222,
+          "interval_95": [
+            -6.576470588235294,
+            -5.877124183006536
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 51.71102661596958,
+          "lower_same_higher": [
+            1224,
+            227,
+            79
+          ]
+        },
+        "encoder_calls": {
+          "estimate": -0.0673202614379085,
+          "interval_95": [
+            -0.07777777777777778,
+            -0.056862745098039215
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 6.732026143790848,
+          "lower_same_higher": [
+            103,
+            1427,
+            0
+          ]
+        },
+        "downstream_rewrites": {
+          "estimate": -4.605228758169934,
+          "interval_95": [
+            -4.954248366013072,
+            -4.267320261437908
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 54.17916186082277,
+          "lower_same_higher": [
+            731,
+            757,
+            42
+          ]
+        },
+        "total_seconds": {
+          "estimate": -0.013893574546243435,
+          "interval_95": [
+            -0.015150899149316175,
+            -0.012677972792233858
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 43.24431543214081,
+          "lower_same_higher": [
+            1253,
+            0,
+            277
+          ]
+        }
+      }
+    },
+    "cap1024": {
+      "methods": {
+        "content_anchored": {
+          "variant_id": "content_anchored-cap1024-k4-prefix1",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 572.7026143790849,
+          "mean_rewritten_vectors": 6.723529411764706,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 0.9555555555555556,
+          "mean_refreshed_groups": 1.5516339869281046,
+          "mean_downstream_rewrites": 4.301960784313725,
+          "mean_total_seconds": 0.02556891827516903,
+          "total_refreshed_input_tokens": 876235,
+          "total_rewritten_vectors": 10287,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1462,
+          "total_refreshed_groups": 2374,
+          "total_downstream_rewrites": 6582
+        },
+        "long_late_prefix": {
+          "variant_id": "long_late_prefix-cap1024-overlap128",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 1304.954248366013,
+          "mean_rewritten_vectors": 15.01437908496732,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 1.0,
+          "mean_refreshed_groups": 1.6529411764705881,
+          "mean_downstream_rewrites": 8.957516339869281,
+          "mean_total_seconds": 0.048038955866754836,
+          "total_refreshed_input_tokens": 1996580,
+          "total_rewritten_vectors": 22972,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1530,
+          "total_refreshed_groups": 2529,
+          "total_downstream_rewrites": 13705
+        }
+      },
+      "content_anchored_minus_long_late_prefix": {
+        "refreshed_input_tokens": {
+          "estimate": -732.2516339869281,
+          "interval_95": [
+            -795.2738562091504,
+            -672.4444444444445
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 56.11320357811857,
+          "lower_same_higher": [
+            1370,
+            13,
+            147
+          ]
+        },
+        "rewritten_vectors": {
+          "estimate": -8.290849673202615,
+          "interval_95": [
+            -8.823529411764707,
+            -7.777124183006536
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 55.21939752742468,
+          "lower_same_higher": [
+            1257,
+            224,
+            49
+          ]
+        },
+        "encoder_calls": {
+          "estimate": -0.044444444444444446,
+          "interval_95": [
+            -0.054901960784313725,
+            -0.03398692810457516
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 4.444444444444439,
+          "lower_same_higher": [
+            77,
+            1444,
+            9
+          ]
+        },
+        "downstream_rewrites": {
+          "estimate": -4.655555555555556,
+          "interval_95": [
+            -5.022222222222222,
+            -4.306535947712418
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 51.973732214520254,
+          "lower_same_higher": [
+            744,
+            748,
+            38
+          ]
+        },
+        "total_seconds": {
+          "estimate": -0.022470037591585803,
+          "interval_95": [
+            -0.024467252032508695,
+            -0.0205308751958678
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 46.774616946110825,
+          "lower_same_higher": [
+            1306,
+            0,
+            224
+          ]
+        }
+      }
+    },
+    "cap2048": {
+      "methods": {
+        "content_anchored": {
+          "variant_id": "content_anchored-cap2048-k4-prefix1",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 612.8777777777777,
+          "mean_rewritten_vectors": 7.052287581699346,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 0.9686274509803922,
+          "mean_refreshed_groups": 1.4967320261437909,
+          "mean_downstream_rewrites": 4.435947712418301,
+          "mean_total_seconds": 0.026269728193300004,
+          "total_refreshed_input_tokens": 937703,
+          "total_rewritten_vectors": 10790,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1482,
+          "total_refreshed_groups": 2290,
+          "total_downstream_rewrites": 6787
+        },
+        "long_late_prefix": {
+          "variant_id": "long_late_prefix-cap2048-overlap256",
+          "edits": 1530,
+          "mean_refreshed_input_tokens": 1487.8385620915033,
+          "mean_rewritten_vectors": 18.11437908496732,
+          "mean_removed_vectors": 0.3333333333333333,
+          "mean_encoder_calls": 1.0013071895424837,
+          "mean_refreshed_groups": 1.1823529411764706,
+          "mean_downstream_rewrites": 9.287581699346406,
+          "mean_total_seconds": 0.06921263240685602,
+          "total_refreshed_input_tokens": 2276393,
+          "total_rewritten_vectors": 27715,
+          "total_removed_vectors": 510,
+          "total_encoder_calls": 1532,
+          "total_refreshed_groups": 1809,
+          "total_downstream_rewrites": 14210
+        }
+      },
+      "content_anchored_minus_long_late_prefix": {
+        "refreshed_input_tokens": {
+          "estimate": -874.9607843137255,
+          "interval_95": [
+            -950.9117647058823,
+            -800.8241830065359
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 58.80750819388392,
+          "lower_same_higher": [
+            1345,
+            31,
+            154
+          ]
+        },
+        "rewritten_vectors": {
+          "estimate": -11.062091503267974,
+          "interval_95": [
+            -11.779084967320262,
+            -10.34640522875817
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 61.06801371098683,
+          "lower_same_higher": [
+            1307,
+            209,
+            14
+          ]
+        },
+        "encoder_calls": {
+          "estimate": -0.032679738562091505,
+          "interval_95": [
+            -0.044444444444444446,
+            -0.02091503267973856
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 3.2637075718015662,
+          "lower_same_higher": [
+            77,
+            1426,
+            27
+          ]
+        },
+        "downstream_rewrites": {
+          "estimate": -4.851633986928104,
+          "interval_95": [
+            -5.228758169934641,
+            -4.475816993464052
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 52.23786066150598,
+          "lower_same_higher": [
+            760,
+            760,
+            10
+          ]
+        },
+        "total_seconds": {
+          "estimate": -0.04294290421355601,
+          "interval_95": [
+            -0.04848333743181737,
+            -0.037494794956638225
+          ],
+          "sources": 170,
+          "replicates": 10000,
+          "seed": 0,
+          "saving_percent": 62.04489371408767,
+          "lower_same_higher": [
+            1355,
+            0,
+            175
+          ]
+        }
+      }
+    }
+  },
+  "note": "long_late is Long Late + Prefix in every profile"
+}

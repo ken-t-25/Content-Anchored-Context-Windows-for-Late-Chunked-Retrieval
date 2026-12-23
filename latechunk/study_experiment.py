@@ -22,7 +22,9 @@ from .sticky import encode_sticky
 from .study_data import StudyDataset, fingerprint
 
 POLICIES = ("naive", "naive_prefix", "late", "long_late", "local_contextual", "sticky", "content_anchored")
-CONTEXT_CAPS = (1024, 2048, 4096)
+CONTEXT_CAPS = (1024, 2048, 4096)  # The MLDR development grid.
+# Caps any study may use. Football has no document over 4,096 tokens, so its grid is (512, 1024, 2048).
+SUPPORTED_CONTEXT_CAPS = (512, 1024, 2048, 4096)
 LONG_SPECIAL_TOKENS = "wrap"
 CONFIG_SCHEMA = "latechunk.study.config.v1"
 NONINFERIORITY_MARGIN = -0.02
@@ -30,7 +32,7 @@ POLICY_SETTING_FIELDS = {
     "naive": (),
     "naive_prefix": ("context_cap",),
     "late": (),
-    "long_late": ("context_cap", "overlap"),
+    "long_late": ("context_cap", "overlap", "anchor_prefix"),  # anchor_prefix: Long Late + Prefix
     "local_contextual": ("context_cap", "local_radius"),
     "sticky": ("context_cap",),
     "content_anchored": ("context_cap", "anchor_k", "anchor_prefix"),
@@ -49,8 +51,8 @@ class StudyConfig:
     anchor_prefix: bool = False
 
     def validate(self, max_length: int, *, method: str | None = None) -> None:
-        if self.context_cap not in CONTEXT_CAPS:
-            raise ValueError(f"context_cap must be one of {CONTEXT_CAPS}")
+        if self.context_cap not in SUPPORTED_CONTEXT_CAPS:
+            raise ValueError(f"context_cap must be one of {SUPPORTED_CONTEXT_CAPS}")
         if min(self.anchor_k, self.batch_size, self.query_batch_size, self.k) < 1 or self.local_radius < 0:
             raise ValueError("Study settings require positive anchor_k, batch sizes, and k, and nonnegative local_radius")
         if not isinstance(self.anchor_prefix, bool):
@@ -195,7 +197,7 @@ def encode_policy(encoder, dataset: StudyDataset, method: str, config: StudyConf
 
         return encode_study_long_late(
             encoder, dataset.documents, token_cap=config.context_cap, overlap=config.overlap,
-            batch_size=config.batch_size,
+            batch_size=config.batch_size, prefix=config.anchor_prefix,
         )
     if method == "sticky":
         return encode_sticky(encoder, docs, batch_size=config.batch_size, token_cap=config.context_cap)

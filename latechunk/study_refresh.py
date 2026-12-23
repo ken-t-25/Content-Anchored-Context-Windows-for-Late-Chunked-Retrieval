@@ -32,6 +32,13 @@ def study_prefix(document: StudyDocument) -> str:
     return document.title or (document.chunks[0].text if document.chunks else "")
 
 
+def prefix_token_ids(tokenizer, prefix: str) -> list[int]:
+    """Prefix tokens as Content-Anchored and Independent + Prefix use them: at most MAX_PREFIX_TOKENS."""
+    if not prefix:
+        return []
+    return tokenizer(prefix, add_special_tokens=False, truncation=False)["input_ids"][:MAX_PREFIX_TOKENS]
+
+
 def long_late_parts(doc: ChunkedDoc, cap: int, leading: int, trailing: int) -> list[tuple[int, ChunkedDoc, bool]]:
     """Split only at oversized chunks, preserving coordinates for exact refresh."""
     oversized = [end - start + leading + trailing > cap for start, end in doc.spans]
@@ -52,18 +59,27 @@ def long_late_parts(doc: ChunkedDoc, cap: int, leading: int, trailing: int) -> l
 
 
 def encode_study_long_late(
-    encoder: Encoder, docs: Sequence[StudyDocument], *, token_cap: int, overlap: int, batch_size: int
+    encoder: Encoder, docs: Sequence[StudyDocument], *, token_cap: int, overlap: int, batch_size: int,
+    prefix: bool = False,
 ) -> torch.Tensor:
-    """Wrapped Long Late with singleton treatment for model-eligible oversized chunks."""
+    """Wrapped Long Late with singleton treatment for model-eligible oversized chunks.
+
+    With prefix, each window of a regular part also reads the document's study_prefix (Long Late + Prefix).
+    An oversized chunk is still encoded alone, without the prefix.
+    """
     validate_long_window(token_cap, overlap, encoder.max_length, "wrap")
     settings = {"batch_size": batch_size, "special_tokens": "wrap"}
     ordered = []
-    regular, singleton = [], []
+    regular, singleton, prefixes = [], [], []
     for document in docs:
+        lead = prefix_token_ids(encoder.tokenizer, study_prefix(document)) if prefix else []
         for _, part, oversized in long_late_parts(document.chunked, token_cap, 1, 1):
             ordered.append((oversized, len(part.spans)))
             (singleton if oversized else regular).append(part)
-    ordinary = encode_late(encoder, regular, long_window=token_cap, long_overlap=overlap, **settings)
+            if not oversized:
+                prefixes.append(lead)
+    ordinary = encode_late(encoder, regular, long_window=token_cap, long_overlap=overlap,
+                           long_prefixes=prefixes if prefix else None, **settings)
     if not singleton:
         return ordinary
     singleton_rows = iter(encode_late(encoder, singleton, **settings))

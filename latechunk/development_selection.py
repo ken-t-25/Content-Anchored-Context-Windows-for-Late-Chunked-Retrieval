@@ -25,11 +25,11 @@ PROVENANCE = ("encoder", "coverage", "fingerprints")
 DEFAULT_QUALITY_TOLERANCE = 0.01
 
 
-def variant_grid() -> list[dict]:
+def variant_grid(caps: tuple[int, ...] = CONTEXT_CAPS) -> list[dict]:
     """List each planned variation once. Invariant policies have a single row."""
     variants = [{"variant_id": policy, "policy": policy, "config": {}}
                 for policy in ("naive", "naive_prefix", "late")]
-    for cap in CONTEXT_CAPS:
+    for cap in caps:
         for policy in ("local_contextual", "sticky"):
             variants.append({
                 "variant_id": f"{policy}-cap{cap}", "policy": policy, "config": {"context_cap": cap},
@@ -135,11 +135,12 @@ def _paired_difference(selected: dict, observed: dict, cache: dict) -> dict | No
     return cache[pair]
 
 
-def summarize_development(rows, *, expected=None, quality_tolerance: float = DEFAULT_QUALITY_TOLERANCE) -> dict:
+def summarize_development(rows, *, expected=None, quality_tolerance: float = DEFAULT_QUALITY_TOLERANCE,
+                          caps: tuple[int, ...] = CONTEXT_CAPS) -> dict:
     """Summarize matched development data, surfacing every missing or failed variant."""
     if not isfinite(quality_tolerance) or not 0 <= quality_tolerance <= 1:
         raise ValueError("quality_tolerance must be between 0 and 1")
-    planned = _index_variants(variant_grid() if expected is None else expected)
+    planned = _index_variants(variant_grid(caps) if expected is None else expected)
     if not planned:
         raise ValueError("Expected variants must be nonempty")
     observed = _index_variants(rows)
@@ -187,7 +188,7 @@ def summarize_development(rows, *, expected=None, quality_tolerance: float = DEF
             **measured,
         })
     profiles = {"overall": _profile(complete, quality_tolerance)}
-    for cap in CONTEXT_CAPS:
+    for cap in caps:
         matching = [row for row in complete if row["policy_config"].get("context_cap", cap) == cap]
         profiles[str(cap)] = _profile(matching, quality_tolerance)
     paired_cache = {}

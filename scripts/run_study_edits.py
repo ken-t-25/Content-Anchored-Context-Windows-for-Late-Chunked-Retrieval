@@ -23,7 +23,8 @@ from latechunk.study_experiment import (  # noqa: E402
     write_new_json,
 )
 from latechunk.study_refresh import (  # noqa: E402
-    STATELESS_METHODS, StatelessRefresh, build_stateless_units, encode_study_long_late, study_prefix,
+    STATELESS_METHODS, StatelessRefresh, build_stateless_units, encode_study_long_late, prefix_token_ids,
+    study_prefix,
 )
 from scripts.pilot_anchored import _as_document, _as_sticky, _snapshots  # noqa: E402
 
@@ -61,14 +62,18 @@ def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_referen
     Content-Anchored partition checks still run, because they need no encoding.
 
     A reference cache, when supplied, must be scoped to one document and configuration.
-    Stateless policies already measured at an identical setting can be omitted.
+    Stateless policies already measured at an identical setting can be omitted, and so can Long Late,
+    Sticky and Content-Anchored. A Long Late config with anchor_prefix runs Long Late + Prefix.
     """
     replacement, inserted, snapshots = sequence
-    long_late = configs["long_late"]
-    sticky_config = configs["sticky"]
-    anchor = configs["content_anchored"]
-    sticky_settings = {"token_cap": sticky_config.context_cap, "batch_size": sticky_config.batch_size}
-    anchor_settings = {"token_cap": anchor.context_cap, "batch_size": anchor.batch_size, "anchor_k": anchor.anchor_k}
+    long_late = configs.get("long_late")
+    sticky_config = configs.get("sticky")
+    anchor = configs.get("content_anchored")
+    if sticky_config is not None:
+        sticky_settings = {"token_cap": sticky_config.context_cap, "batch_size": sticky_config.batch_size}
+    if anchor is not None:
+        anchor_settings = {"token_cap": anchor.context_cap, "batch_size": anchor.batch_size,
+                           "anchor_k": anchor.anchor_k}
     original = doc.chunks
     ids = tuple(chunk.chunk_id for chunk in original)
     stateless = {
@@ -80,16 +85,20 @@ def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_referen
     }
     baseline_prefix = study_prefix(doc)
     initial = {method: asdict(state.refresh(original, prefix=baseline_prefix)) for method, state in stateless.items()}
-    positional = PositionalRefresh(
-        encoder, window=long_late.context_cap, overlap=long_late.overlap, batch_size=long_late.batch_size,
-        special_tokens="wrap", oversized_singleton=True,
-    )
-    initial["long_late"] = asdict(positional.refresh(doc.chunked, ids))
-    sticky = StickyGroups(encoder, _as_sticky(original), **sticky_settings)
-    anchored = AnchoredGroups(encoder, original, prefix=baseline_prefix if anchor.anchor_prefix else "",
-                              **anchor_settings)
-    initial["sticky"] = asdict(sticky.stats) | {"group_map": sticky.group_map}
-    initial["content_anchored"] = asdict(anchored.stats) | {"group_map": anchored.group_map}
+    if long_late is not None:
+        positional = PositionalRefresh(
+            encoder, window=long_late.context_cap, overlap=long_late.overlap, batch_size=long_late.batch_size,
+            special_tokens="wrap", oversized_singleton=True,
+        )
+        lead = prefix_token_ids(encoder.tokenizer, baseline_prefix) if long_late.anchor_prefix else []
+        initial["long_late"] = asdict(positional.refresh(doc.chunked, ids, lead))
+    if sticky_config is not None:
+        sticky = StickyGroups(encoder, _as_sticky(original), **sticky_settings)
+        initial["sticky"] = asdict(sticky.stats) | {"group_map": sticky.group_map}
+    if anchor is not None:
+        anchored = AnchoredGroups(encoder, original, prefix=baseline_prefix if anchor.anchor_prefix else "",
+                                  **anchor_settings)
+        initial["content_anchored"] = asdict(anchored.stats) | {"group_map": anchored.group_map}
     sticky_edits = {
         "replace": lambda state: state.replace(StickyChunk(replacement.chunk_id, replacement.token_ids)),
         "insert": lambda state: state.insert(StickyChunk(inserted.chunk_id, inserted.token_ids),
@@ -126,45 +135,53 @@ def run_sequence(encoder, doc, sequence, configs, *, measure=None, fresh_referen
                 )
             row[method] = _verify(operation, stats, ids, state.vectors, fresh_references[reference])
 
-        stats = update("long_late", positional, lambda s: s.refresh(edited, ids))
-        reference = ("long_late", snapshot)
-        if verify and reference not in fresh_references:
-            fresh = encode_study_long_late(encoder, [replace(doc, chunks=snapshot, chunked=edited)],
-                                           token_cap=long_late.context_cap, overlap=long_late.overlap,
-                                           batch_size=long_late.batch_size)
-            fresh_references[reference] = dict(zip(ids, fresh, strict=True))
-        row["long_late"] = _verify(operation, stats, ids, positional.vectors,
-                                   fresh_references[reference] if verify else None)
+        if long_late is not None:
+            lead = prefix_token_ids(encoder.tokenizer, prefix) if long_late.anchor_prefix else []
+            stats = update("long_late", positional, lambda s: s.refresh(edited, ids, lead))
+            reference = ("long_late", snapshot, tuple(lead))
+            if verify and reference not in fresh_references:
+                # The rebuild derives its prefix from title and chunks, so pass the title the edit used.
+                current = replace(doc, chunks=snapshot, chunked=edited)
+                if operation in {"title_prefix", "noop_title"}:
+                    current = replace(current, title=prefix)
+                fresh = encode_study_long_late(encoder, [current], token_cap=long_late.context_cap,
+                                               overlap=long_late.overlap, batch_size=long_late.batch_size,
+                                               prefix=long_late.anchor_prefix)
+                fresh_references[reference] = dict(zip(ids, fresh, strict=True))
+            row["long_late"] = _verify(operation, stats, ids, positional.vectors,
+                                       fresh_references[reference] if verify else None)
 
-        stats = update("sticky", sticky, sticky_edits.get(operation, lambda s: s.refresh()))
-        if sticky.chunks != _as_sticky(snapshot):
-            raise AssertionError(f"{operation} changed Sticky content or order")
-        reference = ("sticky", snapshot, sticky.group_map)
-        if verify and reference not in fresh_references:
-            fresh_references[reference] = StickyGroups(
-                encoder, sticky.chunks, group_map=sticky.group_map, **sticky_settings,
-            )
-        sticky_rebuild = fresh_references[reference].vectors if verify else None
-        row["sticky"] = _verify(operation, stats, ids, sticky.vectors, sticky_rebuild) | {
-            "group_map": sticky.group_map,
-        }
-        anchor_prefix = prefix if anchor.anchor_prefix else ""
-        stats = update("content_anchored", anchored, lambda s: s.refresh(snapshot, prefix=anchor_prefix))
-        reference = ("content_anchored", snapshot, anchor_prefix)
-        if verify:
-            if reference not in fresh_references:
-                fresh_references[reference] = AnchoredGroups(encoder, snapshot, prefix=anchor_prefix,
-                                                             **anchor_settings)
-            fresh_map = fresh_references[reference].group_map
-        else:
-            fresh_map = tuple(group.chunk_ids for group in _plan(
-                encoder, snapshot, anchor.context_cap, anchor.anchor_k, anchor_prefix))
-        if anchored.group_map != fresh_map:
-            raise AssertionError(f"{operation} changed the deterministic anchor partition")
-        anchored_rebuild = fresh_references[reference].vectors if verify else None
-        row["content_anchored"] = _verify(operation, stats, ids, anchored.vectors, anchored_rebuild) | {
-            "group_map": anchored.group_map,
-        }
+        if sticky_config is not None:
+            stats = update("sticky", sticky, sticky_edits.get(operation, lambda s: s.refresh()))
+            if sticky.chunks != _as_sticky(snapshot):
+                raise AssertionError(f"{operation} changed Sticky content or order")
+            reference = ("sticky", snapshot, sticky.group_map)
+            if verify and reference not in fresh_references:
+                fresh_references[reference] = StickyGroups(
+                    encoder, sticky.chunks, group_map=sticky.group_map, **sticky_settings,
+                )
+            sticky_rebuild = fresh_references[reference].vectors if verify else None
+            row["sticky"] = _verify(operation, stats, ids, sticky.vectors, sticky_rebuild) | {
+                "group_map": sticky.group_map,
+            }
+        if anchor is not None:
+            anchor_prefix = prefix if anchor.anchor_prefix else ""
+            stats = update("content_anchored", anchored, lambda s: s.refresh(snapshot, prefix=anchor_prefix))
+            reference = ("content_anchored", snapshot, anchor_prefix)
+            if verify:
+                if reference not in fresh_references:
+                    fresh_references[reference] = AnchoredGroups(encoder, snapshot, prefix=anchor_prefix,
+                                                                 **anchor_settings)
+                fresh_map = fresh_references[reference].group_map
+            else:
+                fresh_map = tuple(group.chunk_ids for group in _plan(
+                    encoder, snapshot, anchor.context_cap, anchor.anchor_k, anchor_prefix))
+            if anchored.group_map != fresh_map:
+                raise AssertionError(f"{operation} changed the deterministic anchor partition")
+            anchored_rebuild = fresh_references[reference].vectors if verify else None
+            row["content_anchored"] = _verify(operation, stats, ids, anchored.vectors, anchored_rebuild) | {
+                "group_map": anchored.group_map,
+            }
         events[operation] = row
     return {"edited_chunk_id": replacement.chunk_id, "inserted_chunk_id": inserted.chunk_id,
             "original_target_tokens": next(len(chunk.token_ids) for chunk in original if chunk.chunk_id == replacement.chunk_id),

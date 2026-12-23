@@ -54,7 +54,7 @@ class PositionalRefresh:
         self._dependencies: dict[str, ChunkDependencies] = {}
         self.vectors: dict[str, torch.Tensor] = {}
 
-    def _plan(self, doc: ChunkedDoc) -> list[_Window]:
+    def _plan(self, doc: ChunkedDoc, prefix_ids: Sequence[int] = ()) -> list[_Window]:
         tokenizer = self._encoder.tokenizer
         leading, trailing = _template_special_counts(tokenizer)
         _validate_doc_spans(doc, leading, trailing)
@@ -70,13 +70,17 @@ class PositionalRefresh:
                 windows.append(_Window(start + origin, end + origin, start + origin, start, tuple(part.input_ids)))
                 continue
             plan = plan_long_windows(part.input_ids, self._window, self._overlap, self._special_tokens,
-                                     getattr(tokenizer, "cls_token_id", None), getattr(tokenizer, "sep_token_id", None))
+                                     getattr(tokenizer, "cls_token_id", None), getattr(tokenizer, "sep_token_id", None),
+                                     prefix_ids)
             windows.extend(_Window(start + origin, end + origin, owned + origin, offset, tuple(ids))
                            for start, end, owned, offset, ids in plan)
         return windows
 
-    def refresh(self, doc: ChunkedDoc, chunk_ids: Sequence[str]) -> RefreshStats:
-        """Update only windows and chunk vectors with changed inputs or ownership."""
+    def refresh(self, doc: ChunkedDoc, chunk_ids: Sequence[str], prefix_ids: Sequence[int] = ()) -> RefreshStats:
+        """Update only windows and chunk vectors with changed inputs or ownership.
+
+        prefix_ids (Long Late + Prefix) is read by every window of a regular part.
+        """
         started = perf_counter()
         if len(chunk_ids) != len(doc.spans) or len(set(chunk_ids)) != len(chunk_ids):
             raise ValueError("Expected one unique ID per retrieval span")
@@ -84,7 +88,7 @@ class PositionalRefresh:
             raise ValueError("The positional window exceeds the encoder model limit")
         identity = encoder_cache_identity(self._encoder)
         same_encoder = identity == self._identity
-        windows = self._plan(doc) if chunk_ids else []
+        windows = self._plan(doc, prefix_ids) if chunk_ids else []
 
         # Record both each owning window's input and the exact local slice to pool.
         # The first window owns its whole output, and subsequent windows drop their overlap.
