@@ -1,0 +1,24 @@
+\section{Recovering quality at two stages}\label{sec:repair}
+
+A one-chunk group offers no surrounding text. Even with context, several passages from the right source may compete for first place. We tested one change at each stage while keeping native chunks, identifiers and labels fixed.
+
+\plot{two-stages}
+\capfig{Illustrative examples. A singleton borrows text across a cut. Only its target representation changes. A reranker may exchange two passages from X while Y keeps rank 2.}
+
+\subsection{At indexing time, give singletons a neighbour}
+We keep the original cuts at $k=8$. For a one-chunk group, the repaired index (\textbf{CA+}) adds one neighbour on each available side if both fit. Otherwise it adds the shorter side that fits, preferring the left on ties. If neither fits, the target stands alone. Only the target owns the resulting token vectors. A borrowed neighbour keeps its own encoding, but editing it can now invalidate the singleton across a surviving cut.
+
+A cheaper control repairs only a document's first chunk if it stands alone. Length and sentence openings added little on two MLDR training panels. In a larger joint index of 108,312 chunks, the first-chunk rule used 85,822 extra build tokens versus 708,737 for CA+. On the last 1,301 queries, plain anchors, first-only repair and CA+ scored 0.86972, 0.87283 and 0.87392 in \nd{}. Long Late scored 0.87451.
+
+\subsection{At query time, distinguish passages from one source}
+We retain each document's positions in the top ten. For a source with $m\geq2$ returned passages, A1 uses inverse document frequency (IDF) local to those passages. Let $Q$ be the distinct non-stopword query terms, $d_t$ the number of these passages containing $t$, and $f_{tc}$ its frequency in passage $c$. With passage word count $L_c$ and group mean $\bar L$, we use
+\[
+ s(c)=\frac{\mathrm{MaxSim}(q,c)}{|q_{\rm enc}|}+
+ \frac{0.25}{|Q|}\sum_{t\in Q}
+ \frac{\log((m+1)/(d_t+1))}{\log(m+1)}\cdot
+ \frac{f_{tc}}{f_{tc}+1.2(0.5+0.5L_c/\bar L)} .
+\]
+The semantic score uses the actual encoded query length, capped at 32 tokens. The lexical term uses the full text. If $Q$ is empty or no term distinguishes the passages, the original order stands. A4 instead compares passages in pairs using words, numbers and adjacent word pairs. It caps the lexical adjustment at 0.05 and resolves cycles by prioritizing stronger preferences.
+
+\topic{Selection on MLDR training sources.}
+Of 4,396 sources, 4,322 passed the shared encoder screen. We checked six rules on 1,508 queries and compared their fixed versions on the other 2,814. With CA+, A1 moved 74 labelled passages to first place and displaced 27 correct first results. A4 fixed 94 and displaced 47. Both gained 47. Their scores were 0.88204 and 0.88227, up from 0.87318. We preferred A1 for fewer losses. These sources overlap prior work.

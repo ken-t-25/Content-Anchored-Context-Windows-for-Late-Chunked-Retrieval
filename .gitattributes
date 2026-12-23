@@ -14,3 +14,6 @@ benchmarks/mldr/bon/** text=auto eol=lf
 # These sealed rounds include both CRLF and LF files. Preserve the bytes
 # recorded in each review/evidence.csv on every checkout.
 benchmarks/mldr/bon/rounds/r00[1-6]/** -text !eol whitespace=cr-at-eol
+
+# Preserve the exact V3 source bytes for the ZIP and SHA-256 checks.
+output/CSC2508-project-report-v3/** -text !eol whitespace=cr-at-eol
