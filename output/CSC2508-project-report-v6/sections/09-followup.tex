@@ -1,0 +1,47 @@
+\section{Matched evaluation of the revised index}\label{sec:matched}
+
+We froze A1 and A4 before comparing CA+ and Long Late (LL) on 100 MLDR and 1,111 COVID-QA queries (Table~\ref{tab:quality}). Earlier results informed our hypotheses. We selected both rules on MLDR training sources. We first asked whether A1 helps CA+ on MLDR.
+
+\topic{Matching the token budget.}
+Counting all markers within 4,096 tokens preserved the original anchor rankings. Reserving one token for the LL prompt at overlap 512 left MLDR \nd{} unchanged. On COVID-QA, 74 old LL windows exceeded the cap. The correction changed 20 query scores, moving the mean from 0.67589 in Section~\ref{sec:insent} to 0.67505.
+
+\topic{What repair alone changed.}
+CA+ gained 0.01097 on MLDR and 0.00132 on COVID-QA over the original anchors. Both intervals included zero. First-only repair reached 11 labelled chunks on MLDR and none on COVID-QA.
+
+\topic{Where A1 helped.}
+Figure~\ref{fig:paired-gains} separates within-index gains from the matched comparisons. A1 gained $0.01282$ $[-0.00639,+0.03334]$ for CA+ on MLDR. It improved seven queries and hurt three. On COVID-QA it gained $0.01307$ $[+0.00801,+0.01793]$ for CA+ and $0.01037$ $[+0.00358,+0.01721]$ for LL. The difference in gains was $+0.00270$ $[-0.00230,+0.00827]$.
+
+\topic{Quality margin.}
+When both indexes used A1, CA+ scored 0.00587 above LL on MLDR. The paired interval was $[-0.01582,+0.02839]$. The lower bound exceeds $-0.02$, but the encoder and rule changed on a reused test set. This comparison cannot settle the original test in Section~\ref{sec:primary}. On COVID-QA the A1 gap was $-0.01291$. The interval ran from $-0.02615$ to $+0.00106$. With A4 the gap was $-0.01325$. Its interval favoured LL, ranging from $-0.02585$ to $-0.00053$.
+
+\begin{table*}[t]
+\caption{Mean refresh work per body edit on the RTX 4090. Each write adds or replaces a chunk's token matrix. Warm times exclude persistent text storage. MLDR has 900 edits and COVID-QA has 1,035.}
+\label{tab:refresh}
+\centering
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{MLDR} & \multicolumn{3}{c}{COVID-QA}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Index & Tokens & Writes & ms & Tokens & Writes & ms\\
+\midrule
+\rowinput tables/refresh.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Which errors can reranking fix?}
+
+Of 536 CA+ first-place misses on COVID-QA, 214 positives fell outside the top ten and another source led in 171 cases. Only 151 were repairable within the leading document.
+
+A1 fixed 30 of the 151 and displaced two correct first results. A4 fixed 31 and displaced seven. On MLDR, each fixed four, with one loss for A1 and three for A4. Reranking preserves all ten candidates and their document order, so \rec{} cannot change. These counts use the official label.
+
+\subsection{What does the extra ranking step cost?}
+Each request on one RTX 4090 included query encoding, exact MaxSim over the full index in GPU memory, and returning ten texts from a local SQLite file. We warmed each method on six queries, then ran three passes serially, rotating the order.
+
+Table~\ref{tab:quality} reports the query costs. A1 added 0.51~ms on MLDR and 0.43~ms on COVID-QA for CA+. Query encoding took about 16.7~ms. Across 21,798 requests, all 7,266 query--configuration rankings matched the archived top tens. Timings exclude cold starts, concurrency and network transfer.
+
+\subsection{Does the update saving survive?}
+A1 and A4 read current text and add no encoder calls or vector writes on edits. We therefore use the measured costs of each underlying index. Repairing singletons raised refresh tokens by 2.3\% over original anchors on each corpus.
+
+Relative to LL, CA+ saved 47.9\% of refresh tokens on MLDR and 62.1\% on COVID-QA (Table~\ref{tab:refresh}). Mean warm times fell by 57.5\% and 71.7\%. Adding A1 to both indexes left their mean query times within 0.02\,ms of one another in these runs. Initial indexing can cost more. CA+ encoded 267,546 tokens on MLDR versus 259,170 for LL.

@@ -1,0 +1,37 @@
+\section{Background and index design}\label{sec:design}
+A \emph{retrieval chunk} is a unit the system can return and the benchmark can judge. An \emph{encoding group} is the text the encoder reads together. Changing retrieval granularity changes the candidates~\cite{chen}. Late Chunking pools each chunk's span after encoding a longer sequence~\cite{late}. The retrieval units can therefore remain fixed when the encoder's context changes. ConTEB supplies the passages and labels needed for that comparison~\cite{conteb}.
+
+Studies of document revisions measure recomputation when the text is split into new retrieval units~\cite{bian}. Other work compares indexing cost and retrieval quality across chunking methods~\cite{caspari}. Content-defined cuts and embedding caches also appear in Steadlith and KARA~\cite{stead,kara}. We apply the cuts at the encoding layer. This lets us count the unchanged retrieval units that an edit invalidates through context alone. Table~\ref{tab:policies} lists the seven policies.
+
+\begin{table*}[t]
+\caption{Encoding policies for identical retrieval chunks. Each policy refreshes only the documents touched by an edit.}
+\label{tab:policies}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Policy & Encoder input & What can require a new representation?\\
+\midrule
+Independent & Target chunk alone. & An insertion or a change to the target text.\\
+Independent + Prefix & Up to 64 title or lead tokens followed by the target. & A change to the shared prefix can affect every target.\\
+Full Late & The entire document in one pass. & Any change to the document affects all targets.\\
+Long Late & Bounded overlapping token windows. The earlier window owns the overlap. & Shifts can change all later windows. A chunk may own spans in multiple windows.\\
+Local Contextual & Target plus up to one neighbour on each side, within the cap. & A change to the target's local input or pooling span.\\
+Sticky ID Groups & Whole chunks in a stored partition keyed by stable IDs. & A group edit, a split or a merge.\\
+\textbf{Content-Anchored} & Whole chunks packed to a content cut or a capacity limit. & Changes can propagate until the first surviving cut restores the downstream grouping.\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Content determines where packing restarts}
+For a chunk $c_i$, we end the group immediately after $i$ if
+\[
+ \operatorname{BLAKE2b}_{64}\bigl(\mathrm{UTF8}(c_i)\bigr)\bmod k=0,\quad k\in\{4,8\}.
+\]
+We read the eight bytes as an unsigned big-endian integer. The mark depends only on the chunk text. Before appending a chunk, we close a nonempty group if the new input would exceed its budget. The primary study counts special tokens and any prefix. Section~\ref{sec:insent} describes a counting issue in the first transfer to a different encoder. An oversized chunk runs alone if it fits the model.
+
+\topic{Sticky as a stateful control.}
+An insertion joins its predecessor's group. If the group overflows, we split it locally. After deletion we try to merge a surviving group below half capacity with an adjacent group that fits, checking the left side first. We retain the resulting partition. The same final text can therefore have different groupings after different edits.
+
+\subsection{Exact refresh and reuse}
+We key encoder outputs by model and tokenizer revisions and the complete wrapped token sequence, including prompts. A cache hit avoids a forward pass. Reusing a stored vector also requires the same chunk ID and owned spans in the same inputs. A fresh ID requires pooling and a write even on a cache hit. Content anchors reconstruct the partition from the current text.
+
+For each edit we plan the new windows, retrieve any matching inputs from the previous cache, encode the missing distinct inputs, and update the affected targets. A full rebuild under the same policy supplies the correctness reference. Sticky uses its stored map for that rebuild. Repacking it greedily would evaluate a different state.

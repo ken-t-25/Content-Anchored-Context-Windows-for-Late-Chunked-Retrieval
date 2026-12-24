@@ -1,0 +1,37 @@
+\section{When does surrounding text help retrieval?}
+
+We examined saved Jina development rankings over the same 219,987 candidates. We kept the official labels.
+
+\subsection{Document hits and passage ranks}
+We counted any top-ten passage from the labelled source as a document hit, preserving the original chunk order. Independent reached the source for 95.77\% of queries, Full Late for 93.17\% and \ca{} for 93.42\%.
+
+Full Late returned an average of 5.75 unlabelled chunks from that source in its top ten, compared with 4.53 for Independent and 5.51 for \ca{}. The contextual methods concentrated more results within the source even though they reached it less often. Other passages may answer the question. We lack labels to estimate answer-bearing recall.
+
+\subsection{When neighbours supply missing terms}
+We assigned one weight to each distinct non-stopword query term. For a term present in $d$ of $N$ candidate chunks, its weight was $\log(1+(N-d+0.5)/(d+0.5))$. We measured the fraction of query weight present in the labelled chunk, then the additional fraction supplied by its immediate left and right neighbours together. A term counts only once.
+
+\begin{table}[tb]
+\caption{Development \nd{} by query weight covered by the labelled chunk (Own) and extra weight from its neighbours (Gain, percentage points). Ind. denotes Independent and CA denotes content anchors.}
+\label{tab:coverage}
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Own & Gain & Queries & Ind. & CA & Full Late & Local\\
+\midrule
+$\leq 50\%$ & $\geq 25$ pp & 428 & 0.2128 & 0.3666 & 0.3868 & 0.4061\\
+$\leq 50\%$ & $<25$ pp & 538 & 0.4024 & 0.3696 & 0.3799 & 0.3516\\
+$>50\%$ & Any & 7,640 & 0.7898 & 0.7466 & 0.7508 & 0.7369\\
+\midrule
+All & Any & 8,606 & 0.7369 & 0.7042 & 0.7095 & 0.6963\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+The first group in Table~\ref{tab:coverage} accounts for 4.97\% of queries. \ca{} gained $0.1538$ over Independent $[0.1232,0.1841]$ there, and recall rose from 0.402 to 0.645. Local Contextual performed even better. Weighted by prevalence, this group's gain adds just 0.00765 to the overall difference. The 7,640 higher-coverage queries subtract 0.03835. This imbalance explains how a substantial subgroup gain can coexist with a lower overall score.
+
+\topic{A boundary can separate useful evidence.}
+For 58 of the 428 queries, changing $k$ from 4 to 8 let the target see at least 25 additional points of neighbour coverage for the first time. Their mean \nd{} rose from 0.174 to 0.351. Mean context also grew from 542 to 1,577 tokens, and other candidates changed. These associations do not isolate causation. This diagnostic uses the known positive, so it cannot directly choose a policy for an incoming query.
+
+Among 236 low-coverage queries with a cut on the more informative side at $k=4$, we compared the $k=8$ score gain when the cut disappeared with the gain when it stayed. That contrast was 0.1244 for high neighbour gain and 0.0195 otherwise. The difference, $0.1049$ $[0.0021,0.2102]$, is exploratory. The interval barely excludes zero and baseline coverage differs. We next test two changes that require no labelled chunk at inference.

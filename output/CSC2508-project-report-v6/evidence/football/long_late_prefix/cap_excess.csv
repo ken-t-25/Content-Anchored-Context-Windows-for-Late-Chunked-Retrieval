@@ -1,0 +1,13 @@
+encoder,setting,recorded_states,states_over_cap,documents_over_cap,max_tokens_over_cap
+jina,content_anchored-cap1024-k4-prefix1,3570,0,0,0
+jina,content_anchored-cap2048-k4-prefix1,3570,0,0,0
+jina,content_anchored-cap512-k4-prefix1,3570,0,0,0
+jina,long_late_prefix-cap1024-overlap128,3570,0,0,0
+jina,long_late_prefix-cap2048-overlap256,3570,0,0,0
+jina,long_late_prefix-cap512-overlap64,3570,0,0,0
+colbert,content_anchored-cap1024-k8-prefix1,3570,53,19,12
+colbert,content_anchored-cap2048-k8-prefix1,3570,22,8,19
+colbert,content_anchored-cap512-k8-prefix1,3570,122,44,13
+colbert,long_late_prefix-cap1024-overlap128,3570,0,0,0
+colbert,long_late_prefix-cap2048-overlap256,3570,0,0,0
+colbert,long_late_prefix-cap512-overlap64,3570,2,1,7

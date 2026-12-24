@@ -1,0 +1,60 @@
+\section{Recovering quality at two stages}\label{sec:repair}
+
+With ModernColBERT and InSeNT, we tested two changes while keeping native chunks, IDs and labels fixed (Figure~\ref{fig:two-stages}). Only MLDR and COVID-QA enter this follow-up.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/two-stages.pdf}
+\caption{Two independent changes. Only the singleton gains extra context at indexing time. During retrieval, the reranker can exchange two results from X while Y keeps rank two.}
+\Description{At indexing, chunk C borrows tokens from B and D. At query time, X.7 replaces X.3 in the first position. Only their order changes.}
+\label{fig:two-stages}
+\end{figure}
+
+
+\subsection{Giving isolated chunks neighbouring context}
+We keep the original cuts at $k=8$. For a one-chunk group, the repaired index (\textbf{CA+}) adds one neighbour on each available side if both fit. Otherwise it adds the shorter side that fits, preferring the left on ties. If neither fits, the target stands alone. Only the target owns the resulting token vectors. A borrowed neighbour keeps its own encoding, but editing it can now invalidate the singleton across a surviving cut.
+
+A cheaper control repairs only a document's first chunk if it stands alone. Length and sentence openings added little on two MLDR training panels. In a larger joint index of 108,312 chunks, the first-chunk rule used 85,822 extra build tokens versus 708,737 for CA+. On the last 1,301 queries, plain anchors, first-only repair and CA+ scored 0.86972, 0.87283 and 0.87392 in \nd{}. Long Late scored 0.87451.
+
+\subsection{Reranking passages from the same source}
+We retain each source's positions in the top ten. A document at ranks 1 and 4 can exchange those two passages. Its results cannot move to ranks 2 or 3. For a source with $m\geq2$ returned passages, A1 uses inverse document frequency (IDF) local to those passages. Let $Q$ be the distinct non-stopword query terms, $d_t$ the number of these passages containing $t$, and $f_{tc}$ its frequency in passage $c$. For passage word count $L_c$ and group mean $\bar L$, define
+\begin{align}
+ w_t &= \frac{\log((m+1)/(d_t+1))}{\log(m+1)}, \\
+ h_{tc} &= \frac{f_{tc}}{f_{tc}+1.2(0.5+0.5L_c/\bar L)},\\
+ s(c) &= \frac{M(q,c)}{|q_{\rm enc}|}+
+       \frac{0.25}{|Q|}\sum_{t\in Q} w_t h_{tc}.
+ \label{eq:rerank}
+\end{align}
+Here $M$ is the MaxSim score in Equation~\eqref{eq:maxsim}. A term shared by all returned passages from a source has zero weight. Each passage has its own frequency and length adjustment. We sort by $s(c)$ within the source's positions, preserving the old order on ties.
+The semantic score uses the actual encoded query length, capped at 32 tokens. The lexical term uses the full text. If $Q$ is empty or no term distinguishes the passages, the original order stands. A4 instead compares passages in pairs using words, numbers and adjacent word pairs. It caps the lexical adjustment at 0.05 and resolves cycles by prioritizing stronger preferences.
+
+\topic{Selection on MLDR training sources.}
+Of 4,396 sources, 4,322 passed the shared encoder screen. We checked six rules on 1,508 queries and compared their fixed versions on the other 2,814. With CA+, A1 moved 74 labelled passages to first place and displaced 27 correct first results. A4 fixed 94 and displaced 47. Both gained 47. Their scores were 0.88204 and 0.88227, up from 0.87318. We preferred A1 for fewer losses. These sources overlap earlier development work.
+
+% Place the two full-width floats on the opening page of Section 9.
+\begin{table*}[t]
+\caption{ModernColBERT after counting all input markers. First counts queries with the labelled passage at rank one. Times are milliseconds per query on an RTX 4090. Mean and p95 include reading ten passages from SQLite (mean fetch time shown). Dashes indicate untimed rows.}
+\label{tab:quality}
+\centering
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{12}{r}@{}}
+\toprule
+& \multicolumn{6}{c}{MLDR, 100 queries} & \multicolumn{6}{c}{COVID-QA, 1,111 queries}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Index and reranker & \nd{} & \rec{} & First & Fetch & Mean & p95 & \nd{} & \rec{} & First & Fetch & Mean & p95\\
+\midrule
+\rowinput tables/matched.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/paired-gains.pdf}
+\caption{Paired \nd{} differences with pointwise 95\% intervals from 10,000 source-document resamples. The first two rows measure A1 against each index's original order. The last three compare CA+ with Long Late under the same ranking rule.}
+\Description{A1 improves both indexes on COVID-QA. Matched A1 gaps cross zero in both corpora. With A4 on COVID-QA the interval favours Long Late.}
+\label{fig:paired-gains}
+\end{figure*}
+
+\topic{Matched control.}
+Over 108,312 candidates, A1 raised Long Late from 0.87043 to 0.87891 on the 2,814 queries. CA+ with A1 beat plain Long Late by $+0.01162$ $[+0.00653,+0.01676]$. Giving both indexes A1 reduced the gap to $+0.00314$ $[-0.00120,+0.00747]$. This panel lacks a matched Independent run and differs from Jina development.
