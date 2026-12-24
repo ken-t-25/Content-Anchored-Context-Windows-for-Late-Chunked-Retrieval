@@ -1,0 +1,118 @@
+\section{Transfer and the role of context}
+\subsection{Jina on COVID-QA}\label{sec:covid}
+
+We applied the MLDR settings to ConTEB COVID-QA~\cite{conteb,covidqa} without retuning. The 8,192-token screen excluded 3 of 115 articles and 113 queries, leaving 112 articles, 3,203 chunks and 998 queries from 109 sources. Five more articles exceeded the limit after edits. The remaining 107 (median 4,759 tokens) produced 963 body edits per policy under the MLDR protocol.
+
+\begin{table}[tb]
+\caption{Jina transfer to COVID-QA with frozen MLDR settings. Quality uses 998 original queries. Costs are means over 963 body edits on the update-eligible subset.}
+\label{tab:covid}
+\centering
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{998 queries} & \multicolumn{2}{c}{963 body edits}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & \nd{} & \rec{} & Tokens & Writes\\
+\midrule
+\textbf{Independent} & \textbf{0.51634} & \textbf{0.6543} & 99.7 & 0.67\\
+Indep. + Prefix & 0.45148 & 0.5922 & 816.6 & 3.63\\
+Full Late & 0.39860 & 0.5621 & 4,524.0 & 28.01\\
+Long Late & 0.39572 & 0.5601 & 3,724.9 & 21.79\\
+Local Contextual & 0.40908 & 0.5812 & 973.4 & 2.22\\
+Sticky ID Groups & 0.39225 & 0.5581 & 2,974.9 & 18.50\\
+Content-Anchored & 0.38978 & 0.5571 & 1,450.2 & 8.95\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\topic{Independent led with Jina.}
+Independent scored 0.51634, ahead of all contextual policies (0.38978--0.40908). A lead prefix cost Independent 0.065. Anchors trailed Long Late by 0.00594 (paired gap interval $[-0.02318,+0.01332]$). The original margin applies to MLDR only. Context may dilute passage-specific evidence, but one label per query cannot tell us whether another passage also answers it.
+
+\topic{Longer articles saved more work.}
+Anchors saved 61.1\% of tokens versus Long Late (Table~\ref{tab:covid}), up from 49.3\% on MLDR. The paired gap was $-2{,}274.6$ $[-2{,}512.1,-2{,}038.5]$. Writes fell by 58.9\% and calls by 22.3\%. Savings reached 65.5\% on the 64 documents above 4,096 tokens versus 49.5\% on the other 43. Seven documents with no anchor at $k=8$ saved just 4.2\%. At 1,024 tokens Sticky was cheaper (756.9 versus 892.0 tokens).
+
+\topic{Verification.}
+All 14,445 no-ops did zero work. Every update passed ID and partition checks. On ten length-stratified documents, 3,150 updates matched fresh rebuilds to within $1.56\times10^{-7}$. We did not rebuild the other 97. These single-trial Apple MPS runs support work counts but no timing comparison with the T4.
+
+\subsection{A trained contextual encoder}\label{sec:insent}
+
+InSeNT trains encoders using in-sequence negatives~\cite{conteb}. We evaluated released checkpoints with the seven Jina-selected policies.
+
+\topic{Multi-vector retrieval.}
+ModernColBERT trained with InSeNT (149M parameters) projects each contextualized token to 128 dimensions~\cite{colbert,conteb}. The index retains a matrix per chunk. For query token vectors $q_i$ and token vectors $v_j$ in candidate chunk $c$, the score is
+\begin{equation}
+ M(q,c)=\sum_i \max\bigl(0,\max_{j\in c}\cos(q_i,v_j)\bigr).
+ \label{eq:maxsim}
+\end{equation}
+The encoder can read neighbours, but each query token matches only against positions in $c$. Late interaction and encoding groups are separate choices.
+
+\topic{Reproduction check.} Full Late matched the published scores to three decimals on MLDR and COVID-QA (0.901 and 0.677). Its base model scored 0.836 and 0.759 against 0.841 and 0.755. For ModernBERT-large + InSeNT, we could reproduce the base model but could not match the reported 0.887 and 0.560 after training. Full Late scored 0.712 and 0.361 with mean pooling and 0.826 and 0.712 with late interaction. We therefore report ModernColBERT.
+
+\begin{table}[tb]
+\caption{ModernColBERT trained with InSeNT. The original Jina settings transfer to 100 MLDR and 1,111 COVID-QA queries. This first transfer used the original window accounting.}
+\label{tab:insent}
+\centering
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{MLDR} & \multicolumn{2}{c}{COVID-QA}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & \nd{} & \rec{} & \nd{} & \rec{}\\
+\midrule
+Independent & 0.82853 & 0.94 & 0.62997 & 0.7984\\
+Indep. + Prefix & 0.77873 & 0.95 & 0.66489 & 0.8128\\
+\textbf{Full Late} & \textbf{0.90120} & 0.99 & \textbf{0.67667} & 0.8101\\
+Long Late & \textbf{0.90120} & 0.99 & 0.67589 & 0.8137\\
+Local Contextual & 0.88344 & 0.97 & 0.66388 & 0.8119\\
+Sticky ID Groups & 0.89989 & 0.99 & 0.67455 & 0.8155\\
+Content-Anchored & 0.88753 & 1.00 & 0.65812 & 0.8074\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\topic{Context now helps.}
+All contextual policies beat Independent on both corpora (Table~\ref{tab:insent}). Full Late gained $0.07267$ $[0.01827,0.12942]$ on MLDR and $0.04670$ $[0.02339,0.07232]$ on COVID-QA. The reversal on COVID-QA also involves different scoring functions and eligible sets, so we cannot attribute it to training alone.
+
+Anchors gained 0.05900 and 0.02815 over Independent. Against Long Late the gaps were $-0.01368$ on MLDR and $-0.01777$ on COVID-QA. The respective intervals were $[-0.04460,+0.01527]$ and $[-0.03071,-0.00598]$. Larger windows may supply useful context.
+
+\topic{Caveats.}
+InSeNT was trained on the MLDR training split, which overlaps our development data, but not on COVID-QA. The settings were selected with Jina. ColBERT pads each query with masked tokens. We scored them as zero vectors, as FlashAttention-2 returns on CUDA. Keeping their outputs with the laptop kernel lowered scores by 0.006 to 0.117. It also moved the MLDR anchor contrast to $+0.00190$ $[-0.02790,+0.03010]$, while COVID-QA stayed negative. The original transfer planners did not count the \code{[SEP]} between chunks or the \code{[D]} prompt against the cap. During updates, some Sticky and \ca{} inputs exceeded the cap by up to 27 tokens before the prompt. Section~\ref{sec:matched} counts both markers.
+
+\topic{Update cost holds.}
+We repeated the COVID-QA update study of Section~\ref{sec:covid} with this encoder, on all 115 documents. \ca{} refreshed 1,387.4 tokens per edit and Long Late 3,731.2, a 62.8\% saving with paired difference $-2{,}343.7$ $[-2{,}580.6,-2{,}107.4]$. With Jina it was 61.1\%. All 3,150 sampled updates matched a fresh rebuild.
+
+\subsection{Football and the role of the prefix}\label{sec:football}
+
+In ConTEB Football~\cite{conteb}, questions name a player, but later passages usually omit the name. The document lead can supply that identity. We removed 224 empty chunks and 15 duplicate player pages, then split the published training set by player within five length bands. Development used 115 players, 2,324 chunks and 999 queries. The other 171 players supplied 3,413 candidates and 1,577 queries. Each split searched its own corpus.
+
+We tuned 27 settings per encoder with the MLDR selection rule, using caps of 512, 1,024 and 2,048 because every document fit 4,096. Both encoders selected anchors with up to 64 lead tokens per group. The best unprefixed anchors on development scored 0.228 with Jina and 0.469 with ColBERT, below Long Late's 0.274 and 0.674.
+
+\begin{table}[tb]
+\caption{Football held-out \nd{} and mean refreshed tokens per body edit. CA uses the original anchors. The last row gives Long Late the same prefix.}
+\label{tab:football}
+\centering
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Jina} & \multicolumn{2}{c}{ColBERT + InSeNT}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & Score & Tokens & Score & Tokens\\
+\midrule
+\rowinput tables/football.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\topic{Where the name helps.}
+Full Late beat Independent by 0.367 with ColBERT but by only 0.032 with Jina (Table~\ref{tab:football}). Jina scored highest when every chunk received the lead directly. Prefixed anchors beat plain Long Late by 0.272 and 0.061 with Jina and ColBERT, respectively. That comparison changes both the boundary and access to the name.
+
+\topic{Giving both policies the lead.}
+We tuned six Long Late + Prefix settings per encoder on development, then reused the evaluation queries. Both encoders selected 512 tokens with 64 overlap. Anchors used 512 with $k=4$ for Jina and 1,024 with $k=8$ for ColBERT. We formed paired 95\% intervals from 10,000 player resamples (seed 0). The Jina gap narrowed to $+0.0577$ $[+0.0399,+0.0750]$. The ColBERT gap fell to $-0.0083$. Its interval ran from $-0.0209$ to $+0.0048$. Its lower bound missed the $-0.02$ criterion.
+
+\topic{Body edits.}
+One short page was ineligible. Over 1,530 edits to 170 documents, prefixed anchors saved 57.2\% of refresh tokens with Jina and 36.1\% with ColBERT against prefixed Long Late. These costs include the lead. All 1,260 sampled rebuild checks per encoder passed.
+
+\topic{Equal nominal caps.}
+The ColBERT comparison above uses different caps. At a shared cap of 512, anchors saved 50.5\% of tokens but lost 0.0168 in \nd{}. At 2,048 they saved 44.7\% and gained 0.0208 $[0.0088,0.0326]$. These cap comparisons are exploratory. Across caps, uncounted separators caused 197 anchor states to exceed the limit by up to 19 tokens. Two Long Late states contained oversized chunks.

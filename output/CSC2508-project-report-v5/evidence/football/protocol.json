@@ -1,0 +1,93 @@
+{
+  "commit": "9000432e0e6b2e35284f350859e0cbea5e0759b0",
+  "source": {
+    "repo": "illuin-conteb/football",
+    "revision": "2284b321e96bec5cef5d4ca4d3c48adec96a1203",
+    "split": "train"
+  },
+  "split": "38da59a2b60b27b106cdc55993882b139a0501d2644f2c7844e6e06e95e47624",
+  "counts": {
+    "development": {
+      "documents": 115,
+      "chunks": 2324,
+      "queries": 999
+    },
+    "test": {
+      "documents": 171,
+      "chunks": 3413,
+      "queries": 1577
+    }
+  },
+  "fingerprints": {
+    "jina/development": [
+      {
+        "source": "c0e18b0d50b67fe9f7dff30173b301e06c21cd800e8c3a26bd7cd68fbd152606",
+        "corpus": "bef9f0e06b8ac4fb31d9357ebed41b7b88de9413161097c50d36dfc8924c53c4",
+        "chunks": "63955a4db0a8cbde9e41b7fcebed5d4411d572362fd86b4fcf888ff1af4b58d6",
+        "queries": "d05534efbbc79519fcc6097f2e73c34c93475a22a5c8733e785a428819b08b43",
+        "qrels": "0165c9cbe8d993f8ff7a27db0aa9b0f938ae5158e8f5202d53b003a9da5904ed"
+      },
+      "44e7d1d6caec8c883c2d4b207588504d519788d0"
+    ],
+    "jina/test": [
+      {
+        "source": "4a27ae0d691f794e3b72ab1096c206c3405c566ba93f5725467b3c70973410a3",
+        "corpus": "a7f33b8ca386d8183104254f15c427508d6a30e747aad0a919257cb5a4912f16",
+        "chunks": "233de0047ea4b2eeea552d714e306ad1a42d45bb6edd076d0ed465a0e358066c",
+        "queries": "8596d431f5d392e1f173b746cde90881e43d3e39d94f6cc2143d32d72e06018b",
+        "qrels": "7a253f25f73ab53131ba89c9d849f7bbb7c6f96cf954a9acc8d67db71a20ff27"
+      },
+      "44e7d1d6caec8c883c2d4b207588504d519788d0"
+    ],
+    "colbert/development": [
+      {
+        "source": "c0e18b0d50b67fe9f7dff30173b301e06c21cd800e8c3a26bd7cd68fbd152606",
+        "corpus": "03024e96d678466abfd679cbbe4bafeeaf3004a9cf3798e133cbf63817474b8e",
+        "chunks": "16904167750eea3e479dd2e29bdd6b83cad6dcd10b9838b539b37c1fc94118c3",
+        "queries": "d05534efbbc79519fcc6097f2e73c34c93475a22a5c8733e785a428819b08b43",
+        "qrels": "0165c9cbe8d993f8ff7a27db0aa9b0f938ae5158e8f5202d53b003a9da5904ed"
+      },
+      "0c5c10fcc407ead58153285bb03c944ae6c33a6d"
+    ],
+    "colbert/test": [
+      {
+        "source": "4a27ae0d691f794e3b72ab1096c206c3405c566ba93f5725467b3c70973410a3",
+        "corpus": "04a9e174cd67e6f9785ed0376b023da868589a8cd122fc95db993d1c4e53f3d8",
+        "chunks": "0aa402546bda7a9525bbe7f74dcc9aecb636b34afecd92f84d687473282a3cf7",
+        "queries": "8596d431f5d392e1f173b746cde90881e43d3e39d94f6cc2143d32d72e06018b",
+        "qrels": "7a253f25f73ab53131ba89c9d849f7bbb7c6f96cf954a9acc8d67db71a20ff27"
+      },
+      "0c5c10fcc407ead58153285bb03c944ae6c33a6d"
+    ]
+  },
+  "sha256_lf": {
+    "selection.csv": "0490239e133c2c9f5fa4e38943bd61d23b59b3bf317ecabb99faa958c69202e8",
+    "metrics.csv": "cf5c04d1d6f93355225ff07290a96b1e3419e59ed3c69055a005717419107c97",
+    "bootstrap.csv": "eaea597097eae7f51515700db09a58570c48ff94f2de377bdbee5a1543b8857c",
+    "updates/jina/metrics.csv": "28c6bf5073245eb837de5e289d51d767b80f0a36e981b47513efedc9bf7b0bb3",
+    "updates/colbert/metrics.csv": "63469936fbe51dff82ce24f08c63f20e2af645ab8fb0d4cd9c35382d6c5027fc",
+    "long_late_prefix/selection.csv": "0f11eeb0f0c87a8f3b536074b7b865845974704d0362b3149bd554083419c43a",
+    "long_late_prefix/metrics.csv": "4d4c1b096b09821c3306b69cb25ec6156e55c1f6eff86f2ec842781a9e64e116",
+    "long_late_prefix/bootstrap.csv": "2e5bc943edb10c18810b16355b1bb81b4087792d53a8fa256e357ad75dda4207",
+    "long_late_prefix/cap_excess.csv": "41ffe01ecd0df43eeeb98aa7dc2afbe34cc1deb72b4fb2bb3d958b2425a1135c",
+    "long_late_prefix/update_metrics.csv": "c9437df0317c11afe53859af66043fbae6d2067b871ce8b13f5b0358fc2a5536",
+    "long_late_prefix/update_bootstrap.csv": "3ea79658307ce0134ae16a7b0a58ad4c49bdf6a64b55afece0196ed24771b1ec",
+    "split.json": "6a093b39b1fe445e4399522d1857558cfd354d1cdff884b57a9e6feb228b9d76",
+    "runs/jina/development/run.json": "112a0ba13ad242942c49517fb6c880b99dc343da084a88da5676f0d79ec61f9e",
+    "runs/jina/heldout/run.json": "94cf21077f403e214003958539e3360ae2584d126558887189ac19d69ab51923",
+    "updates/jina/run.json": "e19a37cd9ebf155a7fe836eafc02ebe60173727efd2a1e4071956e0bbb909038",
+    "updates/jina/summary.json": "f98bca14642539c2bc31805b129902c4a637d74b2ff3b814aa808cfb5003bbd9",
+    "long_late_prefix/runs/jina/development/run.json": "c167431a403738dc48f1b17781a9523e8f48b07287b902f5c1e94008c11f7f4c",
+    "long_late_prefix/runs/jina/heldout/run.json": "299aa19934e1e615500592793ecef083e5b8231776343707bdd793d541952d6f",
+    "long_late_prefix/updates/jina/run.json": "4010a828c023c7b6db8a929f86633952af4e6e6e317878df8ac374b3cf2e03a1",
+    "long_late_prefix/updates/jina/summary.json": "65abe2df18ca5a8aad652568b053284918bafc7aa76b52e03e09a0e9d8b18546",
+    "runs/colbert/development/run.json": "2ba4bb49369c7a7cd7267aa6284c7bfb80a9d45ea3f876e8cb6df19529cb0b83",
+    "runs/colbert/heldout/run.json": "ffeb5d1cafea4eb5f9ec86206b1d1f7ca47571ddf2e8acc3782ab583bd40b252",
+    "updates/colbert/run.json": "c07193dfb97ef35dccc632f9674de3b158b1479c9006b4bec47d14855d5f0523",
+    "updates/colbert/summary.json": "d07543efeac588dcb3f141c7fd63f962afca0781b59775db70a58cf9799bb5e0",
+    "long_late_prefix/runs/colbert/development/run.json": "09767f5518fc92bb5b030ebaec65dd080900267bc14b26d7db4a7d5b9eb3db4e",
+    "long_late_prefix/runs/colbert/heldout/run.json": "5e9090765092dfd5dceca9a4edb9bdccbbca8cd7813b9fc0b41853bf5a4b2bf1",
+    "long_late_prefix/updates/colbert/run.json": "250ba9f1fa821d72bf9802137d22d6e3af6e8b918b4eddf7fc32e1941be2b463",
+    "long_late_prefix/updates/colbert/summary.json": "149d214dee9d59a298b130bd65ebf5ce003d4f01ca2810c276111d792741db1d"
+  }
+}

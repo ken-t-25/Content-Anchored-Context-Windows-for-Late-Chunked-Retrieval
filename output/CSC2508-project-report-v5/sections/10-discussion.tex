@@ -1,0 +1,33 @@
+\section{Discussion}
+\topic{What counts as a write in a vector index?}
+Jina stores one vector per chunk. A ColBERT index~\cite{colbert} stores a matrix whose size depends on the chunk length. A write therefore has different storage costs across encoders. Late Chunking~\cite{late} makes each chunk's representation depend on its neighbours. Holding the initial groups fixed showed that moving a cut with its text saved 20.6\% of refresh tokens. A1 operates after MaxSim scoring. It improved passage order on COVID-QA at a cost of 0.43~ms per CA+ query, with no additional vector writes.
+
+\subsection{Reconstructing groups from revised text}
+Among 1,261 unchanged, uniquely matched paragraphs that moved in 104 three-version arXivEdits papers~\cite{jiang}, 24.43\% retained their exact encoder input and target span with text anchors, 1.06\% with ordinal hashing and 25.69\% with token hashing. These natural revisions lack retrieval labels.
+
+With fresh IDs, \emph{exact carry} matches identical token sequences in occurrence order to retain old aliases. Direct and sequential ingestion assigned different aliases to the same final text. On the final papers, 1,047 of 3,941 carry vectors changed by over $10^{-5}$ in some coordinate across paths. None did for text or ordinal marks. All passed their own rebuild checks.
+
+In a smaller MLDR training index (768 queries, 20,498 chunks), we removed an interior quarter of each source and restored it at once or in two steps, issuing fresh IDs. Exact carry changed the first result for 50 queries and top-ten membership for 392. Mean overlap was 92.88\%. The sequential minus direct \nd{} difference was $+0.00447$ $[-0.00226,+0.01155]$.
+
+On the same reduced candidate pool, hashing each chunk's token IDs scored 0.72984 for \nd{}, versus 0.71218 for its raw text. Text minus tokens was $-0.01766$ $[-0.03158,-0.00440]$. This single pair of hash settings does not establish a general ordering.
+
+\subsection{How close is the stateful alternative?}
+\begin{table}[tb]
+\caption{Mean refresh tokens on the same 900 edits. The last column counts histories in which Sticky's final partition differs from fresh packing after the inserted copy is removed.}
+\label{tab:sticky}
+\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Mean refreshed tokens per edit} & \\
+\cmidrule(lr){2-4}
+Cap & Long Late & Sticky & Anchor & Changed maps\\
+\midrule
+1,024 & 1,482.1 & 752.4 & 821.5 & 149 / 300\\
+2,048 & 1,940.6 & 1,490.1 & 1,076.1 & 93 / 300\\
+4,096 & 2,337.8 & 2,276.3 & 1,185.8 & 14 / 300\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:sticky} shows a reversal at 1,024 tokens. Sticky was cheaper at this cap. It averaged 17.60~ms versus 19.11~ms for \ca{}. A changed map is a valid outcome of the stored policy. It matters when rebuilding from text alone.

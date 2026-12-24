@@ -1,0 +1,69 @@
+\section{Experimental design}
+
+\subsection{SciFact reproduction}
+We first reproduced the comparison in Section 4.1 of G\"unther et al.~\cite{late} on SciFact~\cite{scifact}. We joined each title and abstract, tokenized once, and split into 256-token spans. The 5,183 documents produced 9,356 chunks. For 300 queries, each document received its best chunk's cosine score. Independent retained its original standalone pooling convention, including special tokens. Full Late pooled content spans only.
+
+\begin{table}[tb]
+\caption{SciFact document retrieval on 300 queries. The published column gives \nd{} from G\"unther et al.~\cite{late}.}
+\label{tab:scifact}
+\centering
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Published & \nd{} & \rec{}\\
+\midrule
+Independent & 0.642 & 0.6418 & 0.7659\\
+Full Late & 0.661 & 0.6578 & 0.7676\\
+Long Late 256/64 & \textemdash & 0.6504 & 0.7659\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:scifact} recovers the direction of the published difference. The small Long Late window deliberately exercised overlap ownership on short abstracts. At 256 tokens, a radius-one neighbourhood covered the full document for 89.07\% of targets. This makes SciFact useful for checking the implementation but less informative about update propagation.
+
+\subsection{Native MLDR retrieval}
+The main experiment uses ConTEB MLDR~\cite{conteb}. We sorted numeric chunk suffixes, preserved native text and IDs, and used a common eligibility screen. Full Late requires a wrapped document of at most 8,192 tokens. The common screen excluded 756 overlength development sources across policies (Table~\ref{tab:mldr}). We kept the text intact. Each retained source has one query with one labelled chunk.
+
+\begin{table}[tb]
+\caption{MLDR after the shared length screen. Each retained source supplies one query. Median length is in tokens per document.}
+\label{tab:mldr}
+\centering
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Split & Sources & Chunks & Queries & Median\\
+\midrule
+Dev & 8,606 / 9,362 & 219,987 / 279,572 & 8,606 & 3,808.5\\
+Held-out & 100 / 100 & 1,536 / 1,536 & 100 & 2,194.0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+Our encoder was Jina v2 small English (33M parameters). We froze its weights for every policy. All seven MLDR policies mean-pooled only the target's contextualized content tokens, then applied L2 normalization. Queries shared one embedding matrix. We ranked every candidate chunk by exact dot product, using corpus order to resolve ties. A positive at rank $r\leq 10$ scores $1/\log_2(1+r)$ for \nd{} and 1 for \rec{}. Both scores are zero below the cutoff.
+
+\begin{table*}[t]
+\caption{Seven frozen Jina policies on MLDR. Only Dev uses the 8,606 development queries. Held-out quality and initial build time use the original 100 documents. Refresh costs use 900 edits. Tokens, writes and warm latency are per edit. Calls are totals.}
+\label{tab:main}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& Dev & \multicolumn{4}{c}{Held-out MLDR, 100 queries} & \multicolumn{5}{c}{Exact refresh, 900 body edits} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-6}\cmidrule(l){7-11}
+Policy & \nd{} & \nd{} & \rec{} & Hit@1 & Build (s) & Tokens & Writes & Calls & Mean (ms) & p95 (ms)\\
+\midrule
+Independent & 0.73692 & 0.74065 & 0.92 & 0.58 & 3.19 & 98.54 & 0.67 & 600 & 4.00 & 7.35\\
+Independent + Prefix & 0.60350 & 0.63600 & 0.93 & 0.39 & 4.43 & 486.76 & 2.26 & 641 & 11.30 & 64.64\\
+Full Late & 0.70948 & 0.75270 & 0.95 & 0.54 & 7.33 & 2,391.14 & 15.69 & 900 & 77.93 & 174.05\\
+Long Late & 0.70907 & 0.75270 & 0.95 & 0.54 & 6.98 & 2,337.78 & 15.16 & 935 & 74.82 & 165.22\\
+Local Contextual & 0.69634 & 0.74141 & 0.93 & 0.54 & 10.11 & 939.16 & 2.22 & 900 & 18.69 & 31.77\\
+Sticky ID Groups & 0.70788 & 0.75270 & 0.95 & 0.54 & 7.22 & 2,276.33 & 14.92 & 913 & 72.64 & 160.19\\
+\textbf{Content-Anchored} & 0.70416 & 0.75460 & 0.95 & 0.56 & 5.14 & 1,185.78 & 7.68 & 888 & 30.66 & 87.89\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Choosing settings before evaluation}
+We tried 27 settings on development data. Caps were 1,024, 2,048 and 4,096 tokens. Long Late used 12.5\% or 25\% overlap. Anchors used $k=4$ or 8, with or without a prefix. Within 0.01 of each policy's best \nd{}, we minimized initial input tokens. Ties favoured higher \nd{}, then recall, then stable configuration ID.
+
+The best anchor score was 0.70774 at 1,024 tokens with $k=4$. The selected setting used fewer tokens and scored 0.70416. We froze overall and cap-specific profiles before held-out scoring.

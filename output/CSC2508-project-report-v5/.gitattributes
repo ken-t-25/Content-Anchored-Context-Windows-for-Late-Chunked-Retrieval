@@ -1,0 +1,2 @@
+# Preserve the mixed line endings of archived evidence and method copies.
+* -text !eol whitespace=cr-at-eol
