@@ -1,0 +1,22 @@
+\section{Introduction}
+A paragraph can keep its words and its identifier and still need a new embedding. A contextual encoder may have read a neighbouring paragraph that has since changed. An insertion can also shift a positional window far from the edit. These two effects matter to a retrieval system that must serve current results while documents change.
+
+Consider the insertion in Figure~\ref{fig:insertion}. A new passage moves chunk 2 from the third position to the fourth. If we keep a cut after position three, the next group now starts at chunk 2. Later groups also change. If the cut moves with chunk 2, the next group still starts at chunk 3. The index can reuse ten vectors.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/insertion.pdf}
+  \caption{An insertion in MLDR training document 4350. The cut after chunk 2 follows its text. Replaying the original cut positions forces 14 writes instead of four.}
+  \Description{The initial group contains chunks 0, 1 and 2. Inserting X before chunk 2 leaves three downstream groups intact under content anchors. All four groups change under position replay.}
+  \label{fig:insertion}
+\end{figure}
+
+This example raises a measurement problem. Shorter windows reduce the work of a refresh even when the boundaries have no special stability. To isolate what the moving boundary contributes, we run a control with the same initial groups, vectors and rankings. We also vary the cap and the type of edit. We ask two questions.
+
+\topic{RQ1.}
+With the encoder and retrieval units fixed, how do document-wide, positional and local context compare in retrieval quality and exact refresh cost?
+
+\topic{RQ2.}
+Can content anchors reduce refresh work while retaining quality relative to tuned Long Late? How do they compare with a shared prefix and with stored grouping state?
+
+We compare seven policies, test when edits stop propagating and study when context helps. On Football we test the role of a document lead. Two further experiments address isolated chunks at indexing time and competing passages at query time.

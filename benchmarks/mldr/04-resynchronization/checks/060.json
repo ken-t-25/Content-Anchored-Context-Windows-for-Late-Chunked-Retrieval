@@ -1,0 +1,14 @@
+{
+  "archive": "mldr-p4-060-20261216T082705Z.zip",
+  "sha256": "44c97a58309d6e34a9f09f8e07b5697a140561547c903f87cb95b2f188622da6",
+  "run": "b89a01b7ee0a9a8854d56a37fa2d39169b4d40e2fcb745d70154c903c52d4dc8",
+  "gpu": "Tesla T4",
+  "documents": 60,
+  "events": 3900,
+  "body": 3600,
+  "noops": 300,
+  "noop_calls": 0,
+  "trials": 7800,
+  "max_error": 2.384185791015625e-07,
+  "warnings": []
+}

@@ -1,0 +1,44 @@
+\section{Exact refresh after an edit}
+
+Each of the 100 held-out sources contributed three histories at the first, middle and last chunk. We replaced that chunk with different text of verified equal token length, inserted the original text immediately after it under a fresh ID, then deleted that copy. The replacement remained. Thus removal tests an undo, and the late insertion is an append. The $100\times3\times3=900$ body edits are paired across policies.
+
+We measured each edit twice from the same warm predecessor cache and averaged the trials. Token counts sum the lengths of distinct wrapped inputs missing from that cache. A call is one physical batched forward pass. Writes count new or recomputed vectors. Each policy also removed 300 vectors, counted separately. We did not score edited text against potentially invalid labels.
+
+\tabtitle{Exact refresh on the frozen profile. Tokens, writes and warm latency are per edit. Calls are totals across 900 edits, counting each edit once.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & Tokens & Writes & Calls & Mean (ms) & p95 (ms)\\
+\midrule
+Independent & 98.54 & 0.67 & 600 & 4.00 & 7.35\\
+Independent + Prefix & 486.76 & 2.26 & 641 & 11.30 & 64.64\\
+Full Late & 2,391.14 & 15.69 & 900 & 77.93 & 174.05\\
+Long Late & 2,337.78 & 15.16 & 935 & 74.82 & 165.22\\
+Local Contextual & 939.16 & 2.22 & 900 & 18.69 & 31.77\\
+Sticky ID Groups & 2,276.33 & 14.92 & 913 & 72.64 & 160.19\\
+\textbf{Content-Anchored} & 1,185.78 & 7.68 & 888 & 30.66 & 87.89\\
+\bottomrule
+\end{tabular*}\par}
+
+\subsection{Where the time went}
+The paired totals for \ca{} and Long Late were 1,067,204 versus 2,104,006 tokens and 6,909 versus 13,644 vector writes. The methods tied on calls for 841 edits. A forward pass can process very different sequence lengths, so the number of calls alone misses most of the saving.
+
+\tabtitle{Anchor minus Long Late. Each source bootstrap draw keeps its nine edits together. Percentage savings use aggregate totals.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Metric per edit & Difference & Paired 95\% interval & Saving\\
+\midrule
+Input tokens & $-1{,}152.00$ & $[-1{,}329.95,-976.96]$ & 49.28\%\\
+Vector writes & $-7.48$ & $[-8.69,-6.29]$ & 49.36\%\\
+Encoder calls & $-0.0522$ & $[-0.0811,-0.0267]$ & 5.03\%\\
+Warm time (ms) & $-44.16$ & $[-52.18,-36.42]$ & 59.03\%\\
+\bottomrule
+\end{tabular*}\par}
+
+Mean planning and invalidation took 0.38 versus 0.28~ms. Cache lookup and encoding took 28.61 versus 69.97~ms, and pooling plus in-memory writes took 1.66 versus 4.56~ms. The savings concentrate in encoding. Timings exclude edit creation, verification, persistent storage and ANN maintenance. Source intervals describe one T4 run with fixed execution order.
+
+\topic{Correctness.}
+All 31,500 updates across 15 settings agreed with policy-specific rebuilds. Maximum absolute error was $3.05\times10^{-7}$ (absolute tolerance $10^{-6}$, relative $10^{-5}$). Sticky used its saved map. All 13,500 no-ops made zero calls, writes or removals.
+
+Across 300 shared-prefix changes, Independent + Prefix rewrote all 4,608 dependent vector occurrences, using 1,004,244 tokens. The other six policies needed no calls.

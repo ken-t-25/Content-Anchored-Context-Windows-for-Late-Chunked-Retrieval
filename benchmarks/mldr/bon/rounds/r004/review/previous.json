@@ -1,0 +1,15 @@
+{
+  "round": "r003",
+  "split": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+  "entries": {
+    "A5": {
+      "submission": "e7d4d705d7dba553b32b44930ca56041715bf5b85ea004900cb42ab9d0bd93b5",
+      "report": "7f4b6220b7052a9063407935bde132a105a42f2011d3ae4714f654bcae7b148c"
+    },
+    "A6": {
+      "submission": "dc3faded817ade056bc271f8fc54e2a3600d543e42ae96c6f1c487c292afee1f",
+      "report": "ade0fbcf687d54f76adce92a41ab84fd3cf991d08edc0170548b735c393c31db"
+    }
+  },
+  "slate": "b48cab0fdff81613a7aec74aa387df099d94174fcedc97e1ea2fa894884f4897"
+}

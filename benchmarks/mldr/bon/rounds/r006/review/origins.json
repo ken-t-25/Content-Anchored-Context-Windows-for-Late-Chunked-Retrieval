@@ -1,0 +1,51 @@
+{
+  "A3": {
+    "round": "r004",
+    "submission": "a1238afe98fc3b1381e730239323e97e9c2c695aa9c4c595b05cb64fc0089190",
+    "report": "69412293d95f34f5955dfc82ce8fa37a999a9d246e35012671a3727b4ead66cc",
+    "files": {
+      "RETURN.md": "69412293d95f34f5955dfc82ce8fa37a999a9d246e35012671a3727b4ead66cc",
+      "submission/method.py": "c19ee326012fd87f1d9dd983801904683fe07fddbea1b86d7e0a343038f6fc6d",
+      "submission/replay.py": "8992dd7e365149c9e84c8d75510236807479b95a337735f3895362bd6ffce489",
+      "submission/test_method.py": "f7e7628e86780d85897b989ac5695cec793a6e8c62f1d5aaa044fbdf92826211"
+    },
+    "original_predictions": "1a5c4c61228befc11b698e262ff067b7e0741ecf987bdfa86a39aba5054dcb92",
+    "slate_sha256": "f139e205ead2d292e9faafb8c5d8dbc0a6219a792ba388159814b9782ea1f721"
+  },
+  "A4": {
+    "round": "r004",
+    "submission": "872839a48456bc0556db53dece07a83d910105a36b686e995bb7ce40c7ef3959",
+    "report": "3ee8de65c1c5951f1a8598d968836f46ff73ef4b79490d4ede06430773d6590d",
+    "files": {
+      "RETURN.md": "3ee8de65c1c5951f1a8598d968836f46ff73ef4b79490d4ede06430773d6590d",
+      "submission/audit.py": "4b461f815da34db202fc59200c4597d290abb5788bf083c29906f04a6e77953b",
+      "submission/config.json": "ff4a9824d19bf63dd59f391fb2f3717e3b108498c562eb2162df257dbbe5995d",
+      "submission/fit.py": "178204641be16e242844e644813db567d702ccae4862b371d22e3c2e70ddc48b",
+      "submission/method.py": "a3be65513e9e49c6e500ba91740ee8bf770fca03bf24ddee92d7c49dc2948d22",
+      "submission/replay.py": "82d97c51c47fe44b79483bf6d81530a8e67f6f488e3dba68fbbe706cf5690da6",
+      "submission/test_a4.py": "d299ea7bc4a97f4f27760a1178e3a480e821952397fdf13ef44104eb9de22337",
+      "submission/weights.bin": "14a57af2e4ee8f91512da75712c9caa2aa4a3c6f354ea65005a3e8a8176345ff"
+    },
+    "original_predictions": "42113f32e363adf731e96c51955bd535109d6d2723db0f6f0c7d3c1b16bcf804",
+    "slate_sha256": "f139e205ead2d292e9faafb8c5d8dbc0a6219a792ba388159814b9782ea1f721"
+  },
+  "A6": {
+    "round": "r005",
+    "submission": "db6ffd18799ed753818f918f7b75ab63e65cae43d774089c55cf90a53f64573f",
+    "report": "581b69979173102f510fce2b6ce76255fe4fe6b77be15978e513a9843b3d8fd3",
+    "files": {
+      "RETURN.md": "581b69979173102f510fce2b6ce76255fe4fe6b77be15978e513a9843b3d8fd3",
+      "submission/config.json": "857b90941ffe9a398d710ed8111c18dc993bf5a09dd351928a6e137617c6f1b9",
+      "submission/method.py": "b7a37efca2f843c96630169ae34d649a42aa7b8e3d74c3cd0e9a75c00ec34088",
+      "submission/replay.py": "85e9c880d69d980b4c2e85eb913038399463169e70a0b8419fe3f561b537a382",
+      "submission/test_a6.py": "f94d07a15d8c86276d3001d36d372175712f85986cf4f94c2c5350b7cc80696f",
+      "artifacts/ledger.json": "04c222ddac5e4779588bc30af19b8d1d6158c110fca68c0742699a3378654d1b",
+      "artifacts/rankings.jsonl.gz": "061c19a80dc6fd5f4eed3afab4ef549b68ea782dc92629dd80cbdf39c7ecd072",
+      "artifacts/diagnostics.json": "a2fc6ac662d5f315252ce18a9ac5278efb60eaf5e34a94765dee0b95842b16a4",
+      "artifacts/final/metrics.json": "1143812dc34f52de71a29fa5b2e441f1cd02d2752d550022042dce643aeebdeb",
+      "artifacts/final/per_query.jsonl.gz": "e470f9cb58edf8820662b9ccf06a24725d56e04876b596f9e453e89f187df5fb"
+    },
+    "original_predictions": "c84e6f90dec25188d30200d9f35a1b42b099fbc703102b73e4e1b5e35f8edf90",
+    "slate_sha256": "e479c0cda73aa000df5c1512569d623d76894800f019fb1156b75cd4de895787"
+  }
+}

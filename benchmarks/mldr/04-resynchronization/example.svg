@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="560" viewBox="0 0 1190 560" role="img" aria-labelledby="title desc">
+<title id="title">MLDR training document 4350 after an insertion</title>
+<desc id="desc">After adding a chunk between 1 and 2, content and ID-pinned anchors allow reuse of chunks 3 through 12. Position replay rewrites all chunks.</desc>
+<rect width="1190" height="560" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="37" text-anchor="start" fill="#096955" font-size="15" font-weight="700">MLDR TRAIN    /    SOURCE 4350     ·     ONE INSERTION     ·     4,096-TOKEN CAP</text>
+<text x="36" y="81" text-anchor="start" fill="#16314a" font-size="33" font-weight="700">The boundary after chunk 2 moves with the content</text>
+<text x="36" y="114" text-anchor="start" fill="#4c6277" font-size="18" font-weight="400">Each box represents one native chunk. The original IDs stay fixed when a new chunk is inserted.</text>
+<rect x="36" y="144" width="17" height="16" rx="2" fill="#f6d6c9"/>
+<text x="62" y="158" text-anchor="start" fill="#4c6277" font-size="16" font-weight="400">Rewritten</text>
+<rect x="200" y="144" width="17" height="16" rx="2" fill="#e1daf9"/>
+<text x="226" y="158" text-anchor="start" fill="#4c6277" font-size="16" font-weight="400">New chunk</text>
+<rect x="370" y="144" width="17" height="16" rx="2" fill="#c6ecdf"/>
+<text x="396" y="158" text-anchor="start" fill="#4c6277" font-size="16" font-weight="400">Reused</text>
+<rect x="520" y="144" width="17" height="16" rx="2" fill="#dfe6ed"/>
+<text x="546" y="158" text-anchor="start" fill="#4c6277" font-size="16" font-weight="400">Original</text>
+<rect x="674" y="143" width="3" height="18" rx="0" fill="#16314a"/>
+<text x="688" y="158" text-anchor="start" fill="#4c6277" font-size="16" font-weight="400">Group boundary</text>
+<rect x="36" y="183" width="1116" height="1" rx="0" fill="#d9e2ea"/>
+<text x="36" y="212" text-anchor="start" fill="#16314a" font-size="16" font-weight="700">Policy</text>
+<text x="236" y="212" text-anchor="start" fill="#16314a" font-size="16" font-weight="700">Chunk IDs in document order</text>
+<text x="1031" y="212" text-anchor="end" fill="#16314a" font-size="16" font-weight="700">Writes</text>
+<text x="1144" y="212" text-anchor="end" fill="#16314a" font-size="16" font-weight="700">Tokens</text>
+<text x="36" y="258" text-anchor="start" fill="#16314a" font-size="17" font-weight="400">Original groups</text>
+<rect x="236" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="257.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">0</text>
+<rect x="288" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="309.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">1</text>
+<rect x="340" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="361.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">2</text>
+<rect x="386" y="229" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="392" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="413.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">3</text>
+<rect x="444" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="465.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">4</text>
+<rect x="496" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="517.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">5</text>
+<rect x="548" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="569.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">6</text>
+<rect x="600" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="621.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">7</text>
+<rect x="652" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="673.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">8</text>
+<rect x="704" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="725.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">9</text>
+<rect x="756" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="777.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">10</text>
+<rect x="802" y="229" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="808" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="829.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">11</text>
+<rect x="854" y="229" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="860" y="232" width="43" height="40" rx="4" fill="#dfe6ed"/>
+<text x="881.5" y="258" text-anchor="middle" fill="#4c6277" font-size="18" font-weight="700">12</text>
+<text x="1031" y="258" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">—</text>
+<text x="1144" y="258" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">—</text>
+<text x="36" y="322" text-anchor="start" fill="#16314a" font-size="17" font-weight="700">Content-Anchored</text>
+<rect x="236" y="296" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="257.5" y="322" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">0</text>
+<rect x="288" y="296" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="309.5" y="322" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">1</text>
+<rect x="340" y="296" width="43" height="40" rx="4" fill="#e1daf9"/>
+<text x="361.5" y="322" text-anchor="middle" fill="#4e429c" font-size="18" font-weight="700">+</text>
+<rect x="392" y="296" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="413.5" y="322" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">2</text>
+<rect x="438" y="293" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="444" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="465.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">3</text>
+<rect x="496" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="517.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">4</text>
+<rect x="548" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="569.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">5</text>
+<rect x="600" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="621.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">6</text>
+<rect x="652" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="673.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">7</text>
+<rect x="704" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="725.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">8</text>
+<rect x="756" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="777.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">9</text>
+<rect x="808" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="829.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">10</text>
+<rect x="854" y="293" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="860" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="881.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">11</text>
+<rect x="906" y="293" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="912" y="296" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="933.5" y="322" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">12</text>
+<text x="1031" y="322" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">4</text>
+<text x="1144" y="322" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">448</text>
+<text x="36" y="386" text-anchor="start" fill="#16314a" font-size="17" font-weight="400">Pinned to ID</text>
+<rect x="236" y="360" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="257.5" y="386" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">0</text>
+<rect x="288" y="360" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="309.5" y="386" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">1</text>
+<rect x="340" y="360" width="43" height="40" rx="4" fill="#e1daf9"/>
+<text x="361.5" y="386" text-anchor="middle" fill="#4e429c" font-size="18" font-weight="700">+</text>
+<rect x="392" y="360" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="413.5" y="386" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">2</text>
+<rect x="438" y="357" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="444" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="465.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">3</text>
+<rect x="496" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="517.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">4</text>
+<rect x="548" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="569.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">5</text>
+<rect x="600" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="621.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">6</text>
+<rect x="652" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="673.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">7</text>
+<rect x="704" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="725.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">8</text>
+<rect x="756" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="777.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">9</text>
+<rect x="808" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="829.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">10</text>
+<rect x="854" y="357" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="860" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="881.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">11</text>
+<rect x="906" y="357" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="912" y="360" width="43" height="40" rx="4" fill="#c6ecdf"/>
+<text x="933.5" y="386" text-anchor="middle" fill="#096955" font-size="18" font-weight="700">12</text>
+<text x="1031" y="386" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">4</text>
+<text x="1144" y="386" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">448</text>
+<text x="36" y="450" text-anchor="start" fill="#16314a" font-size="17" font-weight="400">Position replay</text>
+<rect x="236" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="257.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">0</text>
+<rect x="288" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="309.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">1</text>
+<rect x="340" y="424" width="43" height="40" rx="4" fill="#e1daf9"/>
+<text x="361.5" y="450" text-anchor="middle" fill="#4e429c" font-size="18" font-weight="700">+</text>
+<rect x="386" y="421" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="392" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="413.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">2</text>
+<rect x="444" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="465.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">3</text>
+<rect x="496" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="517.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">4</text>
+<rect x="548" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="569.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">5</text>
+<rect x="600" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="621.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">6</text>
+<rect x="652" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="673.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">7</text>
+<rect x="704" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="725.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">8</text>
+<rect x="756" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="777.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">9</text>
+<rect x="802" y="421" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="808" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="829.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">10</text>
+<rect x="854" y="421" width="3" height="46" rx="0" fill="#16314a"/>
+<rect x="860" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="881.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">11</text>
+<rect x="912" y="424" width="43" height="40" rx="4" fill="#f6d6c9"/>
+<text x="933.5" y="450" text-anchor="middle" fill="#91381a" font-size="18" font-weight="700">12</text>
+<text x="1031" y="450" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">14</text>
+<text x="1144" y="450" text-anchor="end" fill="#16314a" font-size="18" font-weight="700">1,940</text>
+<rect x="36" y="487" width="1116" height="1" rx="0" fill="#d9e2ea"/>
+<text x="36" y="519" text-anchor="start" fill="#4c6277" font-size="17" font-weight="400">Following the retained chunk preserves the next ten vectors. Keeping the old boundary positions rewrites all fourteen.</text>
+</g></svg>

@@ -1,0 +1,190 @@
+{
+  "train_index_sha256": "56f2b83ada9545936df3211b4f6ee9be2eee11d24eb67a460c8ca90dab0a1b25",
+  "train_identity": {
+    "source_file_sha256": "57f8c7e72976bf238029a0cecc7da209a43dc2b014da1fd929965b52cb2d8efc",
+    "max_length": 8192,
+    "tokenizer_sha256": "ee0b14dbe12a2d982076140491b1015609cd7a8730483583218651a84f0a0f49"
+  },
+  "train_fingerprints": {
+    "source": "850140e253711f6ce318d9a8671eed5816e740b3918b5c35ab140483830d93a4",
+    "corpus": "b1d0cb14ddeb496c7c49abf1977663667a2a122d71efec41098e876e62e5b8aa",
+    "chunks": "e99b9a64d783274d8552ace2d9ee47579bd8feedf64cb17fe13d133ceffecfe7",
+    "queries": "33cb523f3fa072ca13b51504cdb5a45f47201bca294122b6f048292fc4bfdade",
+    "qrels": "df8e32cf5b9e7a763a758976f038c97983fb047f69f9dba559ceeb305dbd5284"
+  },
+  "documents": 8606,
+  "chunks": 219987,
+  "primary": 4096,
+  "anchor_k": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "overlap_fraction": 0.125,
+  "fitting": "Minimize absolute training mean or target-token-weighted context error. Fixed count minimizes the sum of relative errors in input length and chunks per group. Break ties toward smaller settings.",
+  "variants": {
+    "4096_anchored": {
+      "target": 4096,
+      "arm": "anchored",
+      "kind": "anchored",
+      "cap": 4096
+    },
+    "4096_replay": {
+      "target": 4096,
+      "arm": "replay",
+      "kind": "replay",
+      "cap": 4096
+    },
+    "4096_fixed": {
+      "target": 4096,
+      "arm": "fixed",
+      "kind": "fixed",
+      "cap": 4096,
+      "every": 7
+    },
+    "4096_ll_mean": {
+      "target": 4096,
+      "arm": "ll_mean",
+      "kind": "long_late",
+      "cap": 1024,
+      "overlap": 128
+    },
+    "4096_ll_target_context": {
+      "target": 4096,
+      "arm": "ll_target_context",
+      "kind": "long_late",
+      "cap": 1728,
+      "overlap": 216
+    },
+    "4096_random_0": {
+      "target": 4096,
+      "arm": "random_0",
+      "kind": "ordinal",
+      "cap": 4096,
+      "seed": 0
+    },
+    "4096_random_1": {
+      "target": 4096,
+      "arm": "random_1",
+      "kind": "ordinal",
+      "cap": 4096,
+      "seed": 1
+    },
+    "4096_random_2": {
+      "target": 4096,
+      "arm": "random_2",
+      "kind": "ordinal",
+      "cap": 4096,
+      "seed": 2
+    },
+    "1024_anchored": {
+      "target": 1024,
+      "arm": "anchored",
+      "kind": "anchored",
+      "cap": 1024
+    },
+    "1024_replay": {
+      "target": 1024,
+      "arm": "replay",
+      "kind": "replay",
+      "cap": 1024
+    },
+    "1024_fixed": {
+      "target": 1024,
+      "arm": "fixed",
+      "kind": "fixed",
+      "cap": 1024,
+      "every": 4
+    },
+    "1024_ll_mean": {
+      "target": 1024,
+      "arm": "ll_mean",
+      "kind": "long_late",
+      "cap": 664,
+      "overlap": 83
+    },
+    "1024_ll_target_context": {
+      "target": 1024,
+      "arm": "ll_target_context",
+      "kind": "long_late",
+      "cap": 800,
+      "overlap": 100
+    },
+    "1024_random_0": {
+      "target": 1024,
+      "arm": "random_0",
+      "kind": "ordinal",
+      "cap": 1024,
+      "seed": 0
+    },
+    "1024_random_1": {
+      "target": 1024,
+      "arm": "random_1",
+      "kind": "ordinal",
+      "cap": 1024,
+      "seed": 1
+    },
+    "1024_random_2": {
+      "target": 1024,
+      "arm": "random_2",
+      "kind": "ordinal",
+      "cap": 1024,
+      "seed": 2
+    },
+    "2048_anchored": {
+      "target": 2048,
+      "arm": "anchored",
+      "kind": "anchored",
+      "cap": 2048
+    },
+    "2048_replay": {
+      "target": 2048,
+      "arm": "replay",
+      "kind": "replay",
+      "cap": 2048
+    },
+    "2048_fixed": {
+      "target": 2048,
+      "arm": "fixed",
+      "kind": "fixed",
+      "cap": 2048,
+      "every": 6
+    },
+    "2048_ll_mean": {
+      "target": 2048,
+      "arm": "ll_mean",
+      "kind": "long_late",
+      "cap": 920,
+      "overlap": 115
+    },
+    "2048_ll_target_context": {
+      "target": 2048,
+      "arm": "ll_target_context",
+      "kind": "long_late",
+      "cap": 1336,
+      "overlap": 167
+    },
+    "2048_random_0": {
+      "target": 2048,
+      "arm": "random_0",
+      "kind": "ordinal",
+      "cap": 2048,
+      "seed": 0
+    },
+    "2048_random_1": {
+      "target": 2048,
+      "arm": "random_1",
+      "kind": "ordinal",
+      "cap": 2048,
+      "seed": 1
+    },
+    "2048_random_2": {
+      "target": 2048,
+      "arm": "random_2",
+      "kind": "ordinal",
+      "cap": 2048,
+      "seed": 2
+    }
+  }
+}

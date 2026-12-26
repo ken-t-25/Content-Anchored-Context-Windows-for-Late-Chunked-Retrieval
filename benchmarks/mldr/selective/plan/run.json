@@ -1,0 +1,111 @@
+{
+  "mode": "plan",
+  "dataset": "conteb-mldr",
+  "split": "train",
+  "config": {
+    "cap": 1024,
+    "batch_size": 4,
+    "query_batch": 16,
+    "weight": 1.0,
+    "neighbor_weight": 0.5,
+    "cache_size": 4096,
+    "rule": {
+      "weights": [
+        -1.7,
+        0.3,
+        1.4,
+        0.8,
+        1.1,
+        -1.4,
+        0.25,
+        0.4,
+        0.45,
+        0.4
+      ],
+      "p_min": 0.025,
+      "p_max": 0.225,
+      "seed": 0
+    }
+  },
+  "features": [
+    "bias",
+    "donor_on_left",
+    "reference_start",
+    "connective_start",
+    "continuation",
+    "target_heading",
+    "target_short",
+    "missing_names",
+    "shared_terms",
+    "donor_heading"
+  ],
+  "encoder": {
+    "model": null,
+    "model_revision": null,
+    "code_revision": null,
+    "tokenizer": "jinaai/jina-embeddings-v2-small-en",
+    "tokenizer_revision": "44e7d1d6caec8c883c2d4b207588504d519788d0",
+    "tokenizer_class": "BertTokenizerFast",
+    "tokenizer_sha256": "ee0b14dbe12a2d982076140491b1015609cd7a8730483583218651a84f0a0f49",
+    "max_length": 8192
+  },
+  "runtime": {
+    "device": "tokenizer-only",
+    "python": "3.11.1",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.0",
+    "project_revision": "e2abc96e6aa23fba4e8728023d7165cbb065a203"
+  },
+  "fingerprints": {
+    "source": "ae92d487898b11012e7848a61fc496b2b3a61ec580fe273f50010f3d39829767",
+    "corpus": "27f4199df80e8571387be8dcecdb6995849b3e6c95d1ef9245591387b99dcb33",
+    "chunks": "c7e34fe07e97bfc37945ff169bafe3d7e70e1c2f9951690e826c30e800e9731e",
+    "queries": "db7341245b43e8fb8d47d18335ec22b5e10b0671049cfb9461421b6ef4f424af",
+    "qrels": "d50ab5292f3ce22c912fb747ffc936d455f6a0bd2b79aeb6ad233d155d8b9efa"
+  },
+  "coverage": {
+    "document_limit": null,
+    "source_documents": 31,
+    "candidate_documents": 31,
+    "eligible_documents": 30,
+    "candidate_chunks": 336,
+    "eligible_chunks": 281,
+    "excluded_documents": {
+      "2726": {
+        "reason": "full_late_document_exceeds_model_limit",
+        "wrapped_tokens": 8637,
+        "model_limit": 8192
+      }
+    },
+    "source_queries": 9,
+    "eligible_queries": 8,
+    "eligible_query_source_documents": 8,
+    "excluded_queries": {
+      "train:2226": "source_document_outside_eligible_corpus"
+    },
+    "eligible_positive_qrels": 8,
+    "source_positive_qrels": 9
+  },
+  "fit_fingerprints": {
+    "source": "77dc499eb00dd95cf97e4ddc6ae1dca9f300ac94e2b2eb035a6941cddcdc6e74",
+    "corpus": "4db240544518d8dda45694b10a3735823e331c06128d2d79966870dee32c0ea5",
+    "chunks": "2dc7840c0835774b30879e32e3d83927a17cb70394f86ea4ee8188a825bd99bf",
+    "queries": "c8e5e990e9cb8c6605ff9413f1a519fd180e4ce988310b61a34452c989f9871e",
+    "qrels": "4f395ef731c1259c4b158f809cdc8730e147a8b4d0496c9d81772cfafde78f64"
+  },
+  "fit_coverage": {
+    "document_limit": null,
+    "source_documents": 128,
+    "candidate_documents": 128,
+    "eligible_documents": 128,
+    "candidate_chunks": 2004,
+    "eligible_chunks": 2004,
+    "excluded_documents": {},
+    "source_queries": 128,
+    "eligible_queries": 128,
+    "eligible_query_source_documents": 128,
+    "excluded_queries": {},
+    "eligible_positive_qrels": 128,
+    "source_positive_qrels": 128
+  }
+}

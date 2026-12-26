@@ -1,0 +1,305 @@
+{
+  "status": "complete",
+  "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+  "query_encoding": {
+    "encoder_calls": 4,
+    "input_tokens": 2084,
+    "padded_input_tokens": 2336,
+    "encoding_groups": 100,
+    "encoder_seconds": 0.7931952499930048,
+    "max_padded_length": 32,
+    "encode_seconds": 0.7961148750036955,
+    "vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd"
+  },
+  "comparison": {
+    "methods": {
+      "naive": "naive",
+      "naive_prefix": "naive_prefix",
+      "late": "late",
+      "long_late": "long_late-cap4096-overlap512",
+      "local_contextual": "local_contextual-cap1024",
+      "sticky": "sticky-cap4096",
+      "content_anchored": "content_anchored-cap4096-k8-prefix0"
+    },
+    "source_paired_bootstrap": {
+      "content_anchored_minus_long_late": {
+        "ndcg@10": {
+          "estimate": 0.004346650033061255,
+          "interval_95": [
+            -0.03718860912422862,
+            0.044412487013184225
+          ],
+          "sources": 100,
+          "replicates": 10000,
+          "seed": 0
+        },
+        "recall@10": {
+          "estimate": 0.0,
+          "interval_95": [
+            -0.03,
+            0.03
+          ],
+          "sources": 100,
+          "replicates": 10000,
+          "seed": 0
+        }
+      },
+      "late_minus_naive": {
+        "ndcg@10": {
+          "estimate": -0.04429874940063724,
+          "interval_95": [
+            -0.11032456827449,
+            0.020657034029715398
+          ],
+          "sources": 100,
+          "replicates": 10000,
+          "seed": 0
+        },
+        "recall@10": {
+          "estimate": 0.0,
+          "interval_95": [
+            -0.06,
+            0.06
+          ],
+          "sources": 100,
+          "replicates": 10000,
+          "seed": 0
+        }
+      },
+      "content_anchored_minus_naive": {
+        "ndcg@10": {
+          "estimate": -0.04933603625112748,
+          "interval_95": [
+            -0.11304526337390883,
+            0.014089079838744176
+          ],
+          "sources": 100,
+          "replicates": 10000,
+          "seed": 0
+        },
+        "recall@10": {
+          "estimate": 0.0,
+          "interval_95": [
+            -0.07,
+            0.07
+          ],
+          "sources": 100,
+          "replicates": 10000,
+          "seed": 0
+        }
+      }
+    }
+  },
+  "variants": {
+    "naive": {
+      "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+      "variant_id": "naive",
+      "policy": "naive",
+      "effective_config": {
+        "context_cap": 1024,
+        "overlap": 256,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "query_vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd",
+      "encoder_calls": 96,
+      "input_tokens": 255353,
+      "padded_input_tokens": 261151,
+      "encoding_groups": 1535,
+      "encoder_seconds": 78.1328317829757,
+      "max_padded_length": 625,
+      "status": "complete",
+      "chunks": 1536,
+      "encode_seconds": 78.33232662499358,
+      "retrieve_evaluate_seconds": 0.0057194580003852025,
+      "chunk_fingerprint": "b7d337594f81efb68cd211abbbfba746265ec8afa79adc7b114623e7374da213",
+      "vectors_sha256": "0b1d0a160f5a95b65ac4fe6509ad5fb2db34dad21d1397b1aeb4310532c612e0",
+      "ndcg@10": 0.7563695583581687,
+      "recall@10": 0.91
+    },
+    "naive_prefix": {
+      "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+      "variant_id": "naive_prefix",
+      "policy": "naive_prefix",
+      "effective_config": {
+        "context_cap": 1024,
+        "overlap": 256,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "query_vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd",
+      "encoder_calls": 96,
+      "input_tokens": 352959,
+      "padded_input_tokens": 359008,
+      "encoding_groups": 1536,
+      "encoder_seconds": 112.64268124793307,
+      "max_padded_length": 689,
+      "status": "complete",
+      "chunks": 1536,
+      "encode_seconds": 112.83876850000524,
+      "retrieve_evaluate_seconds": 0.005272333000903018,
+      "chunk_fingerprint": "b7d337594f81efb68cd211abbbfba746265ec8afa79adc7b114623e7374da213",
+      "vectors_sha256": "f90bcb8e23736f02e90193bb4a0756352eb96aaada74a8578a130fc6d9b2e389",
+      "ndcg@10": 0.6320045921254362,
+      "recall@10": 0.89
+    },
+    "late": {
+      "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+      "variant_id": "late",
+      "policy": "late",
+      "effective_config": {
+        "context_cap": 1024,
+        "overlap": 256,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "query_vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd",
+      "encoder_calls": 74,
+      "input_tokens": 253920,
+      "padded_input_tokens": 255139,
+      "encoding_groups": 100,
+      "encoder_seconds": 114.00688583201554,
+      "max_padded_length": 4760,
+      "status": "complete",
+      "chunks": 1536,
+      "encode_seconds": 114.11902583399205,
+      "retrieve_evaluate_seconds": 0.005682417002390139,
+      "chunk_fingerprint": "b7d337594f81efb68cd211abbbfba746265ec8afa79adc7b114623e7374da213",
+      "vectors_sha256": "3692aade4100b2ffef50fc58a5d4fd197b79f30d43b2e513b821d1e2fd708010",
+      "ndcg@10": 0.7120708089575315,
+      "recall@10": 0.91
+    },
+    "long_late-cap4096-overlap512": {
+      "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+      "variant_id": "long_late-cap4096-overlap512",
+      "policy": "long_late",
+      "effective_config": {
+        "context_cap": 4096,
+        "overlap": 512,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "query_vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd",
+      "encoder_calls": 84,
+      "input_tokens": 259060,
+      "padded_input_tokens": 260279,
+      "encoding_groups": 110,
+      "encoder_seconds": 117.09954137197929,
+      "max_padded_length": 4096,
+      "status": "complete",
+      "chunks": 1536,
+      "encode_seconds": 117.24071979199653,
+      "retrieve_evaluate_seconds": 0.0053269159980118275,
+      "chunk_fingerprint": "b7d337594f81efb68cd211abbbfba746265ec8afa79adc7b114623e7374da213",
+      "vectors_sha256": "5dcf49f0ef8f8317a33e9c6c66ffeb6e6abeca31c7712e291dd36f43e67e9697",
+      "ndcg@10": 0.70268687207398,
+      "recall@10": 0.91
+    },
+    "local_contextual-cap1024": {
+      "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+      "variant_id": "local_contextual-cap1024",
+      "policy": "local_contextual",
+      "effective_config": {
+        "context_cap": 1024,
+        "overlap": 256,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "query_vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd",
+      "encoder_calls": 99,
+      "input_tokens": 728571,
+      "padded_input_tokens": 735196,
+      "encoding_groups": 1536,
+      "encoder_seconds": 237.50724554102635,
+      "max_padded_length": 1022,
+      "status": "complete",
+      "chunks": 1536,
+      "encode_seconds": 237.83482683400507,
+      "retrieve_evaluate_seconds": 0.004783209005836397,
+      "chunk_fingerprint": "b7d337594f81efb68cd211abbbfba746265ec8afa79adc7b114623e7374da213",
+      "vectors_sha256": "27b5c7e94b7226d8582d8602fad57c8f60f05c43be59d0d7e87e85c8ef5a8772",
+      "ndcg@10": 0.7187974254920888,
+      "recall@10": 0.91
+    },
+    "sticky-cap4096": {
+      "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+      "variant_id": "sticky-cap4096",
+      "policy": "sticky",
+      "effective_config": {
+        "context_cap": 4096,
+        "overlap": 256,
+        "anchor_k": 4,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "query_vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd",
+      "encoder_calls": 74,
+      "input_tokens": 253929,
+      "padded_input_tokens": 257600,
+      "encoding_groups": 109,
+      "encoder_seconds": 116.51760800302145,
+      "max_padded_length": 4110,
+      "status": "complete",
+      "chunks": 1536,
+      "encode_seconds": 116.63823537499411,
+      "retrieve_evaluate_seconds": 0.005356333989766426,
+      "chunk_fingerprint": "b7d337594f81efb68cd211abbbfba746265ec8afa79adc7b114623e7374da213",
+      "vectors_sha256": "4c81c15cb5d0e832dcf12673b2b9a68dee3d9cb91678dbb6a8ffde6c5e371d96",
+      "ndcg@10": 0.69786469768204,
+      "recall@10": 0.91
+    },
+    "content_anchored-cap4096-k8-prefix0": {
+      "run_identity": "beeb523c008eeaf8a2dabdb9ffc8a62081af95a2b5c63e868466c314aab8d633",
+      "variant_id": "content_anchored-cap4096-k8-prefix0",
+      "policy": "content_anchored",
+      "effective_config": {
+        "context_cap": 4096,
+        "overlap": 256,
+        "anchor_k": 8,
+        "local_radius": 1,
+        "batch_size": 16,
+        "query_batch_size": 32,
+        "k": 10,
+        "anchor_prefix": false
+      },
+      "query_vectors_sha256": "53db587c872cf9e4389efe3f85a9e58745084e49bd6e48bba443945146d8a4dd",
+      "encoder_calls": 60,
+      "input_tokens": 254117,
+      "padded_input_tokens": 261761,
+      "encoding_groups": 297,
+      "encoder_seconds": 97.71180012795958,
+      "max_padded_length": 4044,
+      "status": "complete",
+      "chunks": 1536,
+      "encode_seconds": 97.8297447500081,
+      "retrieve_evaluate_seconds": 0.005266374995699152,
+      "chunk_fingerprint": "b7d337594f81efb68cd211abbbfba746265ec8afa79adc7b114623e7374da213",
+      "vectors_sha256": "9f44e406b944b77bdf63a887574403518e32b5281d9bfccbbc691a7dd931ba31",
+      "ndcg@10": 0.7070335221070412,
+      "recall@10": 0.91
+    }
+  }
+}

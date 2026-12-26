@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="338" viewBox="0 0 1112 338" role="img" aria-labelledby="title desc">
+  <title id="title">Content-Anchored minus Long Late on MLDR test</title>
+  <desc id="desc">All three source-level intervals cross both zero and the non-inferiority margin. The primary difference is +0.00190 with a 95% interval from −0.02333 to +0.02807.</desc>
+  <rect width="1112" height="338" rx="12" fill="#fafbfc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#162c42">
+    <text x="24" y="34" font-size="21" font-weight="700">Content-Anchored minus Long Late</text>
+    <text x="24" y="59" font-size="15" fill="#46596c">MLDR held-out · chunk nDCG@10 · 95% paired bootstrap intervals over 100 sources</text>
+    <g font-size="14">
+      <text x="24" y="98" font-weight="600">Context limit</text>
+      <text x="350" y="98" text-anchor="middle" fill="#a03b1d">Margin −0.02</text>
+      <text x="500" y="98" text-anchor="middle" fill="#46596c">Zero</text>
+      <text x="830" y="98" font-weight="600">Estimate and 95% interval</text>
+    </g>
+    <rect x="200" y="108" width="150" height="163" fill="#fdebe5"/>
+    <path d="M200 108V271 M650 108V271 M800 108V271" stroke="#dbe3ec" fill="none"/>
+    <path d="M350 108V271" stroke="#b34c28" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M500 108V271" stroke="#8696a6" stroke-width="1.5"/>
+    <path d="M24 162H1086 M24 217H1086" stroke="#e0e6ed" fill="none"/>
+    <g fill="#006957">
+      <text x="24" y="140" font-size="16" font-weight="700">4,096 · primary</text>
+      <path d="M324.99 135H710.53 M324.99 128v14 M710.53 128v14" stroke="#006957" stroke-width="3" fill="none"/>
+      <circle cx="514.25" cy="135" r="6.5" stroke="#fff" stroke-width="1.5"/>
+      <text x="830" y="140" font-size="14" font-family="Consolas, monospace">+0.00190 [−0.02333, +0.02807]</text>
+    </g>
+    <g fill="#43678c">
+      <text x="24" y="195" font-size="16" font-weight="500">2,048</text>
+      <path d="M270.83 190H644.20 M270.83 183v14 M644.20 183v14" stroke="#43678c" stroke-width="3" fill="none"/>
+      <circle cx="455.42" cy="190" r="6.5" stroke="#fff" stroke-width="1.5"/>
+      <text x="830" y="195" font-size="14" font-family="Consolas, monospace">−0.00594 [−0.03056, +0.01923]</text>
+    </g>
+    <g fill="#43678c">
+      <text x="24" y="250" font-size="16" font-weight="500">1,024</text>
+      <path d="M284.30 245H752.52 M284.30 238v14 M752.52 238v14" stroke="#43678c" stroke-width="3" fill="none"/>
+      <circle cx="515.64" cy="245" r="6.5" stroke="#fff" stroke-width="1.5"/>
+      <text x="830" y="250" font-size="14" font-family="Consolas, monospace">+0.00209 [−0.02876, +0.03367]</text>
+    </g>
+    <g text-anchor="middle" font-size="14" fill="#46596c">
+      <text x="200" y="291">−0.04</text><text x="350" y="291">−0.02</text><text x="500" y="291">0</text><text x="650" y="291">+0.02</text><text x="800" y="291">+0.04</text>
+    </g>
+    <text x="24" y="320" font-size="15">The lower end must be above −0.02 for non-inferiority. All three intervals extend below that margin.</text>
+  </g>
+</svg>

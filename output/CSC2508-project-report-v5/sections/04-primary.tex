@@ -1,0 +1,56 @@
+\section{Retrieval quality and refresh cost}\label{sec:primary}
+
+Table~\ref{tab:main} reports the frozen settings. Build time covers the document index on one T4, excluding queries and search. The primary cap was 4,096 for Long Late (512 overlap), Sticky and \ca{} ($k=8$, no prefix). Local Contextual used 1,024 and radius one. With no MLDR titles, Independent + Prefix prepended up to 64 lead tokens, even to the first chunk.
+
+\subsection{Did the proposed method retain quality?}
+We prespecified the paired difference in \nd{} between anchors and Long Late, in that order. To claim retention, the lower endpoint of the paired 95\% interval had to exceed $-0.02$. We resampled source documents with replacement 10,000 times using seed 0. Each draw kept the same sources for both policies. We report percentile intervals.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/quality.pdf}
+\caption{Paired \nd{} differences between anchors and Long Late. Every interval crosses the $-0.02$ margin and zero.}
+\Description{Three 95 percent intervals for different token budgets. At 4096 tokens the lower bound is minus 0.02333. The other two budgets reuse the same sources.}
+\label{fig:quality}
+\end{figure}
+
+\topic{The quality criterion remains unresolved.}
+Figure~\ref{fig:quality} shows the three caps. At 4,096 tokens anchors gained 0.00190 over Long Late. The 95\% interval was $[-0.02333,+0.02807]$. The lower endpoint missed the margin by 0.00333. Both policies found the positive for the same 95 queries. The anchor improved its rank for 10 queries and worsened it for 14, with 76 ties including five shared misses. Larger individual gains explain the small positive mean despite fewer wins.
+
+Only seven held-out documents exceeded 4,096 tokens, compared with 3,851 of 8,606 on development. Full Late, Long Late and Sticky had identical positive ranks within the cutoff, although some other candidates changed. The test set provides limited evidence about documents that require many positional windows.
+
+Independent ranked the positive first most often (58 queries). Adding the lead prefix gained one hit at ten but lost 19 first-place hits. Recall alone hides that ranking loss.
+
+\subsection{Exact refresh after an edit}\label{sec:edits}
+
+Each of the 100 held-out sources contributed three histories at the first, middle and last chunk. We replaced that chunk with different text of verified equal token length, inserted the original text immediately after it under a fresh ID, then deleted that copy. The replacement remained. Thus removal tests an undo, and the late insertion is an append. The $100\times3\times3=900$ body edits are paired across policies.
+
+We measured each edit twice from the same warm predecessor cache and averaged the trials. Token counts sum the lengths of distinct wrapped inputs missing from that cache. A call is one physical batched forward pass. Writes count new or recomputed vectors. Each policy also removed 300 vectors, counted separately. We did not score edited text against potentially invalid labels.
+
+Table~\ref{tab:main} pairs quality with maintenance cost. Relative to Long Late, anchors cut mean refresh time from 74.82 to 30.66\,ms. The p95 fell from 165.22 to 87.89\,ms. Independent changed the fewest vectors and had the lowest mean time at 4.00\,ms.
+
+\subsection{Where the time went}
+Table~\ref{tab:saving} separates the costs. The paired totals for \ca{} and Long Late were 1,067,204 versus 2,104,006 tokens and 6,909 versus 13,644 vector writes. The methods tied on calls for 841 edits. A forward pass can process very different sequence lengths, so the number of calls alone misses most of the saving.
+
+\begin{table}[tb]
+\caption{Anchors minus Long Late on MLDR. Each bootstrap draw keeps all nine edits per sampled source together. The percentages use aggregate totals.}
+\label{tab:saving}
+\centering
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Per edit & Difference & Paired 95\% interval & Saving\\
+\midrule
+Input tokens & $-1{,}152.00$ & $[-1{,}329.95,-976.96]$ & 49.28\%\\
+Vector writes & $-7.48$ & $[-8.69,-6.29]$ & 49.36\%\\
+Encoder calls & $-0.0522$ & $[-0.0811,-0.0267]$ & 5.03\%\\
+Warm time (ms) & $-44.16$ & $[-52.18,-36.42]$ & 59.03\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Mean planning and invalidation took 0.38 versus 0.28~ms. Cache lookup and encoding took 28.61 versus 69.97~ms, and pooling plus in-memory writes took 1.66 versus 4.56~ms. The savings concentrate in encoding. Timings exclude edit creation, verification, persistent storage and ANN maintenance. Source intervals describe one T4 run with fixed execution order.
+
+\topic{Correctness.}
+All 31,500 updates across 15 settings agreed with policy-specific rebuilds. Maximum absolute error was $3.05\times10^{-7}$ (absolute tolerance $10^{-6}$, relative $10^{-5}$). Sticky used its saved map. All 13,500 no-ops made zero calls, writes or removals.
+
+Across 300 shared-prefix changes, Independent + Prefix rewrote all 4,608 dependent vector occurrences, using 1,004,244 tokens. The other six policies needed no calls.

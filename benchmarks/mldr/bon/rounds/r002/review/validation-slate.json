@@ -1,0 +1,39 @@
+{
+  "round": "r002",
+  "stage": "validation",
+  "reason": "Round two. Main independently reproduced six mechanisms. Primary comparison is the margin pool with versus without the fixed document bonus. Compare cost, coverage and the full-pool reference. Keep the negative interventions. No confirmation.",
+  "rules": {
+    "split-v1.json": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+    "evaluate.py": "a169d5fbfa80af9f2e7da7e708b4edbfdd252a84e75574985e6f64a8e79a09f1",
+    "panel.py": "da34285f2360f27c6d59e4bfbfe04fb08b6650381632972537a5ba2b35779a96",
+    "bon.py": "97f2003e747b7d38c5da0566a118a871481c8717906460566ba268fecaa0eac6",
+    "retrieval.py": "e5850abd4cff5d90b2656d5bcb97f1770229c09407907ff04eee18d6f1823878"
+  },
+  "plan": "7eccaede2d5e88adc5a4c2ff94d1a2ed535aa4fa846a8aa8502277c660c6a3d3",
+  "entries": {
+    "A1": {
+      "submission": "36f9d35cd8859f940b15ab7af1ffa68f03238ffa3c88f495384ccb78007eefcb",
+      "report": "feb2cd7dfe4f1cccc27a916c121d2be0dc2b49929106a98a297379af45427d60"
+    },
+    "A2": {
+      "submission": "3e6294416c34ccc45bed10a9d59d453836b365e04f291358e679209a19fe317c",
+      "report": "9ea617f6104312107c558cf58c2848a1d3cd22fa41ecf33139207d298a062632"
+    },
+    "A3": {
+      "submission": "ce5684e0ab38dc0cc98151796a49fad059f3afe27072d5eca67dbe792f38fe7a",
+      "report": "5624cbce3a16fe0baba2233868274deea0e4e8cff0e827401ba9832f806aaf00"
+    },
+    "A4": {
+      "submission": "db8ed1ba5009cf5eee526cc25d6ee20ea9bfe68bb5e0aa2653f894f15d293a0d",
+      "report": "21b35772c50f2f316527c6f9ba5ee671f01df3bb59ede89b6e32b413603960c4"
+    },
+    "A5": {
+      "submission": "a870221c3cb4da187471439a34a8e9d81aad859b0349b691e160498542c25af8",
+      "report": "0d00094ada5012e583cd5f7da1fdbddb8164093c52cf8c0fb9df00d40e2977be"
+    },
+    "A6": {
+      "submission": "537d60952edad592eaa6c17eb22455cf731af8ca7a095f6e67ace4a3dfabce36",
+      "report": "b64ca7e00e5f4ce3c5ca1a0cef0434c65ac8ca41e8d4a0a41860c092c0b6e9fa"
+    }
+  }
+}

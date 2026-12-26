@@ -1,0 +1,82 @@
+\section{How much does the boundary save?}\label{sec:mechanism}
+
+At a 4,096-token cap, the mean input was 793 tokens for \ca{} and 2,223 for Long Late. Weighting by owned target tokens gave 1,360 and 2,776. The primary comparison combines shorter inputs, overlap and boundary stability.
+
+\subsection{Holding the initial groups fixed}
+Replay fixes each cut at its initial position. \ca{} recomputes marks from text. We started both with identical groups (296), vectors and rankings and applied the same 900 edits and cache rules.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/work.pdf}
+\caption{Refresh tokens per edit with identical initial groups. Differences give anchors minus replay with 95\% paired intervals. Each operation contributed 300 edits.}
+\Description{Anchors add 111 tokens per replacement but save about 517 tokens per insertion or removal. The mean saving is 308 tokens per edit.}
+\label{fig:work}
+\end{figure}
+
+
+Figure~\ref{fig:work} shows the effect by operation. For replacement, insertion and removal, anchors refreshed 1,187.4, 1,258.1 and 1,111.9 tokens on average. Replay refreshed 1,076.8, 1,774.9 and 1,628.8, respectively.
+
+Across insertions and removals, \ca{} rewrote none of the 2,138 original chunk occurrences beyond a surviving downstream cut. Replay rewrote 2,116. For 227 of 300 replacements the mark stayed unchanged and costs tied. Losing a mark in 46 cases cost an extra 720 tokens on average. The other 27 gained a mark. With equally frequent insertions and removals, the token advantage vanishes near 82\% replacements in this workload.
+
+\subsection{Matching context more closely}
+We calibrated Long Late to match mean or target-weighted context on development. Lengths drifted on evaluation (Table~\ref{tab:controls}). Only replay matched the initial partition exactly.
+
+\begin{table}[tb]
+\caption{Initial input length and refresh work in tokens. Weighted length weights an input by the target tokens it owns. Savings compare anchors with each row.}
+\label{tab:controls}
+\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Mean & Weighted & Per edit & Saved\\
+\midrule
+Content-Anchored & 793 & 1,360 & 1,185.8 & \textemdash\\
+Position replay & 793 & 1,360 & 1,493.5 & 20.6\%\\
+Random cuts (3 seeds) & 807 & 1,354 & 1,473.0 & 19.5\%\\
+Fixed groups of 7 & 899 & 1,045 & 1,327.8 & 10.7\%\\
+Long Late 1,024/128 & 868 & 974 & 1,482.1 & 20.0\%\\
+Long Late 1,728/216 & 1,330 & 1,532 & 1,786.4 & 33.6\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In this separate run, \ca{} averaged 31.58~ms versus replay's 43.66~ms. Against Long Late 1,024/128 the difference was $-3.87$~ms $[-7.55,+0.13]$. With similar mean input lengths the token saving persisted, but the latency interval included zero.
+
+The 20.6\% replay saving and the 49.3\% Long Late saving use different denominators. Subtracting them would not measure the contribution of shorter groups.
+
+\subsection{When do downstream groups recover?}
+
+A surviving anchor forces both executions to restart empty at the next chunk. With unchanged suffix, prefix and cap, all later packing decisions agree. A terminal anchor protects no chunks. Capacity can restore alignment earlier.
+
+\topic{Interior deletions.}
+Removing each interior chunk of 8,606 training documents gave 202,775 independent deletions per cap. We counted downstream chunks before a shared, nonempty suffix of whole groups with identical IDs, token inputs and order. Without recovery we counted to the end. This measure needs no encoder or relevance labels.
+
+\begin{table}[tb]
+\caption{Recovery after 202,775 interior deletions per cap. Distance counts downstream chunks before the common suffix. Each deletion carries equal weight.}
+\label{tab:recovery}
+\centering
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Cap & Recovered & Rate & Median & p95 & Max.\\
+\midrule
+1,024 & 153,334 & 75.62\% & 4 & 14 & 50\\
+2,048 & 147,949 & 72.96\% & 4 & 15 & 54\\
+4,096 & 144,682 & 71.35\% & 4 & 16 & 54\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+At 4,096 tokens, 71.35\% of deletions recovered a suffix (Table~\ref{tab:recovery}). All 143,042 deletions with a later unchanged nonterminal anchor recovered by that cut, including 18,094 deletions of an anchor itself. With no later anchor, only 1,506 of 52,292 deletions recovered at 4,096. When only a terminal anchor remained, 134 of 7,441 recovered. The longest observed disruption spanned 54 downstream chunks, or 7,199 tokens. The capacity limits the size of a single input. Propagation can still reach the end of a document.
+
+\subsection{Does the cut have to come from text?}
+At 4,096, hashing persistent chunk IDs recovered 70.95--71.07\% across three seeds. Position replay recovered only 1.71\%. Giving documents equal weight lowers the text-anchor rate to 62.02\%, because longer documents offer more chances to protect a suffix.
+
+We checked the mechanism on a T4 using 720 independent edits to 60 development sources. These included new insertions, deletions of original chunks and both equal- and variable-length replacements. Each began from the original cache. \ca{} rewrote zero of 4,416 protected vector occurrences. Replay rewrote 2,204. On insertions and deletions, attaching the original boundary bit to the stable ID matched the content rule's token cost exactly. On replacements, the content rule spent 60.8 more tokens per edit on average, with a paired interval of $[10.8,135.8]$.
+
+\topic{Interpretation.}
+A boundary that moves with unchanged material explains the recovery. A durable ID can provide that property too. All 3,600 policy updates in this check matched their own rebuilds, and 300 no-ops required no encoder calls.
+
+\subsection{How much does local planning save?}
+A planner that stops scanning at a safe common group boundary matched complete regrouping in all 608,325 deletion-cap combinations. At 4,096 tokens it inspected 10.79 chunks per edit on average, a 65.6\% reduction in the packing loop. The GPU results used the original full planner. Regrouping accounted for only 0.55 of 43.58~ms per content update in this sample. A shorter scan therefore leaves most of the measured refresh time untouched.

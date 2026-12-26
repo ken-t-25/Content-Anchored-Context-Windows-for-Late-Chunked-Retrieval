@@ -1,0 +1,183 @@
+{
+  "phase": "football-long-late-prefix-held-out",
+  "encoder_kind": "colbert",
+  "scope": "held-out",
+  "source": {
+    "repo": "illuin-conteb/football",
+    "revision": "2284b321e96bec5cef5d4ca4d3c48adec96a1203",
+    "split": "train",
+    "study_split": "38da59a2b60b27b106cdc55993882b139a0501d2644f2c7844e6e06e95e47624"
+  },
+  "dataset": "conteb-football",
+  "coverage": {
+    "document_limit": null,
+    "source_documents": 171,
+    "candidate_documents": 171,
+    "eligible_documents": 171,
+    "candidate_chunks": 3413,
+    "eligible_chunks": 3413,
+    "excluded_documents": {},
+    "source_queries": 1577,
+    "eligible_queries": 1577,
+    "eligible_query_source_documents": 171,
+    "excluded_queries": {},
+    "eligible_positive_qrels": 1577,
+    "source_positive_qrels": 1577
+  },
+  "fingerprints": {
+    "source": "4a27ae0d691f794e3b72ab1096c206c3405c566ba93f5725467b3c70973410a3",
+    "corpus": "04a9e174cd67e6f9785ed0376b023da868589a8cd122fc95db993d1c4e53f3d8",
+    "chunks": "0aa402546bda7a9525bbe7f74dcc9aecb636b34afecd92f84d687473282a3cf7",
+    "queries": "8596d431f5d392e1f173b746cde90881e43d3e39d94f6cc2143d32d72e06018b",
+    "qrels": "7a253f25f73ab53131ba89c9d849f7bbb7c6f96cf954a9acc8d67db71a20ff27"
+  },
+  "base_study_config": {
+    "context_cap": 1024,
+    "overlap": 256,
+    "anchor_k": 4,
+    "local_radius": 1,
+    "batch_size": 16,
+    "query_batch_size": 32,
+    "k": 10,
+    "anchor_prefix": false
+  },
+  "settings": {
+    "long_late_prefix-cap512-overlap64": {
+      "context_cap": 512,
+      "overlap": 64,
+      "anchor_k": 4,
+      "local_radius": 1,
+      "batch_size": 16,
+      "query_batch_size": 32,
+      "k": 10,
+      "anchor_prefix": true
+    },
+    "long_late_prefix-cap1024-overlap128": {
+      "context_cap": 1024,
+      "overlap": 128,
+      "anchor_k": 4,
+      "local_radius": 1,
+      "batch_size": 16,
+      "query_batch_size": 32,
+      "k": 10,
+      "anchor_prefix": true
+    },
+    "long_late_prefix-cap2048-overlap256": {
+      "context_cap": 2048,
+      "overlap": 256,
+      "anchor_k": 4,
+      "local_radius": 1,
+      "batch_size": 16,
+      "query_batch_size": 32,
+      "k": 10,
+      "anchor_prefix": true
+    }
+  },
+  "selection": {
+    "path": "results/football/colbert/long-late-prefix/development/comparison.json",
+    "sha256": "44d99a4f7e47cabdf6a6e8d8f79676de9bc45d4c08624afbb583a8073484f453",
+    "profiles": {
+      "overall": {
+        "variant_id": "long_late_prefix-cap512-overlap64",
+        "policy_config": {
+          "context_cap": 512,
+          "overlap": 64,
+          "anchor_prefix": true
+        },
+        "best_ndcg@10": 0.7503142241586073,
+        "ndcg@10": 0.7503142241586073,
+        "input_tokens": 235659
+      },
+      "cap512": {
+        "variant_id": "long_late_prefix-cap512-overlap64",
+        "policy_config": {
+          "context_cap": 512,
+          "overlap": 64,
+          "anchor_prefix": true
+        },
+        "best_ndcg@10": 0.7503142241586073,
+        "ndcg@10": 0.7503142241586073,
+        "input_tokens": 235659
+      },
+      "cap1024": {
+        "variant_id": "long_late_prefix-cap1024-overlap128",
+        "policy_config": {
+          "context_cap": 1024,
+          "overlap": 128,
+          "anchor_prefix": true
+        },
+        "best_ndcg@10": 0.7348086769229042,
+        "ndcg@10": 0.7348086769229042,
+        "input_tokens": 215606
+      },
+      "cap2048": {
+        "variant_id": "long_late_prefix-cap2048-overlap256",
+        "policy_config": {
+          "context_cap": 2048,
+          "overlap": 256,
+          "anchor_prefix": true
+        },
+        "best_ndcg@10": 0.713015608848895,
+        "ndcg@10": 0.713015608848895,
+        "input_tokens": 204142
+      }
+    }
+  },
+  "compared_heldout_run": {
+    "path": "results/football/colbert/heldout",
+    "comparison_sha256": "ea81c34a51935fdae19e4e0f503d4c3e4cde3517ca8b47b7f3af592384a09fde",
+    "run_identity": "bd28f0e0a836f5357dee873da06ce0a1486a8bd192e85f29008bec46becf0af6"
+  },
+  "noninferiority_rule": "Declared before the held-out run: Content-Anchored minus Long Late + Prefix nDCG@10, overall profile, lower 95% bound above -0.02.",
+  "sources": {
+    "latechunk/__init__.py": "296089cb2bd10961a78c64f58649124bd569e1d0bda92c1a5ff7440033fe5bad",
+    "latechunk/anchored.py": "dc72b405c6e6bf11579d7028e31cedccdb5d3afa575f8197f5d44f02a3468c30",
+    "latechunk/chunking.py": "c1d8e020f914ecda51da6863c971d87b1f2727bf031cc47e7824e64b8eed5d71",
+    "latechunk/data.py": "a5bfde96a39b55d7d573fe557717aa09790d56bd6b35faaea7dcd9492c0c55f8",
+    "latechunk/dependency.py": "ffd7d534537d300faa7e483c9347f660a0d8d1a68614562b04f6c4db27d61601",
+    "latechunk/development_checkpoint.py": "083c7d61084171e3b466ac3aad087fb848e25a3cf35d3c1660080014e0060902",
+    "latechunk/development_data.py": "3620caab6ab65858a3eaaf86eca30596bdbf6cf3abce87d5774ed81439da1840",
+    "latechunk/development_selection.py": "895e658e38e08e85f32869f4e74a7ec89c5fc3171be0c64d3dca7e4a2a110934",
+    "latechunk/directional.py": "ac70183a022611653a045d776175917085a8d0d10bba1d47fa689f004e668711",
+    "latechunk/encoding.py": "6d2c92c367d67127ba96c037b999a7fffb9c7fdbe1b958823b535c351533f0d0",
+    "latechunk/group_encoding.py": "0e4e906f260f0176e67e59ec1da80f70efa5a7d8ff8263be4499e54c12663a19",
+    "latechunk/positional_refresh.py": "1dc00eead4c45a5fc6be7018a0b5c901c84f506e0fbc2ec12c8ba366be3ebfd9",
+    "latechunk/retrieval.py": "e5850abd4cff5d90b2656d5bcb97f1770229c09407907ff04eee18d6f1823878",
+    "latechunk/selective.py": "94c4863cfee98540d6f382d9974e84a6746d5ae5f0e0283256b1039ec7543569",
+    "latechunk/sticky.py": "7d50e1e70676e2341a320b132082737dff6a66cdbecb5d57b956291372a6856f",
+    "latechunk/study_data.py": "3d2ddc772df13dea8634bcf4973dce83f378b8eb0ba7729d963036d87b58525e",
+    "latechunk/study_experiment.py": "9da3cf26ea934956928b219d9def25902881ef3988049294caf2d154d40305a2",
+    "latechunk/study_refresh.py": "c691d136bd67c2b9be46736d13dfa62da60cf26c0109e5cf9bf31a576f022a50",
+    "scripts/run_football_llp.py": "15a89d8b2991027f5cd7651955a53af66a3887097fe2ed4ac3a4e9a777f55bde",
+    "scripts/run_football.py": "06f3ab332fce4606b68e6078956fdc0e356ac9d3424983a578872f45392b34dc",
+    "scripts/run_mldr_heldout.py": "e673392f102092153435ee7404fea499bcec621c68833b0a9fb48becdfa829e1",
+    "scripts/run_colbert_insent.py": "a97d476cdbd15fb2682bb3a70d22b15e39b07a6a6fd68b6a94a2718e31640a9e",
+    "scripts/run_insent_maxsim.py": "6029e87ad6ed8e6582b71f5f196c0aa1292ecf2a287bc38bb4cbaf1da1bcb287"
+  },
+  "encoder": {
+    "model": "illuin-conteb/modern-colbert-insent",
+    "model_revision": "0c5c10fcc407ead58153285bb03c944ae6c33a6d",
+    "code_revision": null,
+    "tokenizer": "illuin-conteb/modern-colbert-insent",
+    "tokenizer_revision": "0c5c10fcc407ead58153285bb03c944ae6c33a6d",
+    "tokenizer_class": "PreTrainedTokenizerFast",
+    "tokenizer_sha256": "69504466c7cc6c807e2d0644cf710f64e42e0949cdad586ede7c2420b2cf962e",
+    "max_length": 8191,
+    "input_format": {
+      "query_prompt": "",
+      "document_prompt": "[D] ",
+      "document_prompt_tokens": 1,
+      "chunk_separator": true
+    }
+  },
+  "runtime": {
+    "device": "mps",
+    "python": "3.11.17",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "project_revision": "4a58a2ffe6df50aade20b997963bb965f5488e61"
+  },
+  "device": "mps",
+  "replicates": 10000,
+  "seed": 0
+}

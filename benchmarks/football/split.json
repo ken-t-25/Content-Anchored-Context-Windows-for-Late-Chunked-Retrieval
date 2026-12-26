@@ -1,0 +1,1784 @@
+{
+  "dataset": "conteb-football",
+  "source": {
+    "repo": "illuin-conteb/football",
+    "revision": "2284b321e96bec5cef5d4ca4d3c48adec96a1203",
+    "split": "train"
+  },
+  "full_export_fingerprint": "f80f4f738f98e0f979943eda46ea1bd59bfb27248fc92220ecba06a8fa26784e",
+  "rule": {
+    "unit": "document",
+    "development_fraction": 0.4,
+    "length_bands": 5,
+    "band_length": "wrapped Jina token count",
+    "order_within_band": "sha256('<seed>:<doc_id>')",
+    "seed": 0,
+    "tokenizer": {
+      "name": "jinaai/jina-embeddings-v2-small-en",
+      "revision": "44e7d1d6caec8c883c2d4b207588504d519788d0"
+    }
+  },
+  "dropped_empty_chunks": [
+    "AndrewRobertson_22",
+    "LamineYamal_13",
+    "HarveyElliott_19",
+    "EduardoCamavinga_11",
+    "WisdomMike_4",
+    "DouglasLuiz_16",
+    "LucasBergström_8",
+    "NoniMadueke_13",
+    "JoëlMatip_22",
+    "KarlTokoEkambi_22",
+    "MoiseKean_29",
+    "MaxHudson_3",
+    "JoseMariaGimenez_9",
+    "SalemAl-Dawsari_6",
+    "EnnerValencia_33",
+    "AlejandroBalde_7",
+    "RenatoTapia_17",
+    "JeremySarmiento_12",
+    "RaphaëlGuerreiro_14",
+    "VictorWanyama_25",
+    "Casemiro_22",
+    "ClaudioBravo_25",
+    "NicolasJackson_17",
+    "TosinAdarabioyo_22",
+    "GiovaniLoCelso_21",
+    "PedroGoncalves_21",
+    "AdrienRabiot_19",
+    "MatheusNunes_20",
+    "FerranTorres_15",
+    "AlirezaJahanbakhsh_33",
+    "YannSommer_22",
+    "PedroNeto_15",
+    "AlphonsoDavies_22",
+    "EricDier_19",
+    "BenoîtBadiashile_6",
+    "IlkayGündogan_27",
+    "MattiaPerin_13",
+    "VictorLindelöf_23",
+    "FrenkiedeJong_16",
+    "KostasTsimikas_18",
+    "SebastianSzymański_18",
+    "TommasoBarbieri_6",
+    "FilipKostić_18",
+    "GoncaloRamos_19",
+    "AlissonBecker_23",
+    "RomeoLavia_15",
+    "RobertSkov_12",
+    "KobbieMainoo_13",
+    "DominikSzoboszlai_20",
+    "AngelMena_9",
+    "SvenUlreich_17",
+    "DusanVlahovic_20",
+    "GiovanniReyna_21",
+    "DušanVlahović_20",
+    "RubenNeves_17",
+    "AurélienTchouaméni_9",
+    "MichaelOlise_15",
+    "RobertSánchez_16",
+    "BrendenAaronson_18",
+    "MarcCasadó_5",
+    "PauTorres_11",
+    "GleisonBremer_13",
+    "JanBednarek_26",
+    "PatrickDorgu_7",
+    "JonahKusi-Asare_9",
+    "LeroySané_23",
+    "NicolòFagioli_12",
+    "AliAl-Habsi_24",
+    "RasmusHøjlund_19",
+    "FikayoTomori_22",
+    "MikeMaignan_18",
+    "MaloGusto_10",
+    "EnzoFernandez_16",
+    "ManuelLocatelli_20",
+    "StefandeVrij_17",
+    "JuliánÁlvarez_15",
+    "AndreOnana_18",
+    "ArkadiuszMilik_28",
+    "MoisésCaicedo_27",
+    "SofyanAmrabat_17",
+    "PatsonDaka_15",
+    "CaoimhínKelleher_11",
+    "TakefusaKubo_24",
+    "EderMilitao_20",
+    "AntonioRudiger_16",
+    "N'GoloKante_25",
+    "MohammedKudus_19",
+    "SvenBotman_8",
+    "ThomasDelaney_27",
+    "JérémyDoku_21",
+    "SebastienHaller_22",
+    "WilliamSaliba_18",
+    "JoskoGvardiol_18",
+    "MatíasSoulé_13",
+    "LisandroMartinez_14",
+    "LautaroMartinez_16",
+    "ConorGallagher_28",
+    "EmilForsberg_12",
+    "MarioPasalic_23",
+    "DaniOlmo_18",
+    "DayotUpamecano_13",
+    "JonathanDavid_12",
+    "LukaJovic_31",
+    "GianlucaScamacca_19",
+    "PedroGallese_16",
+    "PervisEstupiñán_15",
+    "MarcCucurella_15",
+    "JuanCuadrado_29",
+    "YassineBounou_19",
+    "KingsleyComan_40",
+    "MoussaDiaby_20",
+    "StefanOrtegaMoreno_10",
+    "NoussairMazraoui_11",
+    "Pedri_16",
+    "ColePalmer_19",
+    "AltayBayindir_12",
+    "AlexisMacAllister_21",
+    "RobinOlsen_27",
+    "DejanKulusevski_16",
+    "RicoLewis_11",
+    "LeviColwill_8",
+    "SachaBoey_9",
+    "FermínLópez_14",
+    "PresnelKimpembe_7",
+    "EmilianoMartinez_19",
+    "XaviSimons_18",
+    "FedericoChiesa_16",
+    "AlejandroGarnacho_16",
+    "JulesKounde_8",
+    "CristianoRonaldo_9",
+    "MehdiTaremi_31",
+    "DeclanRice_17",
+    "TrevohChalobah_15",
+    "MoisesCaicedo_27",
+    "TylerAdams_21",
+    "LeroySane_23",
+    "DaleyBlind_25",
+    "VictorLindelof_23",
+    "NicoloBarella_14",
+    "LeonGoretzka_28",
+    "EricMaximChoupo-Moting_29",
+    "Savinho_13",
+    "DiogoDalot_20",
+    "GonzaloPlata_13",
+    "EduardoVargas_32",
+    "MikkelDamsgaard_12",
+    "CarloPinsoglio_23",
+    "IlkayGundogan_27",
+    "ViniciusJr_28",
+    "GabrielSlonina_11",
+    "RubenDias_16",
+    "IbrahimaKonaté_11",
+    "SandroTonali_20",
+    "MykhailoMudryk_18",
+    "NathanAké_24",
+    "MarcoVerratti_26",
+    "KaoruMitoma_17",
+    "JamalMusiala_12",
+    "TajonBuchanan_16",
+    "CodyGakpo_12",
+    "PierreKalulu_11",
+    "GaryMedel_28",
+    "DiegoGodin_23",
+    "TimothyWeah_15",
+    "KonradLaimer_9",
+    "SergioBusquets_18",
+    "PauCubarsí_8",
+    "MarcGuehi_11",
+    "AndreasChristensen_22",
+    "ManuelAkanji_19",
+    "JoshuaKimmich_20",
+    "JasperCillessen_19",
+    "PauVíctor_14",
+    "CyleLarin_25",
+    "Raphinha_26",
+    "ChristopherNkunku_10",
+    "DomagojVida_17",
+    "MicheleDiGregorio_15",
+    "OusmaneDembele_27",
+    "AmadDiallo_26",
+    "TeunKoopmeiners_14",
+    "MattyCash_14",
+    "NicolasPepe_25",
+    "AndréOnana_18",
+    "AaronRamsdale_22",
+    "FedericoGatti_16",
+    "JonasWind_15",
+    "LukeShaw_21",
+    "ChristianCueva_38",
+    "RyanGravenberch_12",
+    "JoshuaZirkzee_17",
+    "AlexSandro_30",
+    "GianluigiDonnarumma_21",
+    "HansNicolussiCaviglia_9",
+    "JulianAlvarez_15",
+    "KenanYıldız_8",
+    "JosipStanišić_18",
+    "StefanoSensi_20",
+    "AndreaCambiaso_11",
+    "MatthijsdeLigt_21",
+    "AchrafHakimi_15",
+    "BenjaminSesko_12",
+    "LisandroMartínez_14",
+    "JoškoGvardiol_18",
+    "DanielPeretz_14",
+    "BernardoSilva_23",
+    "IbrahimaKonate_11",
+    "KasperDolberg_17",
+    "BenChilwell_23",
+    "IñakiPeña_16",
+    "WataruEndo_17",
+    "RonaldAraujo_15",
+    "EnzoFernández_16",
+    "TheoHernandez_21",
+    "SergeGnabry_26",
+    "JoãoPalhinha_20",
+    "WestonMcKennie_26",
+    "AlexanderIsak_28",
+    "KhvichaKvaratskhelia_24",
+    "JoakimMaehle_12",
+    "RodrigoBentancur_12",
+    "AnsuFati_18",
+    "DavidAlaba_23",
+    "RúbenDias_16"
+  ],
+  "dropped_duplicate_documents": [
+    {
+      "dropped": "KylianMbappé",
+      "kept": "KylianMbappe",
+      "dropped_queries": 8,
+      "kept_queries": 14
+    },
+    {
+      "dropped": "IlkayGundogan",
+      "kept": "IlkayGündogan",
+      "dropped_queries": 13,
+      "kept_queries": 15
+    },
+    {
+      "dropped": "VictorLindelof",
+      "kept": "VictorLindelöf",
+      "dropped_queries": 7,
+      "kept_queries": 8
+    },
+    {
+      "dropped": "DušanVlahović",
+      "kept": "DusanVlahovic",
+      "dropped_queries": 8,
+      "kept_queries": 9
+    },
+    {
+      "dropped": "LeroySané",
+      "kept": "LeroySane",
+      "dropped_queries": 4,
+      "kept_queries": 5
+    },
+    {
+      "dropped": "EnzoFernández",
+      "kept": "EnzoFernandez",
+      "dropped_queries": 12,
+      "kept_queries": 18
+    },
+    {
+      "dropped": "JuliánÁlvarez",
+      "kept": "JulianAlvarez",
+      "dropped_queries": 5,
+      "kept_queries": 13
+    },
+    {
+      "dropped": "AndreOnana",
+      "kept": "AndréOnana",
+      "dropped_queries": 3,
+      "kept_queries": 5
+    },
+    {
+      "dropped": "MoisesCaicedo",
+      "kept": "MoisésCaicedo",
+      "dropped_queries": 4,
+      "kept_queries": 8
+    },
+    {
+      "dropped": "JoskoGvardiol",
+      "kept": "JoškoGvardiol",
+      "dropped_queries": 9,
+      "kept_queries": 10
+    },
+    {
+      "dropped": "LisandroMartinez",
+      "kept": "LisandroMartínez",
+      "dropped_queries": 5,
+      "kept_queries": 8
+    },
+    {
+      "dropped": "ThomasMüller",
+      "kept": "ThomasMuller",
+      "dropped_queries": 7,
+      "kept_queries": 10
+    },
+    {
+      "dropped": "RubenDias",
+      "kept": "RúbenDias",
+      "dropped_queries": 7,
+      "kept_queries": 9
+    },
+    {
+      "dropped": "IbrahimaKonaté",
+      "kept": "IbrahimaKonate",
+      "dropped_queries": 11,
+      "kept_queries": 14
+    },
+    {
+      "dropped": "JoãoFélix",
+      "kept": "JoaoFelix",
+      "dropped_queries": 3,
+      "kept_queries": 7
+    }
+  ],
+  "documents": {
+    "AaronRamsdale": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1584
+    },
+    "AchrafHakimi": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 964
+    },
+    "AdrienRabiot": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 949
+    },
+    "AlejandroBalde": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 485
+    },
+    "AlejandroGarnacho": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1856
+    },
+    "AlexSandro": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1538
+    },
+    "AlexanderIsak": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1795
+    },
+    "AlexisMacAllister": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2205
+    },
+    "AlexisSanchez": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2293
+    },
+    "AliAl-Habsi": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 902
+    },
+    "AlirezaJahanbakhsh": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1993
+    },
+    "AlissonBecker": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2201
+    },
+    "AlphonsoDavies": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2462
+    },
+    "AltayBayindir": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 602
+    },
+    "AmadDiallo": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1623
+    },
+    "AndreaCambiaso": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 398
+    },
+    "AndreasChristensen": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1466
+    },
+    "AndrewRobertson": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1491
+    },
+    "AndréOnana": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1000
+    },
+    "AngelDiMaria": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2269
+    },
+    "AngelMena": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 270
+    },
+    "AnsuFati": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1275
+    },
+    "AntoineGriezmann": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2678
+    },
+    "AntonioRudiger": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1159
+    },
+    "ArkadiuszMilik": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1891
+    },
+    "ArturoVidal": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2364
+    },
+    "AurélienTchouaméni": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 391
+    },
+    "BenChilwell": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1320
+    },
+    "BenjaminSesko": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 536
+    },
+    "BenoîtBadiashile": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 194
+    },
+    "BernardoSilva": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3146
+    },
+    "BrendenAaronson": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 837
+    },
+    "BrunoFernandes": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3210
+    },
+    "CaoimhínKelleher": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 879
+    },
+    "CarloPinsoglio": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 1121
+    },
+    "Casemiro": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1541
+    },
+    "ChristianCueva": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 1081
+    },
+    "ChristianEriksen": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3529
+    },
+    "ChristianPulisic": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3016
+    },
+    "ChristopherNkunku": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 703
+    },
+    "CiroImmobile": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2407
+    },
+    "ClaudioBravo": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1745
+    },
+    "CodyGakpo": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 888
+    },
+    "ColePalmer": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2943
+    },
+    "ConorGallagher": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1652
+    },
+    "CristianoRonaldo": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3504
+    },
+    "CyleLarin": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1688
+    },
+    "DaichiKamada": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2282
+    },
+    "DaleyBlind": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1426
+    },
+    "DaniOlmo": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1187
+    },
+    "DanielPeretz": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 697
+    },
+    "DarwinNúñez": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2269
+    },
+    "DavidAlaba": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1663
+    },
+    "DayotUpamecano": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 765
+    },
+    "DeanHenderson": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2322
+    },
+    "DeclanRice": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1473
+    },
+    "DejanKulusevski": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 807
+    },
+    "DenzelDumfries": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2247
+    },
+    "DiegoCosta": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2347
+    },
+    "DiegoGodin": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1048
+    },
+    "DiogoDalot": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1644
+    },
+    "DiogoJota": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2962
+    },
+    "DomagojVida": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1207
+    },
+    "DominikSzoboszlai": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1268
+    },
+    "DouglasLuiz": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 778
+    },
+    "DusanVlahovic": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1900
+    },
+    "EderMilitao": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 1181
+    },
+    "EdinsonCavani": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2345
+    },
+    "EduardoCamavinga": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 617
+    },
+    "EduardoVargas": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1542
+    },
+    "EmilForsberg": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 996
+    },
+    "EmilianoMartinez": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1558
+    },
+    "EnnerValencia": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1569
+    },
+    "EnzoFernandez": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1211
+    },
+    "EricDier": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1470
+    },
+    "EricMaximChoupo-Moting": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1609
+    },
+    "ErlingHaaland": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2232
+    },
+    "FedericoChiesa": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1227
+    },
+    "FedericoGatti": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1269
+    },
+    "FermínLópez": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 718
+    },
+    "FerranTorres": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1234
+    },
+    "FikayoTomori": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1233
+    },
+    "FilipKostić": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 774
+    },
+    "FrenkiedeJong": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1910
+    },
+    "GabrielSlonina": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 420
+    },
+    "GaryMedel": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1098
+    },
+    "GianlucaScamacca": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1145
+    },
+    "GianluigiDonnarumma": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 3751
+    },
+    "GiovaniLoCelso": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 959
+    },
+    "GiovanniReyna": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1202
+    },
+    "GleisonBremer": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 834
+    },
+    "GoncaloRamos": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1955
+    },
+    "GonzaloPlata": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 283
+    },
+    "HakimZiyech": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3051
+    },
+    "HansNicolussiCaviglia": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 543
+    },
+    "HarryKane": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2270
+    },
+    "HarryMaguire": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2269
+    },
+    "HarveyElliott": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1226
+    },
+    "Heung-MinSon": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2971
+    },
+    "HirvingLozano": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2361
+    },
+    "HugoLloris": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2133
+    },
+    "IbrahimaKonate": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 541
+    },
+    "IlkayGündogan": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2764
+    },
+    "IvanPerisic": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2347
+    },
+    "IñakiPeña": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 750
+    },
+    "JackGrealish": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 3152
+    },
+    "JamalMusiala": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1024
+    },
+    "JamesRodriguez": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2301
+    },
+    "JanBednarek": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1426
+    },
+    "JanOblak": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 3748
+    },
+    "JasperCillessen": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 875
+    },
+    "JeremySarmiento": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 950
+    },
+    "JoakimMaehle": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 575
+    },
+    "JoaoCancelo": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2286
+    },
+    "JoaoFelix": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2657
+    },
+    "JonahKusi-Asare": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 334
+    },
+    "JonasWind": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 798
+    },
+    "JonathanDavid": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 816
+    },
+    "JordanHenderson": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3206
+    },
+    "JordanPickford": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2272
+    },
+    "JoseMariaGimenez": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 361
+    },
+    "JoshuaKimmich": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1445
+    },
+    "JoshuaZirkzee": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 900
+    },
+    "JosipStanišić": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1113
+    },
+    "JoãoPalhinha": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1354
+    },
+    "JoëlMatip": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1344
+    },
+    "JoškoGvardiol": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1956
+    },
+    "JuanCuadrado": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2263
+    },
+    "JudeBellingham": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3630
+    },
+    "JulesKounde": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 371
+    },
+    "JulianAlvarez": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1227
+    },
+    "JérémyDoku": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1889
+    },
+    "KalidouKoulibaly": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2180
+    },
+    "KalvinPhillips": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2197
+    },
+    "KaoruMitoma": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1373
+    },
+    "KarimBenzema": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2737
+    },
+    "KarlTokoEkambi": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1014
+    },
+    "KasperDolberg": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 874
+    },
+    "KenanYıldız": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 592
+    },
+    "KevinDeBruyne": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2350
+    },
+    "KhvichaKvaratskhelia": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1418
+    },
+    "KingsleyComan": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1935
+    },
+    "KobbieMainoo": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 687
+    },
+    "KonradLaimer": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 314
+    },
+    "KostasTsimikas": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 946
+    },
+    "KyleWalker": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2622
+    },
+    "KylianMbappe": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3446
+    },
+    "LamineYamal": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1321
+    },
+    "LautaroMartinez": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1520
+    },
+    "LeonGoretzka": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1555
+    },
+    "LeroySane": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1936
+    },
+    "LeviColwill": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 560
+    },
+    "LionelMessi": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3039
+    },
+    "LisandroMartínez": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1027
+    },
+    "LucasBergström": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 292
+    },
+    "LuisSuarez": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2665
+    },
+    "LukaJovic": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1317
+    },
+    "LukaModric": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2200
+    },
+    "LukeShaw": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1402
+    },
+    "MaloGusto": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 521
+    },
+    "ManuelAkanji": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 908
+    },
+    "ManuelLocatelli": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1092
+    },
+    "ManuelNeuer": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2662
+    },
+    "Marc-AndréterStegen": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2229
+    },
+    "MarcCasadó": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 330
+    },
+    "MarcCucurella": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1043
+    },
+    "MarcGuehi": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 692
+    },
+    "MarcoVerratti": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2165
+    },
+    "MarioPasalic": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1572
+    },
+    "Marquinhos": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2612
+    },
+    "MasonMount": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2869
+    },
+    "MateoKovačić": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2252
+    },
+    "MatheusNunes": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 1198
+    },
+    "MatsHummels": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2332
+    },
+    "MatthijsdeLigt": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1228
+    },
+    "MattiaPerin": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 744
+    },
+    "MattyCash": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1045
+    },
+    "MatíasSoulé": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 710
+    },
+    "MaxHudson": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 117
+    },
+    "MehdiTaremi": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1864
+    },
+    "MemphisDepay": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2413
+    },
+    "MichaelOlise": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 902
+    },
+    "MicheleDiGregorio": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 920
+    },
+    "MikeMaignan": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 1071
+    },
+    "MikkelDamsgaard": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 373
+    },
+    "MohamedSalah": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2625
+    },
+    "MohammedKudus": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1912
+    },
+    "MoiseKean": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1505
+    },
+    "MoisésCaicedo": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1951
+    },
+    "MoussaDiaby": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1089
+    },
+    "MykhailoMudryk": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1157
+    },
+    "N'GoloKante": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2097
+    },
+    "NathanAké": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1397
+    },
+    "Neymar": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2488
+    },
+    "NicolasJackson": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 805
+    },
+    "NicolasPepe": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1267
+    },
+    "NicoloBarella": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1148
+    },
+    "NicolòFagioli": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 699
+    },
+    "NoniMadueke": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 563
+    },
+    "NoussairMazraoui": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 834
+    },
+    "OusmaneDembele": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2522
+    },
+    "PatrickDorgu": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 298
+    },
+    "PatsonDaka": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 650
+    },
+    "PauCubarsí": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 425
+    },
+    "PauTorres": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 539
+    },
+    "PauVíctor": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 594
+    },
+    "PauloDybala": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3240
+    },
+    "Pedri": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1442
+    },
+    "PedroGallese": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 717
+    },
+    "PedroGoncalves": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2231
+    },
+    "PedroNeto": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 948
+    },
+    "PervisEstupiñán": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 819
+    },
+    "PhilFoden": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2245
+    },
+    "Pierre-EmerickAubameyang": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3365
+    },
+    "PierreKalulu": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 740
+    },
+    "PiotrZielinski": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2471
+    },
+    "PresnelKimpembe": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 504
+    },
+    "RafaelLeao": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 3323
+    },
+    "RaphaelVarane": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2782
+    },
+    "RaphaëlGuerreiro": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 687
+    },
+    "Raphinha": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2713
+    },
+    "RasmusHøjlund": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1208
+    },
+    "RenatoSanches": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2284
+    },
+    "RenatoTapia": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 1186
+    },
+    "RicoLewis": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 513
+    },
+    "RiyadMahrez": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2262
+    },
+    "RobertLewandowski": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3092
+    },
+    "RobertSkov": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 638
+    },
+    "RobertSánchez": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 840
+    },
+    "RobinOlsen": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1304
+    },
+    "RodrigoBentancur": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1028
+    },
+    "RomeluLukaku": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2288
+    },
+    "RomeoLavia": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 873
+    },
+    "RonaldAraujo": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 764
+    },
+    "RubenNeves": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1479
+    },
+    "RyanGravenberch": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 720
+    },
+    "RúbenDias": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1426
+    },
+    "SachaBoey": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 465
+    },
+    "SadioMane": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2316
+    },
+    "SalemAl-Dawsari": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 282
+    },
+    "SandroTonali": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1378
+    },
+    "SardarAzmoun": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2366
+    },
+    "Savinho": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 771
+    },
+    "SebastianSzymański": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 778
+    },
+    "SebastienHaller": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1566
+    },
+    "SergeGnabry": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1778
+    },
+    "SergioBusquets": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1720
+    },
+    "SimonKjaer": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2126
+    },
+    "SofyanAmrabat": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 671
+    },
+    "StefanOrtegaMoreno": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 860
+    },
+    "StefandeVrij": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1204
+    },
+    "StefanoSensi": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1220
+    },
+    "SvenBotman": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 395
+    },
+    "SvenUlreich": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 615
+    },
+    "TajonBuchanan": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 747
+    },
+    "TakefusaKubo": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1219
+    },
+    "TammyAbraham": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2240
+    },
+    "TeunKoopmeiners": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 662
+    },
+    "TheoHernandez": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1297
+    },
+    "ThiagoAlcantara": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3140
+    },
+    "ThiagoSilva": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2164
+    },
+    "ThibautCourtois": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2246
+    },
+    "ThomasDelaney": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 1028
+    },
+    "ThomasMuller": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2243
+    },
+    "TimothyWeah": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1238
+    },
+    "TomHeaton": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2174
+    },
+    "TommasoBarbieri": {
+      "side": "test",
+      "band": 0,
+      "wrapped_tokens": 173
+    },
+    "ToniKroos": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2717
+    },
+    "TosinAdarabioyo": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 1947
+    },
+    "TrentAlexander-Arnold": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 3192
+    },
+    "TrevohChalobah": {
+      "side": "test",
+      "band": 1,
+      "wrapped_tokens": 936
+    },
+    "TylerAdams": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 981
+    },
+    "VictorLindelöf": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1309
+    },
+    "VictorOsimhen": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 2699
+    },
+    "VictorWanyama": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1605
+    },
+    "ViniciusJr": {
+      "side": "test",
+      "band": 4,
+      "wrapped_tokens": 3372
+    },
+    "VirgilvanDijk": {
+      "side": "development",
+      "band": 3,
+      "wrapped_tokens": 2244
+    },
+    "WataruEndo": {
+      "side": "development",
+      "band": 1,
+      "wrapped_tokens": 837
+    },
+    "WestonMcKennie": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1646
+    },
+    "WilfriedZaha": {
+      "side": "development",
+      "band": 4,
+      "wrapped_tokens": 2398
+    },
+    "WilliamSaliba": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1280
+    },
+    "WisdomMike": {
+      "side": "development",
+      "band": 0,
+      "wrapped_tokens": 185
+    },
+    "WojciechSzczęsny": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 2260
+    },
+    "XaviSimons": {
+      "side": "development",
+      "band": 2,
+      "wrapped_tokens": 1380
+    },
+    "YannSommer": {
+      "side": "test",
+      "band": 3,
+      "wrapped_tokens": 1661
+    },
+    "YassineBounou": {
+      "side": "test",
+      "band": 2,
+      "wrapped_tokens": 1403
+    }
+  },
+  "counts": {
+    "development": {
+      "documents": 115,
+      "chunks": 2324,
+      "queries": 999
+    },
+    "test": {
+      "documents": 171,
+      "chunks": 3413,
+      "queries": 1577
+    }
+  },
+  "fingerprint": "38da59a2b60b27b106cdc55993882b139a0501d2644f2c7844e6e06e95e47624"
+}

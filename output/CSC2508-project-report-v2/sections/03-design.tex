@@ -1,0 +1,38 @@
+\section{Experimental design}
+
+\subsection{SciFact reproduction}
+We first reproduced the comparison in Section 4.1 of G\"unther et al.~\cite{late} on SciFact~\cite{scifact}. We joined each title and abstract, tokenized once, and split into 256-token spans. The 5,183 documents produced 9,356 chunks. For 300 queries, each document received its best chunk's cosine score. Independent retained its original standalone pooling convention, including special tokens. Full Late pooled content spans only.
+
+\tabtitle{SciFact document retrieval. All scores use the 0--1 scale.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Published \nd{} & Reproduced \nd{} & Reproduced \rec{}\\
+\midrule
+Independent & 0.642 & 0.6418 & 0.7659\\
+Full Late & 0.661 & 0.6578 & 0.7676\\
+Long Late (256/64) & \textemdash & 0.6504 & 0.7659\\
+\bottomrule
+\end{tabular*}\par}
+We recovered the direction of the published difference. The small Long Late window deliberately exercised overlap ownership on short abstracts. At 256 tokens, a radius-one neighbourhood covered the full document for 89.07\% of targets. This makes SciFact useful for checking the implementation but less informative about update propagation.
+
+\subsection{Native MLDR retrieval}
+The main experiment uses ConTEB MLDR~\cite{conteb}. We sorted numeric chunk suffixes, preserved native text and IDs, and used a common eligibility screen. Full Late requires a wrapped document of at most 8,192 tokens. We excluded 756 overlength development sources across policies, without truncating the evidence. Each retained source has one query with one labelled chunk.
+
+\tabtitle{Corpus coverage and document length after screening.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Split & Sources kept / total & Chunks kept / total & Queries & Median tokens/doc.\\
+\midrule
+Development & 8,606 / 9,362 & 219,987 / 279,572 & 8,606 & 3,808.5\\
+Held-out & 100 / 100 & 1,536 / 1,536 & 100 & 2,194.0\\
+\bottomrule
+\end{tabular*}\par}
+
+We used frozen \code{jina-embeddings-v2-small-en}. All seven MLDR policies mean-pooled only the target's contextualized content tokens, then applied L2 normalization. Queries shared one embedding matrix. We ranked every candidate chunk by exact dot product, using corpus order to resolve ties. A positive at rank $r\leq 10$ scores $1/\log_2(1+r)$ for \nd{} and 1 for \rec{}. Both scores are zero below the cutoff.
+
+\subsection{Choosing settings before evaluation}
+We evaluated 27 development settings. The group caps were 1,024, 2,048 and 4,096 tokens. Long Late used 12.5\% or 25\% overlap. Anchors used $k=4$ or 8, with or without a prefix. Within each policy, we kept settings within 0.01 \nd{} of its best development score and chose the one with the fewest initial input tokens. Ties favoured higher \nd{}, then recall, then stable configuration ID. This criterion did not optimize edit latency.
+
+For example, the best development anchor score was 0.70774 at 1,024 tokens with $k=4$. The selected configuration scored 0.70416, within the tolerance, and required fewer tokens. We froze the overall profile and three cap-specific profiles before held-out scoring.

@@ -1,0 +1,127 @@
+encoder,model,phase,query_variant,variant_id,method,context_cap,overlap,anchor_k,anchor_prefix,queries,chunks,ndcg@10,recall@10,hit_at_1,input_tokens,encoder_calls,encoding_groups,encode_seconds
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap1024-k4-prefix0,Content-Anchored,1024,,4,0,999,2324,0.20792054318198477,0.4034034034034034,0.06106106106106106,176858,44,629,4.5
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap1024-k4-prefix1,Content-Anchored,1024,,4,1,999,2324,0.4807447103517266,0.7837837837837838,0.22722722722722724,208867,45,641,5.36
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap1024-k8-prefix0,Content-Anchored,1024,,8,0,999,2324,0.2160782968272977,0.43043043043043044,0.057057057057057055,176516,34,440,4.86
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap1024-k8-prefix1,Content-Anchored,1024,,8,1,999,2324,0.44495404382225145,0.7457457457457457,0.2042042042042042,198827,35,446,5.41
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap2048-k4-prefix0,Content-Anchored,2048,,4,0,999,2324,0.2064163884092114,0.4004004004004004,0.06006006006006006,176818,47,609,4.77
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap2048-k4-prefix1,Content-Anchored,2048,,4,1,999,2324,0.4646773383160034,0.7607607607607607,0.21621621621621623,207480,48,615,5.56
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap2048-k8-prefix0,Content-Anchored,2048,,8,0,999,2324,0.2122586895371973,0.42542542542542544,0.05305305305305305,176424,39,394,5.56
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap2048-k8-prefix1,Content-Anchored,2048,,8,1,999,2324,0.40660609775414724,0.6956956956956957,0.17517517517517517,196032,41,395,6.14
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap512-k4-prefix0,Content-Anchored,512,,4,0,999,2324,0.21707312634559917,0.41541541541541543,0.06506506506506507,177100,48,750,3.99
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap512-k4-prefix1,Content-Anchored,512,,4,1,999,2324,0.5468023876869724,0.8738738738738738,0.2602602602602603,215895,50,783,4.83
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap512-k8-prefix0,Content-Anchored,512,,8,0,999,2324,0.2281019917836128,0.44844844844844844,0.06406406406406406,176834,38,599,4.06
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,content_anchored-cap512-k8-prefix1,Content-Anchored,512,,8,1,999,2324,0.534018025182975,0.8628628628628628,0.25225225225225223,208261,41,634,4.74
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,late,Full Late,,,,,999,2324,0.2658628211298592,0.5505505505505506,0.06506506506506507,175866,53,115,7.84
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,local_contextual-cap1024,Local Contextual,1024,,,,999,2324,0.2137105680925559,0.42242242242242245,0.05905905905905906,508643,148,2324,11.1
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,local_contextual-cap2048,Local Contextual,2048,,,,999,2324,0.2137598913200259,0.42242242242242245,0.05905905905905906,515541,151,2324,11.41
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,local_contextual-cap512,Local Contextual,512,,,,999,2324,0.21342299190681616,0.4214214214214214,0.05805805805805806,471090,145,2310,9.95
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,long_late-cap1024-overlap128,Long Late,1024,128,,,999,2324,0.2735224388535936,0.5555555555555556,0.07307307307307308,191986,79,239,7.33
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,long_late-cap1024-overlap256,Long Late,1024,256,,,999,2324,0.27245388232004747,0.5595595595595596,0.06906906906906907,210180,79,248,7.74
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,long_late-cap2048-overlap256,Long Late,2048,256,,,999,2324,0.2659734017643163,0.5505505505505506,0.06506506506506507,184896,53,150,10.31
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,long_late-cap2048-overlap512,Long Late,2048,512,,,999,2324,0.26644241453071127,0.5555555555555556,0.06306306306306306,194884,55,152,10.67
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,long_late-cap512-overlap128,Long Late,512,128,,,999,2324,0.2767079326620967,0.5425425425425425,0.08308308308308308,219456,117,470,5.87
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,long_late-cap512-overlap64,Long Late,512,64,,,999,2324,0.2794020430294956,0.5495495495495496,0.08308308308308308,195904,117,438,5.51
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,naive,Independent,,,,,999,2324,0.25398909309115697,0.43743743743743746,0.08608608608608609,176878,121,1916,3.82
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,naive_prefix,Independent + Prefix,,,,,999,2324,0.6269472452460717,0.8988988988988988,0.3663663663663664,294908,147,2322,6.25
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,sticky-cap1024,Sticky ID Groups,1024,,,,999,2324,0.27818659453013034,0.5565565565565566,0.07607607607607608,176110,25,237,5.53
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,sticky-cap2048,Sticky ID Groups,2048,,,,999,2324,0.26536236689436976,0.5425425425425425,0.06706706706706707,175940,39,152,7.31
+jina,jinaai/jina-embeddings-v2-small-en,development,primary,sticky-cap512,Sticky ID Groups,512,,,,999,2324,0.2725356805167943,0.5195195195195195,0.08808808808808809,176528,29,446,4.16
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,content_anchored-cap1024-k4-prefix1,Content-Anchored,1024,,4,1,1577,3413,0.49339173644146367,0.771718452758402,0.24793912492073558,316933,67,953,8.06
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,content_anchored-cap2048-k4-prefix1,Content-Anchored,2048,,4,1,1577,3413,0.47581100981609864,0.7495244134432467,0.23715916296766013,314066,70,901,8.58
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,content_anchored-cap512-k4-prefix1,Content-Anchored,512,,4,1,1577,3413,0.5463650761005887,0.8516169942929613,0.27520608750792647,328275,75,1170,7.44
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,late,Full Late,,,,,1577,3413,0.26868504759756096,0.5237793278376665,0.0818008877615726,265525,80,171,12.22
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,local_contextual-cap1024,Local Contextual,1024,,,,1577,3413,0.19831730042646087,0.37856689917564995,0.060240963855421686,771444,218,3412,17.3
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,local_contextual-cap2048,Local Contextual,2048,,,,1577,3413,0.19835290303344522,0.37856689917564995,0.060240963855421686,777788,220,3412,17.68
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,local_contextual-cap512,Local Contextual,512,,,,1577,3413,0.20068102735362636,0.38173747622067217,0.06277742549143944,704266,213,3399,14.87
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,long_late-cap1024-overlap128,Long Late,1024,128,,,1577,3413,0.2740995793823898,0.5256816740646798,0.08750792644261256,290099,125,362,11.14
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,long_late-cap2048-overlap256,Long Late,2048,256,,,1577,3413,0.26863120454808764,0.518706404565631,0.08433734939759036,279457,80,225,15.47
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,long_late-cap512-overlap64,Long Late,512,64,,,1577,3413,0.27468688798096885,0.5098287888395688,0.09194673430564362,295339,168,646,8.12
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,naive,Independent,,,,,1577,3413,0.23706617109192715,0.4032974001268231,0.08623969562460368,266663,175,2779,5.65
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,naive_prefix,Independent + Prefix,,,,,1577,3413,0.6103110531197545,0.8864933417882055,0.3493975903614458,447896,215,3410,9.22
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,sticky-cap1024,Sticky ID Groups,1024,,,,1577,3413,0.2738819708634437,0.5237793278376665,0.08877615726062144,265915,38,366,8.01
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,sticky-cap2048,Sticky ID Groups,2048,,,,1577,3413,0.268580778194267,0.5155358275206088,0.08623969562460368,265635,59,226,10.9
+jina,jinaai/jina-embeddings-v2-small-en,heldout,primary,sticky-cap512,Sticky ID Groups,512,,,,1577,3413,0.27030693101069414,0.5022194039315155,0.08687381103360811,266519,43,668,6.33
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap1024-k4-prefix0,Content-Anchored,1024,,4,0,999,2324,0.43243078696598536,0.6386386386386387,0.24324324324324326,184751,45,632,24.34
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap1024-k4-prefix0,Content-Anchored,1024,,4,0,999,2324,0.3931869941977419,0.5785785785785785,0.23023023023023023,184751,45,632,24.34
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap1024-k4-prefix1,Content-Anchored,1024,,4,1,999,2324,0.7387577180050603,0.8918918918918919,0.5725725725725725,218990,47,643,28.73
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap1024-k4-prefix1,Content-Anchored,1024,,4,1,999,2324,0.7113052903869682,0.9009009009009009,0.5135135135135135,218990,47,643,28.73
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap1024-k8-prefix0,Content-Anchored,1024,,8,0,999,2324,0.46345288185862693,0.6656656656656657,0.2752752752752753,184597,35,442,25.1
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap1024-k8-prefix0,Content-Anchored,1024,,8,0,999,2324,0.4189956573912889,0.6176176176176176,0.24624624624624625,184597,35,442,25.1
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap1024-k8-prefix1,Content-Anchored,1024,,8,1,999,2324,0.7365868422653955,0.8978978978978979,0.5605605605605606,208401,36,448,28.25
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap1024-k8-prefix1,Content-Anchored,1024,,8,1,999,2324,0.711825969268987,0.8988988988988988,0.5155155155155156,208401,36,448,28.25
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap2048-k4-prefix0,Content-Anchored,2048,,4,0,999,2324,0.4361275496128817,0.6436436436436437,0.24524524524524524,184729,47,610,25.03
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap2048-k4-prefix0,Content-Anchored,2048,,4,0,999,2324,0.3951431272235923,0.5775775775775776,0.23223223223223224,184729,47,610,25.03
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap2048-k4-prefix1,Content-Anchored,2048,,4,1,999,2324,0.733134380162305,0.8928928928928929,0.5655655655655656,217484,48,615,29.38
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap2048-k4-prefix1,Content-Anchored,2048,,4,1,999,2324,0.7051921926730703,0.9029029029029029,0.5065065065065065,217484,48,615,29.38
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap2048-k8-prefix0,Content-Anchored,2048,,8,0,999,2324,0.4686931024379673,0.6636636636636637,0.2822822822822823,184550,40,395,26.68
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap2048-k8-prefix0,Content-Anchored,2048,,8,0,999,2324,0.42655554217555,0.6216216216216216,0.2552552552552553,184550,40,395,26.68
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap2048-k8-prefix1,Content-Anchored,2048,,8,1,999,2324,0.7276789701497053,0.8938938938938938,0.5515515515515516,205444,43,395,29.6
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap2048-k8-prefix1,Content-Anchored,2048,,8,1,999,2324,0.700854603326765,0.8948948948948949,0.4994994994994995,205444,43,395,29.6
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap512-k4-prefix0,Content-Anchored,512,,4,0,999,2324,0.41746894640391147,0.6236236236236237,0.22822822822822822,184882,49,763,23.14
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap512-k4-prefix0,Content-Anchored,512,,4,0,999,2324,0.3792154525756685,0.5655655655655656,0.21621621621621623,184882,49,763,23.14
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap512-k4-prefix1,Content-Anchored,512,,4,1,999,2324,0.720351188172555,0.8788788788788788,0.5505505505505506,227181,51,800,28.56
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap512-k4-prefix1,Content-Anchored,512,,4,1,999,2324,0.6928033095060862,0.8818818818818819,0.4964964964964965,227181,51,800,28.56
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap512-k8-prefix0,Content-Anchored,512,,8,0,999,2324,0.43403270564715,0.6336336336336337,0.25125125125125125,184767,39,612,23.44
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap512-k8-prefix0,Content-Anchored,512,,8,0,999,2324,0.39576590095449393,0.5835835835835835,0.23323323323323322,184767,39,612,23.44
+colbert,illuin-conteb/modern-colbert-insent,development,primary,content_anchored-cap512-k8-prefix1,Content-Anchored,512,,8,1,999,2324,0.7138883675924544,0.8778778778778779,0.5355355355355356,219334,42,654,27.76
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,content_anchored-cap512-k8-prefix1,Content-Anchored,512,,8,1,999,2324,0.6877846179689897,0.8728728728728729,0.4854854854854855,219334,42,654,27.76
+colbert,illuin-conteb/modern-colbert-insent,development,primary,late,Full Late,,,,,999,2324,0.6927331465847609,0.8798798798798799,0.4954954954954955,184270,55,115,33.84
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,late,Full Late,,,,,999,2324,0.6711508895026036,0.8798798798798799,0.46146146146146144,184270,55,115,33.84
+colbert,illuin-conteb/modern-colbert-insent,development,primary,local_contextual-cap1024,Local Contextual,1024,,,,999,2324,0.3822857905464665,0.5795795795795796,0.2002002002002002,530115,149,2324,65.86
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,local_contextual-cap1024,Local Contextual,1024,,,,999,2324,0.32739180484849206,0.5085085085085085,0.16416416416416416,530115,149,2324,65.86
+colbert,illuin-conteb/modern-colbert-insent,development,primary,local_contextual-cap2048,Local Contextual,2048,,,,999,2324,0.3836953534008029,0.5805805805805806,0.2022022022022022,537426,151,2324,67.11
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,local_contextual-cap2048,Local Contextual,2048,,,,999,2324,0.3280361238400354,0.5075075075075075,0.16516516516516516,537426,151,2324,67.11
+colbert,illuin-conteb/modern-colbert-insent,development,primary,local_contextual-cap512,Local Contextual,512,,,,999,2324,0.38149983147340966,0.5795795795795796,0.1991991991991992,488529,145,2310,60.1
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,local_contextual-cap512,Local Contextual,512,,,,999,2324,0.3261107940475834,0.5035035035035035,0.16616616616616617,488529,145,2310,60.1
+colbert,illuin-conteb/modern-colbert-insent,development,primary,long_late-cap1024-overlap128,Long Late,1024,128,,,999,2324,0.620915353962994,0.8088088088088088,0.42842842842842843,201044,83,248,35.04
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,long_late-cap1024-overlap128,Long Late,1024,128,,,999,2324,0.5981231335612198,0.8028028028028028,0.4034034034034034,201044,83,248,35.04
+colbert,illuin-conteb/modern-colbert-insent,development,primary,long_late-cap1024-overlap256,Long Late,1024,256,,,999,2324,0.6185198584088768,0.8088088088088088,0.4264264264264264,219104,83,254,35.88
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,long_late-cap1024-overlap256,Long Late,1024,256,,,999,2324,0.593114399587712,0.7937937937937938,0.3993993993993994,219104,83,254,35.88
+colbert,illuin-conteb/modern-colbert-insent,development,primary,long_late-cap2048-overlap256,Long Late,2048,256,,,999,2324,0.6736063133273138,0.8578578578578578,0.47847847847847846,194590,57,155,41.24
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,long_late-cap2048-overlap256,Long Late,2048,256,,,999,2324,0.6520497355337813,0.8608608608608609,0.44544544544544545,194590,57,155,41.24
+colbert,illuin-conteb/modern-colbert-insent,development,primary,long_late-cap2048-overlap512,Long Late,2048,512,,,999,2324,0.6744095067350891,0.8558558558558559,0.4804804804804805,204830,57,155,41.35
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,long_late-cap2048-overlap512,Long Late,2048,512,,,999,2324,0.654102109380548,0.8628628628628628,0.44744744744744747,204830,57,155,41.35
+colbert,illuin-conteb/modern-colbert-insent,development,primary,long_late-cap512-overlap128,Long Late,512,128,,,999,2324,0.5206748545042751,0.7277277277277278,0.3303303303303303,230572,118,493,32.83
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,long_late-cap512-overlap128,Long Late,512,128,,,999,2324,0.4868994371982491,0.6836836836836837,0.3133133133133133,230572,118,493,32.83
+colbert,illuin-conteb/modern-colbert-insent,development,primary,long_late-cap512-overlap64,Long Late,512,64,,,999,2324,0.5260629648168622,0.7357357357357357,0.33733733733733734,205148,118,453,30.3
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,long_late-cap512-overlap64,Long Late,512,64,,,999,2324,0.49300264029696855,0.6836836836836837,0.32232232232232233,205148,118,453,30.3
+colbert,illuin-conteb/modern-colbert-insent,development,primary,naive,Independent,,,,,999,2324,0.3669560015431727,0.5595595595595596,0.19519519519519518,183337,121,1916,23.01
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,naive,Independent,,,,,999,2324,0.3154770173759487,0.4974974974974975,0.16016016016016016,183337,121,1916,23.01
+colbert,illuin-conteb/modern-colbert-insent,development,primary,naive_prefix,Independent + Prefix,,,,,999,2324,0.6453161063489179,0.8398398398398398,0.4444444444444444,309263,147,2322,37.89
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,naive_prefix,Independent + Prefix,,,,,999,2324,0.596391689584532,0.8188188188188188,0.38038038038038036,309263,147,2322,37.89
+colbert,illuin-conteb/modern-colbert-insent,development,primary,sticky-cap1024,Sticky ID Groups,1024,,,,999,2324,0.6071120133185418,0.7967967967967968,0.4184184184184184,184396,27,241,25.85
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,sticky-cap1024,Sticky ID Groups,1024,,,,999,2324,0.581148363863393,0.7817817817817818,0.3893893893893894,184396,27,241,25.85
+colbert,illuin-conteb/modern-colbert-insent,development,primary,sticky-cap2048,Sticky ID Groups,2048,,,,999,2324,0.6724110553071576,0.8568568568568569,0.47647647647647645,184308,44,153,30.19
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,sticky-cap2048,Sticky ID Groups,2048,,,,999,2324,0.6504117113355115,0.8568568568568569,0.44544544544544545,184308,44,153,30.19
+colbert,illuin-conteb/modern-colbert-insent,development,primary,sticky-cap512,Sticky ID Groups,512,,,,999,2324,0.5008435402194064,0.7077077077077077,0.3173173173173173,184614,30,459,23.57
+colbert,illuin-conteb/modern-colbert-insent,development,expanded,sticky-cap512,Sticky ID Groups,512,,,,999,2324,0.4628284591632195,0.6636636636636637,0.2902902902902903,184614,30,459,23.57
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,content_anchored-cap1024-k8-prefix1,Content-Anchored,1024,,8,1,1577,3413,0.7106148060268234,0.8801521876981611,0.5250475586556753,314967,53,644,42.02
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,content_anchored-cap1024-k8-prefix1,Content-Anchored,1024,,8,1,1577,3413,0.6865931097999581,0.8719086873811034,0.49461001902346224,314967,53,644,42.02
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,content_anchored-cap2048-k8-prefix1,Content-Anchored,2048,,8,1,1577,3413,0.704812841930023,0.8776157260621433,0.518706404565631,309919,62,556,44.14
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,content_anchored-cap2048-k8-prefix1,Content-Anchored,2048,,8,1,1577,3413,0.6819140434007359,0.87000634115409,0.4933417882054534,309919,62,556,44.14
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,content_anchored-cap512-k8-prefix1,Content-Anchored,512,,8,1,1577,3413,0.7021137751028123,0.8719086873811034,0.5212428662016487,331956,61,960,41.52
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,content_anchored-cap512-k8-prefix1,Content-Anchored,512,,8,1,1577,3413,0.677034250289267,0.8623969562460367,0.4850982878883957,331956,61,960,41.52
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,late,Full Late,,,,,1577,3413,0.6698393012406466,0.8623969562460367,0.46163601775523144,278658,82,171,52.03
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,late,Full Late,,,,,1577,3413,0.6423355439352216,0.8427393785668992,0.4394419784400761,278658,82,171,52.03
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,local_contextual-cap1024,Local Contextual,1024,,,,1577,3413,0.31593143121639444,0.5034876347495244,0.15282181357006974,804550,219,3412,99.21
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,local_contextual-cap1024,Local Contextual,1024,,,,1577,3413,0.2745912421853884,0.44514901712111604,0.13253012048192772,804550,219,3412,99.21
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,local_contextual-cap2048,Local Contextual,2048,,,,1577,3413,0.31633814883327677,0.5047558655675333,0.15282181357006974,812097,220,3412,100.37
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,local_contextual-cap2048,Local Contextual,2048,,,,1577,3413,0.2746405525307147,0.4457831325301205,0.13253012048192772,812097,220,3412,100.37
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,local_contextual-cap512,Local Contextual,512,,,,1577,3413,0.31105365240072713,0.49714648065948003,0.15028535193405199,729474,214,3394,88.85
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,local_contextual-cap512,Local Contextual,512,,,,1577,3413,0.27095719129583495,0.4375396322130628,0.13253012048192772,729474,214,3394,88.85
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,long_late-cap1024-overlap128,Long Late,1024,128,,,1577,3413,0.5871574768224374,0.7685478757133798,0.39949270767279643,304660,128,373,52.63
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,long_late-cap1024-overlap128,Long Late,1024,128,,,1577,3413,0.5620580560303451,0.7482561826252377,0.38300570703868103,304660,128,373,52.63
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,long_late-cap2048-overlap256,Long Late,2048,256,,,1577,3413,0.6492256362004339,0.8376664552948636,0.4476854787571338,292848,82,226,60.03
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,long_late-cap2048-overlap256,Long Late,2048,256,,,1577,3413,0.6254589655115157,0.8243500317057705,0.42866201648700064,292848,82,226,60.03
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,long_late-cap512-overlap64,Long Late,512,64,,,1577,3413,0.47609055990734817,0.6702599873176919,0.2967660114140774,309978,175,681,45.41
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,long_late-cap512-overlap64,Long Late,512,64,,,1577,3413,0.4411788049784123,0.6182625237793279,0.28408370323398857,309978,175,681,45.41
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,naive,Independent,,,,,1577,3413,0.30329759196327133,0.4850982878883957,0.14521242866201647,276974,175,2779,33.98
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,naive,Independent,,,,,1577,3413,0.25133399761595354,0.4064679771718453,0.11984781230183894,276974,175,2779,33.98
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,naive_prefix,Independent + Prefix,,,,,1577,3413,0.6229738136604901,0.8142041851616995,0.4318325935320228,468720,215,3410,56.83
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,naive_prefix,Independent + Prefix,,,,,1577,3413,0.5677202326901828,0.7736207989854154,0.3677869372225745,468720,215,3410,56.83
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,sticky-cap1024,Sticky ID Groups,1024,,,,1577,3413,0.575446418789786,0.7564996829422955,0.39315155358275206,278858,41,371,38.71
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,sticky-cap1024,Sticky ID Groups,1024,,,,1577,3413,0.5478078237896417,0.7279644895370958,0.37412809131261887,278858,41,371,38.71
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,sticky-cap2048,Sticky ID Groups,2048,,,,1577,3413,0.64460441885559,0.8325935320228282,0.4419784400760938,278714,67,227,44.92
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,sticky-cap2048,Sticky ID Groups,2048,,,,1577,3413,0.6230685578279757,0.8199112238427394,0.4273937856689918,278714,67,227,44.92
+colbert,illuin-conteb/modern-colbert-insent,heldout,primary,sticky-cap512,Sticky ID Groups,512,,,,1577,3413,0.44229217590311554,0.631578947368421,0.2656943563728599,279185,45,698,35.27
+colbert,illuin-conteb/modern-colbert-insent,heldout,expanded,sticky-cap512,Sticky ID Groups,512,,,,1577,3413,0.4082025335228913,0.5783132530120482,0.25554850982878885,279185,45,698,35.27

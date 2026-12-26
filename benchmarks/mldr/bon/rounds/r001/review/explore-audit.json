@@ -1,0 +1,50 @@
+[
+  {
+    "seat": "A1",
+    "received_files": 32,
+    "submission": "9d5344dec16291b7295d3cb59bea0fae2cc0b3980170a3d6e22a1bd6211e5284",
+    "report": "1da16c2928f08e53e712a3eb98785f4e43ea1c8d7fc469db53275c206dbf4ae4",
+    "replay": "e42f256e24a38bfa2963f1919c31780b02de2485ea3e5b497306387caa9fbf74",
+    "rows": 4396
+  },
+  {
+    "seat": "A2",
+    "received_files": 11,
+    "submission": "86070382ca2b289909d593ce284d49dc595e3a3ac78a939dfae1b3b591f5d824",
+    "report": "71cec0bc490061c8385e3c097b3ca471f7f861f1ab8814c3b6b26443ac69cc98",
+    "replay": "832347f715cc2160b95d8be2e696acc6e3a8e3cb53aa712930f8b4e51be2ea72",
+    "rows": 4396
+  },
+  {
+    "seat": "A3",
+    "received_files": 9,
+    "submission": "732395b27a86fa00cc321de73c8ea7c3fdfe916bdac6467eb142954f806b225d",
+    "report": "01837b76aa0e4f7dbea52a8e4a559c74b50285ddf91ed295466c94c999c1be7a",
+    "replay": "0cb8fec789caa8b534540e5c5695a033d0086c3f277b1d9a4f714f8e7da4db7e",
+    "rows": 4396
+  },
+  {
+    "seat": "A4",
+    "received_files": 30,
+    "submission": "c863e7b0da1264324f28aee40aad5520ccbd2e159b95058e53402d198d72bd30",
+    "report": "bb69389b8dda4d21db3b4f4099d960df9db0f1aea9c6c2dd59a4a4e520eedbd0",
+    "replay": "196d99c760575a7661dfc162da13486825b45075a182ec703dba5e54ead00a6a",
+    "rows": 4396
+  },
+  {
+    "seat": "A5",
+    "received_files": 8,
+    "submission": "02a69b56649f95271f049cda30090f57535f3bfd02f1aa62e5680078cf8a96e4",
+    "report": "01e72f43c222ddf792c36ec7d2c029292b7d70ce250b1af7a1edbd6478a6cb28",
+    "replay": "08143ef7ee06eadaf4e496aa4047b22ea6fc72e9ca622463876ff7a174b30fe4",
+    "rows": 4396
+  },
+  {
+    "seat": "A6",
+    "received_files": 10,
+    "submission": "0bf5b1dd655f56b7e5bbfbf37b782b252ef681e07ea6702267e6a8d09ed345f9",
+    "report": "135d101ed6c3b002fbc984be2ecc4c5c258129689fed3cd98c1c72f310cf438e",
+    "replay": "5b99eb6ea80c8afc2b5a81da0f69b113f4bd53dfcbcee066145b43a5be49b421",
+    "rows": 4396
+  }
+]

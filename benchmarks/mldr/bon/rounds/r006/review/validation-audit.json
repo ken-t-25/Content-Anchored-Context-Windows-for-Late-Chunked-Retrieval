@@ -1,0 +1,17 @@
+{
+  "stage": "validation",
+  "counts": {
+    "all": 1465,
+    "opening": 653,
+    "body": 812,
+    "gate_on": 827,
+    "gate_off": 638
+  },
+  "source_overlap": 0,
+  "checked_official_pairs": 15,
+  "native_chunks": 219987,
+  "seed_inversions": 3,
+  "max_inversion": 3.5762786865234375e-07,
+  "all_requests_and_rankings_match": true,
+  "signatures_checked": true
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "prefix": "csc2508/bon/source/v1/",
+  "proportions": [
+    60,
+    20,
+    20
+  ],
+  "unit": "source_doc_id",
+  "upstream": "MLDR train",
+  "previously_seen": true,
+  "excluded": {
+    "calibration": 256,
+    "pilot": 1024
+  },
+  "index_sha256": "56f2b83ada9545936df3211b4f6ee9be2eee11d24eb67a460c8ca90dab0a1b25",
+  "archive_sha256": "c83e33869db8472290862b2616de88bd0a4547db88f189f87e8acb81fef7ccd8",
+  "parts": {
+    "confirmation": {
+      "sources": 1465,
+      "queries": 1465,
+      "membership_sha256": "c914b83c7183afc689ca1dda50e1015a767e09dbde42a9adb4d28294baeac685",
+      "rows_sha256": "e7349a79a9c7c15fc5779cfacbaaa2b3ca5bf7e477f16687ac67d4f641d5d3f1"
+    },
+    "explore": {
+      "sources": 4396,
+      "queries": 4396,
+      "membership_sha256": "1ef52a0f7daac525a2a2ebd5337e26fdaa865341427e8f80c4cb8e0ca1b736da",
+      "rows_sha256": "c568e0e1345836ec725d30e4de487267b942f4e0d0b80b65e6f966edabbf8e47"
+    },
+    "validation": {
+      "sources": 1465,
+      "queries": 1465,
+      "membership_sha256": "8caf2c6090978e8cb14495f8c9bf275db5150a2637382886dd2ed73b3fe30983",
+      "rows_sha256": "38ce7464b4f4f62b34499684b986d91cfba49d01478b84819a5ac936afddf427"
+    }
+  }
+}

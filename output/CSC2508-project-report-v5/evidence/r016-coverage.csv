@@ -1,0 +1,13 @@
+dataset,arm,base,group,n,sources,original_first,wins,losses,total_effect
+mldr-heldout,head,ca,changed_gold,11,11,7,4,0,0.014842819277162068
+mldr-heldout,head,ca,other_gold,89,89,70,0,1,-0.003690702464285425
+mldr-heldout,A1,ca,changed_gold,13,13,9,4,0,0.014842819277162068
+mldr-heldout,A1,ca,other_gold,87,87,68,0,2,-0.0038693870297614704
+mldr-heldout,A1,head,changed_gold,2,2,2,0,0,0.0
+mldr-heldout,A1,head,other_gold,98,98,77,0,1,-0.0001786845654760455
+covid-qa,head,ca,changed_gold,0,0,0,0,0,0.0
+covid-qa,head,ca,other_gold,1111,112,572,0,0,0.0
+covid-qa,A1,ca,changed_gold,16,9,6,6,3,0.002202607627145451
+covid-qa,A1,ca,other_gold,1095,112,566,3,15,-0.000882802624860734
+covid-qa,A1,head,changed_gold,16,9,6,6,3,0.002202607627145451
+covid-qa,A1,head,other_gold,1095,112,566,3,15,-0.000882802624860734

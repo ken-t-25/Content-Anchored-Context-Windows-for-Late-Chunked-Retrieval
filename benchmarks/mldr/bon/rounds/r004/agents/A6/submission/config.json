@@ -1,0 +1,11 @@
+{
+  "primary": "final",
+  "controls": ["H", "K100", "closed", "G"],
+  "open_gap_lte": 0.025,
+  "extra_neighbors": 4,
+  "document_start_bonus": 0.06,
+  "closed_margin": 0.03,
+  "open_branch": "H",
+  "closed_branch": "closed",
+  "ties": "raw key order"
+}

@@ -1,0 +1,2 @@
+method,reference,delta,ci_low,ci_high,improved,worsened,equal,rescued,lost,rank_contribution,coverage_contribution,to_first,from_first,delta_tokens
+A3,gap_same_rate,-0.0003169617628985641,-0.0013651877133105802,0.00033602926260630964,2,2,1461,0,0,-0.0003169617628985641,0.0,0,1,10.873037542662116

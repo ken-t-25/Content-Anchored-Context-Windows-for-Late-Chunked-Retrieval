@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 716" width="1220" height="716" role="img" aria-labelledby="title desc">
+<title id="title">Update costs by edit type on MLDR</title>
+<desc id="desc">Content-Anchored and position replay begin with identical groups. Compared with replay, Content-Anchored refreshes more tokens after a replacement and fewer after an insertion or its reversal.</desc>
+<rect width="1220" height="716" fill="white"/>
+<g style="font-family:Arial, Helvetica, sans-serif;font-variant-numeric:tabular-nums">
+<text x="40.00" y="39" font-size="15" fill="#007566" font-weight="700" text-anchor="start">CSC2508    /    MLDR     ·     PHASE 3     /     4,096-TOKEN CAP</text>
+<text x="40.00" y="87" font-size="36" fill="#142b42" font-weight="700" text-anchor="start">The cost of content anchoring depends on the edit</text>
+<text x="40.00" y="121" font-size="20" fill="#496077" font-weight="400" text-anchor="start">Both policies start with identical groups. After an edit, replay keeps the original anchor positions.</text>
+<rect x="40.00" y="151" width="17.00" height="14" fill="#007566" rx="2"/>
+<text x="66.00" y="164" font-size="17" fill="#142b42" font-weight="600" text-anchor="start">Content-Anchored</text>
+<rect x="253.00" y="151" width="17.00" height="14" fill="#7089a1" rx="2"/>
+<text x="280.00" y="164" font-size="17" fill="#142b42" font-weight="600" text-anchor="start">Position replay</text>
+<line x1="40.00" y1="187" x2="1180.00" y2="187" stroke="#D4DFE6" stroke-width="1"/>
+<text x="40.00" y="220" font-size="18" fill="#142b42" font-weight="700" text-anchor="start">Edit</text>
+<text x="261.00" y="220" font-size="18" fill="#142b42" font-weight="700" text-anchor="start">Mean tokens refreshed</text>
+<text x="772.00" y="220" font-size="18" fill="#142b42" font-weight="700" text-anchor="start">Paired difference in tokens</text>
+<text x="1173.00" y="220" font-size="18" fill="#142b42" font-weight="700" text-anchor="end">Change</text>
+<rect x="25.00" y="530" width="1170.00" height="88" fill="#eef6f5" rx="7"/>
+<line x1="261.00" y1="261" x2="261.00" y2="608" stroke="#D4DFE6" stroke-width="1"/>
+<text x="261.00" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">0</text>
+<line x1="374.00" y1="261" x2="374.00" y2="608" stroke="#D4DFE6" stroke-width="1"/>
+<text x="374.00" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">500</text>
+<line x1="487.00" y1="261" x2="487.00" y2="608" stroke="#D4DFE6" stroke-width="1"/>
+<text x="487.00" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">1,000</text>
+<line x1="600.00" y1="261" x2="600.00" y2="608" stroke="#D4DFE6" stroke-width="1"/>
+<text x="600.00" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">1,500</text>
+<line x1="804.80" y1="264" x2="804.80" y2="304" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="804.80" y1="355" x2="804.80" y2="395" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="804.80" y1="446" x2="804.80" y2="486" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="804.80" y1="537" x2="804.80" y2="577" stroke="#D4DFE6" stroke-width="1"/>
+<text x="804.80" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">−600</text>
+<line x1="907.40" y1="264" x2="907.40" y2="304" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="907.40" y1="355" x2="907.40" y2="395" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="907.40" y1="446" x2="907.40" y2="486" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="907.40" y1="537" x2="907.40" y2="577" stroke="#D4DFE6" stroke-width="1"/>
+<text x="907.40" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">−300</text>
+<line x1="1010.00" y1="264" x2="1010.00" y2="304" stroke="#496077" stroke-width="1.3"/>
+<line x1="1010.00" y1="355" x2="1010.00" y2="395" stroke="#496077" stroke-width="1.3"/>
+<line x1="1010.00" y1="446" x2="1010.00" y2="486" stroke="#496077" stroke-width="1.3"/>
+<line x1="1010.00" y1="537" x2="1010.00" y2="577" stroke="#496077" stroke-width="1.3"/>
+<text x="1010.00" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">0</text>
+<line x1="1078.40" y1="264" x2="1078.40" y2="304" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="1078.40" y1="355" x2="1078.40" y2="395" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="1078.40" y1="446" x2="1078.40" y2="486" stroke="#D4DFE6" stroke-width="1"/>
+<line x1="1078.40" y1="537" x2="1078.40" y2="577" stroke="#D4DFE6" stroke-width="1"/>
+<text x="1078.40" y="250" font-size="14" fill="#496077" font-weight="400" text-anchor="middle">+200</text>
+<text x="40.00" y="298" font-size="20" fill="#142b42" font-weight="700" text-anchor="start">Replacement</text>
+<text x="40.00" y="321" font-size="15" fill="#496077" font-weight="400" text-anchor="start">Same token count</text>
+<rect x="261.00" y="280" width="268.35" height="16" fill="#007566" rx="2"/>
+<text x="538.35" y="294" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,187</text>
+<rect x="261.00" y="306" width="243.36" height="16" fill="#7089a1" rx="2"/>
+<text x="513.36" y="320" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,077</text>
+<line x1="1035.11" y1="291" x2="1062.40" y2="291" stroke="#ab441a" stroke-width="3"/>
+<line x1="1035.11" y1="284" x2="1035.11" y2="298" stroke="#ab441a" stroke-width="2"/>
+<line x1="1062.40" y1="284" x2="1062.40" y2="298" stroke="#ab441a" stroke-width="2"/>
+<circle cx="1047.81" cy="291" r="6.7" stroke="white" stroke-width="1.5" fill="#ab441a"/>
+<text x="907.00" y="322" font-size="16" fill="#142b42" font-weight="600" text-anchor="middle">+111   [+73, +153]</text>
+<text x="1173.00" y="308" font-size="20" fill="#ab441a" font-weight="700" text-anchor="end">+10.3%</text>
+<text x="40.00" y="389" font-size="20" fill="#142b42" font-weight="700" text-anchor="start">Insertion</text>
+<text x="40.00" y="412" font-size="15" fill="#496077" font-weight="400" text-anchor="start">Copy under a new ID</text>
+<rect x="261.00" y="371" width="284.32" height="16" fill="#007566" rx="2"/>
+<text x="554.32" y="385" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,258</text>
+<rect x="261.00" y="397" width="401.12" height="16" fill="#7089a1" rx="2"/>
+<text x="671.12" y="411" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,775</text>
+<line x1="795.99" y1="382" x2="870.20" y2="382" stroke="#007566" stroke-width="3"/>
+<line x1="795.99" y1="375" x2="795.99" y2="389" stroke="#007566" stroke-width="2"/>
+<line x1="870.20" y1="375" x2="870.20" y2="389" stroke="#007566" stroke-width="2"/>
+<circle cx="833.26" cy="382" r="6.7" stroke="white" stroke-width="1.5" fill="#007566"/>
+<text x="907.00" y="413" font-size="16" fill="#142b42" font-weight="600" text-anchor="middle">−517   [−626, −409]</text>
+<text x="1173.00" y="399" font-size="20" fill="#007566" font-weight="700" text-anchor="end">−29.1%</text>
+<text x="40.00" y="480" font-size="20" fill="#142b42" font-weight="700" text-anchor="start">Removal</text>
+<text x="40.00" y="503" font-size="15" fill="#496077" font-weight="400" text-anchor="start">Undo the insertion</text>
+<rect x="261.00" y="462" width="251.29" height="16" fill="#007566" rx="2"/>
+<text x="521.29" y="476" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,112</text>
+<rect x="261.00" y="488" width="368.12" height="16" fill="#7089a1" rx="2"/>
+<text x="638.12" y="502" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,629</text>
+<line x1="795.92" y1="473" x2="870.13" y2="473" stroke="#007566" stroke-width="3"/>
+<line x1="795.92" y1="466" x2="795.92" y2="480" stroke="#007566" stroke-width="2"/>
+<line x1="870.13" y1="466" x2="870.13" y2="480" stroke="#007566" stroke-width="2"/>
+<circle cx="833.21" cy="473" r="6.7" stroke="white" stroke-width="1.5" fill="#007566"/>
+<text x="907.00" y="504" font-size="16" fill="#142b42" font-weight="600" text-anchor="middle">−517   [−626, −409]</text>
+<text x="1173.00" y="490" font-size="20" fill="#007566" font-weight="700" text-anchor="end">−31.7%</text>
+<text x="40.00" y="571" font-size="20" fill="#142b42" font-weight="700" text-anchor="start">All edits</text>
+<text x="40.00" y="594" font-size="15" fill="#496077" font-weight="400" text-anchor="start">Equal shares</text>
+<rect x="261.00" y="553" width="267.99" height="16" fill="#007566" rx="2"/>
+<text x="537.99" y="567" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,186</text>
+<rect x="261.00" y="579" width="337.53" height="16" fill="#7089a1" rx="2"/>
+<text x="607.53" y="593" font-size="16" fill="#142b42" font-weight="600" text-anchor="start">1,494</text>
+<line x1="878.41" y1="564" x2="930.93" y2="564" stroke="#007566" stroke-width="3"/>
+<line x1="878.41" y1="557" x2="878.41" y2="571" stroke="#007566" stroke-width="2"/>
+<line x1="930.93" y1="557" x2="930.93" y2="571" stroke="#007566" stroke-width="2"/>
+<circle cx="904.76" cy="564" r="6.7" stroke="white" stroke-width="1.5" fill="#007566"/>
+<text x="907.00" y="595" font-size="16" fill="#142b42" font-weight="600" text-anchor="middle">−308   [−385, −231]</text>
+<text x="1173.00" y="581" font-size="20" fill="#007566" font-weight="700" text-anchor="end">−20.6%</text>
+<line x1="40.00" y1="641" x2="1180.00" y2="641" stroke="#D4DFE6" stroke-width="1"/>
+<text x="40.00" y="668" font-size="16" fill="#496077" font-weight="400" text-anchor="start">Differences are Content-Anchored minus replay. Whiskers show paired 95% bootstrap intervals across 100 sources.</text>
+<text x="40.00" y="694" font-size="16" fill="#496077" font-weight="400" text-anchor="start">Each source contributes three edit positions. Percentages compare means. Synthetic edits have no new relevance labels.</text>
+</g></svg>

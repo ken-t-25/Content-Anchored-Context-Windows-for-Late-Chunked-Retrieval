@@ -1,0 +1,44 @@
+\subsection{Scope and reproducibility}
+
+\topic{Evidence boundaries.}
+Section~\ref{sec:primary} is the prespecified Jina test on 100 original queries. The later controls and the InSeNT follow-up reuse sources. MLDR and COVID-QA shared no exact query, full document or labelled passage text with the 4,322-source exploration panel after case and whitespace normalization. This check cannot exclude near duplicates. Intervals are pointwise, without adjustment for selection.
+
+\topic{Primary runs.}
+We ran \code{jina-embeddings-v2-small-en} (revision \code{44e7d1d6}) in FP32 on a T4 with PyTorch 2.14.1 and Transformers 4.57.0. Document and query batches held up to 16 and 32 items, respectively. We audited 1,500 rankings across 15 test settings. The initial transfer, InSeNT and Football runs used Apple MPS. We reserved the published COVID-QA train split for transfer evaluation. We compare times only within a matched environment.
+
+\topic{Follow-up.}
+We used ModernColBERT with InSeNT (revision \code{0c5c10fc}) on one RTX 4090 in FP32, with PyTorch 2.14.1 and Transformers 4.57.6. We stored projected document tokens in FP16 and normalized them in FP32 for exact scoring. All 1,536 MLDR and 3,351 COVID-QA passages were eligible. No MLDR query and 14 COVID-QA queries exceeded the 32-token input. We resampled whole labelled sources (100 and 112, seed 0).
+
+\topic{Rebuild checks.}
+We audited the logs for 1,935 edits per index and repeated the edit sequences on six long documents on the GPU. The minimum token cosine against a cold rebuild exceeded 0.9999996 in this repeat. The text store passed 3,225 state checks. Empty edits caused zero encoder calls.
+
+\topic{Limits.}
+Insurance and manually audited retrieval after semantic edits remain open. The main comparisons cover English documents under model-specific length screens. A separate text-versus-token replication stopped before ranking after 11 of 24 GPU blocks. We exclude its partial output.
+
+\topic{Materials.}
+ConTEB \href{https://huggingface.co/datasets/illuin-conteb/mldr-conteb-train}{MLDR train} and \href{https://huggingface.co/datasets/illuin-conteb/mldr-conteb-eval}{evaluation} use revisions \code{b2748b9a} and \code{c92e3959}. We split \href{https://huggingface.co/datasets/illuin-conteb/football}{Football} revision \code{2284b321} ourselves. The source includes aggregate tables, figure inputs, checks and digests.
+
+\subsection{Limitations and future work}
+A replacement can erase the evidence supporting a label. To measure post-edit retrieval, reviewers should verify surviving answers and identify other valid passages before scoring the revised snapshots. The single-positive metric cannot distinguish another answer from a distractor. Few held-out MLDR documents require many encoding windows.
+
+We timed warm serial requests with exact search. Approximate search, concurrent requests and remote reads could change the balance between update and query costs. A useful next test would vary the cache budget and report how often an edit finds the preceding document's token outputs in memory.
+
+The 82\% crossover concerns replay alone. Even on replacements, anchors used 1,187.4 tokens per edit versus tuned Long Late's 2,294.8.
+
+% Start balancing in the left column of the last page.
+\balance
+\section{Conclusion}
+\topic{RQ1.}
+Independent minimized refresh work and led Jina development retrieval. Local Contextual averaged 18.69~ms per edit but repeated context at build time. Full Late and Long Late found 95 of 100 MLDR positives at more than 2,300 refreshed tokens per edit.
+
+\topic{RQ2.}
+Anchors saved 49.3\% of refresh tokens over tuned Long Late. Among Table~\ref{tab:main}'s seven selections, Independent, Local Contextual and anchors formed the frontier for \nd{} versus mean refresh tokens or time. The primary interval reached $-0.02333$, so we could not establish retention at the $-0.02$ margin.
+
+\topic{Transfer.}
+On Football, adding the lead helped Long Late at fixed 512/64. Retuning with the lead narrowed the Jina gap and reversed the ColBERT point estimate. On COVID-QA, a lead hurt Independent with Jina.
+
+\topic{After the follow-up.}
+On MLDR, CA+ with A1 scored 0.91132, compared with 0.90545 for Long Late with A1. On COVID-QA the order reversed (0.67251 versus 0.68542). Both paired intervals included zero. The reranker benefited both indexes, while CA+ retained its refresh savings.
+
+\topic{Design implication.}
+With fresh IDs, text anchors can reconstruct groups and save encoding. Every new key still needs a write. With persistent IDs, cuts tied to those IDs can protect the same suffixes. We found no unique advantage for raw text hashes. At a cap of 1,024, Sticky refreshed fewer tokens per MLDR edit than anchors (752 versus 822). At 2,048 the order reversed (1,490 versus 1,076). The choice depends on identifier stability, the context budget and the mix of edits.

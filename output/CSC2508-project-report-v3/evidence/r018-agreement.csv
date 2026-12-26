@@ -1,0 +1,13 @@
+dataset,method,n,order_changed,members_changed,ndcg_changed,ndcg_delta,max_position_score_error,max_reference_error
+mldr-heldout,CA+/plain,100,0,0,0,0.0,3.2625700298108552e-06,0.0
+mldr-heldout,CA+/A1,100,0,0,0,0.0,3.2625700298108552e-06,0.0
+mldr-heldout,CA+/A4,100,0,0,0,0.0,3.2625700298108552e-06,0.0
+mldr-heldout,LL/plain,100,0,0,0,0.0,4.667984811883223e-06,0.0
+mldr-heldout,LL/A1,100,0,0,0,0.0,4.667984811883223e-06,0.0
+mldr-heldout,LL/A4,100,0,0,0,0.0,4.667984811883223e-06,0.0
+covid-qa,CA+/plain,1111,0,0,0,0.0,8.58306884765625e-06,0.0
+covid-qa,CA+/A1,1111,0,0,0,0.0,8.58306884765625e-06,0.0
+covid-qa,CA+/A4,1111,0,0,0,0.0,8.58306884765625e-06,0.0
+covid-qa,LL/plain,1111,0,0,0,0.0,1.1097301136363637e-05,0.0
+covid-qa,LL/A1,1111,0,0,0,0.0,1.1097301136363637e-05,0.0
+covid-qa,LL/A4,1111,0,0,0,0.0,1.1097301136363637e-05,0.0

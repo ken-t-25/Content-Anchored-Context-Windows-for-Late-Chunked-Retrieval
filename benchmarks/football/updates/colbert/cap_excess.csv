@@ -1,0 +1,13 @@
+cap,policy,recorded_states,states_over_cap,documents_over_cap,max_tokens_over_cap
+cap1024,content_anchored,3570,53,19,12
+cap1024,local_contextual,3570,0,0,0
+cap1024,long_late,3570,0,0,0
+cap1024,sticky,3570,91,57,21
+cap2048,content_anchored,3570,22,8,19
+cap2048,local_contextual,3570,0,0,0
+cap2048,long_late,3570,0,0,0
+cap2048,sticky,3570,34,21,30
+cap512,content_anchored,3570,122,44,13
+cap512,local_contextual,3570,6,3,7
+cap512,long_late,3570,2,1,7
+cap512,sticky,3570,59,46,11

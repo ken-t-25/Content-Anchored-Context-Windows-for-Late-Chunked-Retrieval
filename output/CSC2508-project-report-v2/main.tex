@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.94in,right=0.94in,top=0.92in,bottom=0.93in,headheight=15pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,tabularx,graphicx,xcolor,fancyhdr,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{muted}{HTML}{455B6A}
+\definecolor{rulegray}{HTML}{BBC8D0}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+   pdftitle={Content-Anchored Context Windows for Late-Chunked Retrieval},
+   pdfauthor={Tianlei Pang and Kent Chen},pdfsubject={CSC2508 Advanced Data Systems, Fall 2026}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink} CSC2508\hspace{0.6em} Advanced Data Systems}
+\fancyhead[R]{\small\sffamily\color{muted} Fall 2026\hspace{1em} Project report}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted} Pang and Chen\hspace{1em} Draft 2\hspace{1em} 18 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\color{rulegray}\hrule height .4pt width\headwidth\vskip-.4pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\tabtitle}[1]{\refstepcounter{table}\par\smallskip{\small\sffamily\color{muted}\textbf{Table \thetable.} #1\par}\vspace{1pt}}
+\newcommand{\capfig}[1]{\refstepcounter{figure}\par{\small\sffamily\color{muted}\textbf{Figure \thefigure.} #1\par}}
+\newcommand{\note}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\plot}[1]{\par\smallskip\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\ca}{Content-Anchored}
+\newcommand{\nd}{nDCG@10}
+\newcommand{\rec}{Recall@10}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\emergencystretch=1em
+\raggedbottom
+\begin{document}
+\input{sections/01-problem}
+\clearpage
+\input{sections/02-method}
+\clearpage
+\input{sections/03-design}
+\clearpage
+\input{sections/04-retrieval}
+\clearpage
+\input{sections/05-updates}
+\clearpage
+\input{sections/05a-covid-qa}
+\clearpage
+\input{sections/05b-insent}
+\clearpage
+\input{sections/06-controls}
+\clearpage
+\input{sections/07-recovery}
+\clearpage
+\input{sections/08-diagnostics}
+\clearpage
+\input{sections/09-conclusions}
+\clearpage
+\input{sections/10-scope}
+\end{document}

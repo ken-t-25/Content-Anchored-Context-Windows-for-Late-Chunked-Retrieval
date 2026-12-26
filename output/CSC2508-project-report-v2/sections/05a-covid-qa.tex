@@ -1,0 +1,32 @@
+\section{Transfer to COVID-QA}
+
+Do the frozen MLDR settings carry over to another corpus? ConTEB COVID-QA~\cite{conteb,covidqa} pairs questions with native chunks of long scientific articles. We reused every setting from the MLDR development sweep and tuned nothing on COVID-QA. The 8,192-token screen excluded 3 of 115 documents and their 113 queries. This left 112 documents, 3,203 chunks and 998 queries from 109 source documents.
+
+For update cost we repeated the MLDR edit design: three histories per document, each a replacement, an insertion and the undo. Five further documents were excluded because an edited version would exceed the model limit. The remaining 107 documents had a median wrapped length of 4,759 tokens and produced 963 body edits per policy.
+
+\tabtitle{COVID-QA with the frozen MLDR settings. Quality uses the original corpus. Tokens and writes are per body edit.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Original corpus, 998 queries} & \multicolumn{2}{c}{963 body edits}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Policy & \nd{} & \rec{} & Tokens & Writes\\
+\midrule
+\textbf{Independent} & \textbf{0.51634} & \textbf{0.6543} & 99.7 & 0.67\\
+Independent + Prefix & 0.45148 & 0.5922 & 816.6 & 3.63\\
+Full Late & 0.39860 & 0.5621 & 4,524.0 & 28.01\\
+Long Late & 0.39572 & 0.5601 & 3,724.9 & 21.79\\
+Local Contextual & 0.40908 & 0.5812 & 973.4 & 2.22\\
+Sticky ID Groups & 0.39225 & 0.5581 & 2,974.9 & 18.50\\
+Content-Anchored & 0.38978 & 0.5571 & 1,450.2 & 8.95\\
+\bottomrule
+\end{tabular*}\par}
+
+\topic{Independent encoding retrieved best.}
+It scored 0.51634, while every contextual policy fell between 0.38978 and 0.40908. Even the 64-token lead prefix cost 0.065. \ca{} minus Long Late was $-0.00594$ $[-0.02318,+0.01332]$. This transfer interval is descriptive, since the $-0.02$ margin was defined for MLDR. On held-out MLDR, Full Late had scored slightly above Independent. With this encoder, the benefit of document context did not transfer. COVID-QA questions are usually answered by one local passage, and attending to a long article appears to dilute that signal.
+
+\topic{The maintenance saving grew.}
+\ca{} refreshed 1,450.2 tokens per edit and Long Late 3,724.9. The paired difference was $-2{,}274.6$ $[-2{,}512.1,-2{,}038.5]$, a 61.1\% saving against 49.3\% on MLDR. \ca{} also rewrote 58.9\% fewer vectors and made 22.3\% fewer calls. Long documents drive the increase. The 64 documents above 4,096 tokens saved 65.5\%, and the 43 that fit one window saved 49.5\%. Held-out MLDR had only seven such long documents. The seven documents without an anchor at $k=8$ saved just 4.2\%. As on MLDR, Sticky was cheaper at the 1,024 cap, with 756.9 versus 892.0 tokens.
+
+\topic{Correctness and timing.}
+All 14,445 no-ops made zero calls, writes or removals. Every update passed the ID, Sticky content and anchor partition checks. We verified agreement with fresh rebuilds on ten documents stratified by length, covering 3,150 updates, with a maximum absolute error of $1.56\times10^{-7}$. The other 97 documents were not rebuild-checked. These runs used one timed trial on a laptop GPU (Apple MPS), so we compare token and vector counts but not latency with the T4.

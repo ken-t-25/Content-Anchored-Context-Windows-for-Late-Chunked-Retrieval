@@ -1,0 +1,35 @@
+\section{Discussion}
+\topic{What counts as a write in a vector index?}
+Jina writes one vector per chunk. ColBERT~\cite{colbert} writes a matrix whose size depends on chunk length. A1 changes neither index. On COVID-QA it improved passage order for 0.43~ms per CA+ query.
+
+Warm refresh also needs token outputs. Keeping every initial MLDR anchor input warm would represent 234,646 token rows alongside 1,536 pooled Jina vectors. These are logical counts. Build time covers the search index. We measured neither peak memory nor the cost of populating or evicting a persistent cache.
+
+\subsection{Reconstructing groups from revised text}
+We traced two revisions each of 104 arXivEdits papers~\cite{jiang} without retrieval labels. Text anchors required 22.8\% fewer planned refresh tokens than Long Late and 2.8\% fewer than replay. Of 1,261 uniquely matched unchanged paragraphs that shifted position, 24.43\% kept their input and span with text anchors, 1.06\% with ordinal hashing and 25.69\% with token hashing.
+
+With fresh IDs, \emph{exact carry} preserves aliases by matching identical token sequences in occurrence order. Carry, text hashing and ordinal hashing each wrote all 7,604 targets across both revisions (73.12 per paper). Direct and sequential ingestion assigned different aliases, changing 1,047 of 3,941 final carry vectors by over $10^{-5}$ in some coordinate. None changed for text or ordinal marks. All passed their own rebuild checks.
+
+In a smaller MLDR training index (768 queries, 20,498 chunks), we removed an interior quarter of each source and restored it at once or in two steps, issuing fresh IDs. Exact carry changed the first result for 50 queries and top-ten membership for 392. Mean overlap was 92.88\%. The sequential minus direct \nd{} difference was $+0.00447$ $[-0.00226,+0.01155]$.
+
+On the same reduced candidate pool, hashing each chunk's token IDs scored 0.72984 for \nd{}, versus 0.71218 for its raw text. Text minus tokens was $-0.01766$ $[-0.03158,-0.00440]$. This single pair of hash settings does not establish a general ordering.
+
+\subsection{How close is the stateful alternative?}
+\begin{table}[tb]
+\caption{Mean refresh tokens on the same 900 edits. The last column counts histories in which Sticky's final partition differs from fresh packing after the inserted copy is removed.}
+\label{tab:sticky}
+\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Mean refreshed tokens per edit} & \\
+\cmidrule(lr){2-4}
+Cap & Long Late & Sticky & Anchor & Changed maps\\
+\midrule
+1,024 & 1,482.1 & 752.4 & 821.5 & 149 / 300\\
+2,048 & 1,940.6 & 1,490.1 & 1,076.1 & 93 / 300\\
+4,096 & 2,337.8 & 2,276.3 & 1,185.8 & 14 / 300\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At 1,024 tokens Sticky averaged 17.60~ms versus 19.11~ms for anchors (Table~\ref{tab:sticky}). It also scored above the selected Local policy (0.74690 versus 0.74141) at lower cost (752 versus 939 tokens). A changed map is valid but must be stored to reproduce the index.

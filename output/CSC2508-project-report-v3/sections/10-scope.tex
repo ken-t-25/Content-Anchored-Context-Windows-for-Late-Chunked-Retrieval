@@ -1,0 +1,40 @@
+\appendix
+\section{Scope and reproducibility}
+
+\topic{Evidence boundaries.}
+Section~\ref{sec:primary} is the prespecified Jina test on 100 original queries. The later controls and the InSeNT follow-up reuse sources. The two evaluation corpora shared no exact query, full document or labelled passage text with the 4,322-source exploration panel after case and whitespace normalization. This check does not rule out near duplicates. Intervals are pointwise, without adjustment for selection.
+
+\topic{Primary runs.}
+Jina v2 small English used FP32 on a T4, PyTorch 2.14.1 and Transformers 4.57.0, revision \code{44e7d1d6}, with document and query batches up to 16 and 32. We audited 1,500 rankings across 15 test settings. The original transfer and InSeNT runs used Apple MPS. The COVID-QA source split is called train, but we used it only for evaluation. We compare times only within a matched environment.
+
+\topic{Follow-up.}
+ModernColBERT with InSeNT used revision \code{0c5c10fc}, FP32 on one RTX 4090, PyTorch 2.14.1 and Transformers 4.57.6. We stored projected document tokens in FP16 and normalized them in FP32 for exact scoring. All 1,536 MLDR and 3,351 COVID-QA passages were eligible. No MLDR query and 14 COVID-QA queries exceeded the 32-token input. We resampled labelled sources (100 and 112) with seed 0, keeping each source intact.
+
+\topic{Rebuild checks.}
+We audited the logs for 1,935 edits per index and repeated the edit sequences on six long documents on the GPU. The minimum token cosine against a cold rebuild exceeded 0.9999996 in this repeat. The text store passed 3,225 state checks. Empty edits caused zero encoder calls.
+
+\topic{Limits.}
+Insurance and manually audited retrieval after semantic edits remain open. The main comparisons cover English documents under model-specific length screens. A separate text-versus-token replication stopped before ranking after 11 of 24 GPU blocks. We exclude its partial output.
+
+\topic{Materials.}
+ConTEB \href{https://huggingface.co/datasets/illuin-conteb/mldr-conteb-train}{MLDR train} and \href{https://huggingface.co/datasets/illuin-conteb/mldr-conteb-eval}{evaluation} use revisions \code{b2748b9a} and \code{c92e3959}. The source bundle includes aggregate tables, figure inputs, checks and input digests. Raw text and weights stay outside it.
+
+\begingroup
+\renewcommand{\refname}{References}
+\fontsize{9.4}{11.3}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.6pt}
+\setlength{\parskip}{0pt}
+\bibitem{chen} T.~Chen et al. \href{https://aclanthology.org/2024.emnlp-main.845/}{Dense X Retrieval: What Retrieval Granularity Should We Use?} EMNLP, 2024.
+\bibitem{late} M.~G\"unther et al. \href{https://arxiv.org/abs/2409.04701v3}{Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models}. arXiv:2409.04701, v3, 2025. Section 4.1, Table 2 and Algorithm 2.
+\bibitem{conteb} M.~Conti et al. \href{https://aclanthology.org/2025.emnlp-main.1150/}{Context is Gold to find the Gold Passage: Evaluating and Training Contextual Document Embeddings}. EMNLP, 2025.
+\bibitem{bian} Y.~Bian et al. \href{https://arxiv.org/abs/2610.31019}{Chunk Recomputation under Real Document Revisions: Measuring Update Cost and Retrieval Quality of Fixed, Recursive, and Content-Defined Chunking}. Preprint, 2026.
+\bibitem{caspari} L.~Caspari et al. \href{https://arxiv.org/abs/2608.16586}{When Is Complex Chunking Worth It? A Multi-Objective Evaluation of Chunking Methods at Scale}. Preprint, 2026.
+\bibitem{stead} Steadlith contributors. \href{https://steadlith.readthedocs.io/en/stable/algorithm/}{Content-defined chunking algorithm}. Software documentation.
+\bibitem{kara} KARA contributors. \href{https://github.com/mzakizadeh/kara}{A Python toolkit for efficient document updates in RAG systems}. Software repository.
+\bibitem{scifact} D.~Wadden et al. \href{https://aclanthology.org/2020.emnlp-main.609/}{Fact or Fiction: Verifying Scientific Claims}. EMNLP, 2020.
+\bibitem{covidqa} T.~M\"oller et al. \href{https://aclanthology.org/2020.nlpcovid19-acl.18/}{COVID-QA: A Question Answering Dataset for COVID-19}. NLP-COVID19 Workshop at ACL, 2020.
+\bibitem{colbert} O.~Khattab and M.~Zaharia. \href{https://arxiv.org/abs/2004.12832}{ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT}. SIGIR, 2020.
+\bibitem{jiang} C.~Jiang, W.~Xu and S.~Stevens. \href{https://aclanthology.org/2022.emnlp-main.641/}{arXivEdits: Understanding the Human Revision Process in Scientific Writing}. EMNLP, 2022.
+\end{thebibliography}
+\endgroup

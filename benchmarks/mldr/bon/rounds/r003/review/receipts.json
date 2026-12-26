@@ -1,0 +1,62 @@
+[
+  {
+    "seat": "A1",
+    "submission": "73d1e346590c934c891f074bedb8d056387ee823372cf68ecda4604d829f4dc1",
+    "report": "7b2c35f3e6df6e0fe63d8c6c0c13477b90b7467578cec9dad5ab3b137e6f37e0",
+    "n_files": 32,
+    "trials": 11,
+    "settings": 8,
+    "test_result": "7 passed in 0.77s",
+    "replay": "b0acbd7857f2acb3fba5ea7d1f75c19eb7441c00325f93d89eb5490075283b7d"
+  },
+  {
+    "seat": "A2",
+    "submission": "de8d2eaea02e7e9355c3a55acaeaa0a1cb2ab8f115ff6240d9c8c335a3c1c105",
+    "report": "39540c9005a98c2c9ae8047bbd5a7a403d793817a5a43aacace08869e6842697",
+    "n_files": 32,
+    "trials": 11,
+    "settings": 8,
+    "test_result": "10 passed in 2.03s",
+    "replay": "233f032032bacc1279337b4a3adb92c7ee7403b3508234276ca288173aacc095"
+  },
+  {
+    "seat": "A3",
+    "submission": "14fe5f219e56030cd6d5d00a6d0895ead786775adfc13f9590032b0d861b16d3",
+    "report": "96cfcd4765a3f561640d025ca93e59ebbe4f776e9e3c3768f09fb40ab36b3525",
+    "n_files": 32,
+    "trials": 11,
+    "settings": 8,
+    "test_result": "4 passed in 0.42s",
+    "replay": "90a92b078ed4dadf2129ee35c66fadad6c1bd239e8f23c87eb0d85a1c5a35821"
+  },
+  {
+    "seat": "A4",
+    "submission": "0d860f010b108c1295a0ce23cc03e2a4a71545067e7c67f92584d292cc2e26a9",
+    "report": "d202d98e8a417d23da4671fbca9ddf52050eacd3ea3bf1365f7c68a6c52150c1",
+    "n_files": 19,
+    "trials": 5,
+    "settings": 2,
+    "test_result": "5 passed in 22.93s",
+    "replay": "8f0ac786e1dca7cc4c2e7666cd00f21f19c70898bf9c574b067b9c8743c9beca"
+  },
+  {
+    "seat": "A5",
+    "submission": "e7d4d705d7dba553b32b44930ca56041715bf5b85ea004900cb42ab9d0bd93b5",
+    "report": "7f4b6220b7052a9063407935bde132a105a42f2011d3ae4714f654bcae7b148c",
+    "n_files": 34,
+    "trials": 11,
+    "settings": 8,
+    "test_result": "4 passed in 0.52s",
+    "replay": "e299d295de2423a9cf19617dcd930d68366eca936b6a7bdad953890f2654f218"
+  },
+  {
+    "seat": "A6",
+    "submission": "dc3faded817ade056bc271f8fc54e2a3600d543e42ae96c6f1c487c292afee1f",
+    "report": "ade0fbcf687d54f76adce92a41ab84fd3cf991d08edc0170548b735c393c31db",
+    "n_files": 23,
+    "trials": 8,
+    "settings": 1,
+    "test_result": "6 passed in 11.96s",
+    "replay": "81cb21c37744f31137c22448fa9f3b4d5aff86280ab1d1895e2df769644b0e70"
+  }
+]

@@ -1,0 +1,31 @@
+\section{When do downstream groups recover?}
+
+An unchanged anchor ends its group regardless of what came before it. If the remaining chunks, prefix and capacity are unchanged, both executions restart with an empty group and the same next chunk. Every later packing decision therefore agrees. A terminal anchor protects no further chunks, and capacity can happen to restore alignment earlier.
+
+\subsection{Testing deletion of original content}
+We independently removed each interior chunk of the 8,606 eligible training documents, giving 202,775 deletions per cap. Recovery requires a nonempty suffix of identical whole groups with the same retained IDs, token inputs and order. We counted downstream chunks before that suffix, counting to the end when no suffix recovered. This is structural accounting, with no encoder timing or relevance assumption.
+
+\tabtitle{Recovery after an interior deletion. Distance is in downstream chunks. Each deletion carries the same weight.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Cap & Recovered & Rate & Median distance & p95 & Maximum\\
+\midrule
+1,024 & 153,334 & 75.62\% & 4 & 14 & 50\\
+2,048 & 147,949 & 72.96\% & 4 & 15 & 54\\
+4,096 & 144,682 & 71.35\% & 4 & 16 & 54\\
+\bottomrule
+\end{tabular*}\par}
+
+All 143,042 deletions with a later unchanged nonterminal anchor recovered by that cut, including 18,094 deletions of an anchor itself. With no later anchor, only 1,506 of 52,292 deletions recovered at 4,096. When only a terminal anchor remained, 134 of 7,441 recovered. The longest observed disruption spanned 54 downstream chunks, or 7,199 tokens. The capacity limits the size of a single input. Propagation can still reach the end of a document.
+
+\subsection{Does the cut have to come from text?}
+At 4,096, hashing persistent chunk IDs recovered 70.95--71.07\% across three seeds. Position replay recovered only 1.71\%. Giving documents equal weight lowers the text-anchor rate to 62.02\%, because longer documents offer more chances to protect a suffix.
+
+We checked the mechanism on a T4 using 720 independent edits to 60 development sources. These included new insertions, deletions of original chunks and both equal- and variable-length replacements. Each began from the original cache. \ca{} rewrote zero of 4,416 protected vector occurrences. Replay rewrote 2,204. On insertions and deletions, attaching the original boundary bit to the stable ID matched the content rule's token cost exactly. On replacements, the content rule spent 60.8 more tokens per edit on average, with a paired interval of $[10.8,135.8]$.
+
+\topic{Interpretation.}
+A boundary that moves with unchanged material explains the recovery. A durable ID can provide that property too. All 3,600 policy updates in this check matched their own rebuilds, and 300 no-ops required no encoder calls.
+
+\subsection{The limits of local repair}
+A planner that stops scanning at a safe common group boundary matched complete regrouping in all 608,325 deletion-cap combinations. At 4,096 tokens it inspected 10.79 chunks per edit on average, a 65.6\% reduction in the packing loop. The GPU results used the original full planner. Regrouping accounted for only 0.55 of 43.58~ms per content update in this sample. A shorter scan therefore leaves most of the measured refresh time untouched.

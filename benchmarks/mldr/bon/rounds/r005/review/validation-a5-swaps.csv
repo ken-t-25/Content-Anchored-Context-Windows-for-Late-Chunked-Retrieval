@@ -1,0 +1,7 @@
+group,changed,won,lost,neither,new_vs_PTQ,new_when_gate_open,new_adjacent,new_from_opening,new_already_A6,lost_when_gate_open,lost_held_by_A6,sign_p
+all,7,4,1,2,2,2,0,2,0,1,1,0.375
+to_opening,2,2,0,0,0,0,0,0,0,0,0,0.5
+from_opening,3,2,1,0,2,2,0,2,0,1,1,1.0
+body_to_body,2,0,0,2,0,0,0,0,0,0,0,
+gold_body,4,2,0,2,2,2,0,2,0,0,0,0.5
+gold_opening,3,2,1,0,0,0,0,0,0,1,1,1.0

@@ -1,0 +1,57 @@
+encoder,profile,method,variant_id,development_ndcg10,development_input_tokens
+jina,overall,Independent,naive,0.25398909309115697,176878
+jina,overall,Independent + Prefix,naive_prefix,0.6269472452460717,294908
+jina,overall,Full Late,late,0.2658628211298592,175866
+jina,overall,Long Late,long_late-cap1024-overlap128,0.2735224388535936,191986
+jina,overall,Local Contextual,local_contextual-cap512,0.21342299190681616,471090
+jina,overall,Sticky ID Groups,sticky-cap1024,0.27818659453013034,176110
+jina,overall,Content-Anchored,content_anchored-cap512-k4-prefix1,0.5468023876869724,215895
+jina,cap512,Independent,naive,0.25398909309115697,176878
+jina,cap512,Independent + Prefix,naive_prefix,0.6269472452460717,294908
+jina,cap512,Full Late,late,0.2658628211298592,175866
+jina,cap512,Long Late,long_late-cap512-overlap64,0.2794020430294956,195904
+jina,cap512,Local Contextual,local_contextual-cap512,0.21342299190681616,471090
+jina,cap512,Sticky ID Groups,sticky-cap512,0.2725356805167943,176528
+jina,cap512,Content-Anchored,content_anchored-cap512-k4-prefix1,0.5468023876869724,215895
+jina,cap1024,Independent,naive,0.25398909309115697,176878
+jina,cap1024,Independent + Prefix,naive_prefix,0.6269472452460717,294908
+jina,cap1024,Full Late,late,0.2658628211298592,175866
+jina,cap1024,Long Late,long_late-cap1024-overlap128,0.2735224388535936,191986
+jina,cap1024,Local Contextual,local_contextual-cap1024,0.2137105680925559,508643
+jina,cap1024,Sticky ID Groups,sticky-cap1024,0.27818659453013034,176110
+jina,cap1024,Content-Anchored,content_anchored-cap1024-k4-prefix1,0.4807447103517266,208867
+jina,cap2048,Independent,naive,0.25398909309115697,176878
+jina,cap2048,Independent + Prefix,naive_prefix,0.6269472452460717,294908
+jina,cap2048,Full Late,late,0.2658628211298592,175866
+jina,cap2048,Long Late,long_late-cap2048-overlap256,0.2659734017643163,184896
+jina,cap2048,Local Contextual,local_contextual-cap2048,0.2137598913200259,515541
+jina,cap2048,Sticky ID Groups,sticky-cap2048,0.26536236689436976,175940
+jina,cap2048,Content-Anchored,content_anchored-cap2048-k4-prefix1,0.4646773383160034,207480
+colbert,overall,Independent,naive,0.3669560015431727,183337
+colbert,overall,Independent + Prefix,naive_prefix,0.6453161063489179,309263
+colbert,overall,Full Late,late,0.6927331465847609,184270
+colbert,overall,Long Late,long_late-cap2048-overlap256,0.6736063133273138,194590
+colbert,overall,Local Contextual,local_contextual-cap512,0.38149983147340966,488529
+colbert,overall,Sticky ID Groups,sticky-cap2048,0.6724110553071576,184308
+colbert,overall,Content-Anchored,content_anchored-cap1024-k8-prefix1,0.7365868422653955,208401
+colbert,cap512,Independent,naive,0.3669560015431727,183337
+colbert,cap512,Independent + Prefix,naive_prefix,0.6453161063489179,309263
+colbert,cap512,Full Late,late,0.6927331465847609,184270
+colbert,cap512,Long Late,long_late-cap512-overlap64,0.5260629648168622,205148
+colbert,cap512,Local Contextual,local_contextual-cap512,0.38149983147340966,488529
+colbert,cap512,Sticky ID Groups,sticky-cap512,0.5008435402194064,184614
+colbert,cap512,Content-Anchored,content_anchored-cap512-k8-prefix1,0.7138883675924544,219334
+colbert,cap1024,Independent,naive,0.3669560015431727,183337
+colbert,cap1024,Independent + Prefix,naive_prefix,0.6453161063489179,309263
+colbert,cap1024,Full Late,late,0.6927331465847609,184270
+colbert,cap1024,Long Late,long_late-cap1024-overlap128,0.620915353962994,201044
+colbert,cap1024,Local Contextual,local_contextual-cap1024,0.3822857905464665,530115
+colbert,cap1024,Sticky ID Groups,sticky-cap1024,0.6071120133185418,184396
+colbert,cap1024,Content-Anchored,content_anchored-cap1024-k8-prefix1,0.7365868422653955,208401
+colbert,cap2048,Independent,naive,0.3669560015431727,183337
+colbert,cap2048,Independent + Prefix,naive_prefix,0.6453161063489179,309263
+colbert,cap2048,Full Late,late,0.6927331465847609,184270
+colbert,cap2048,Long Late,long_late-cap2048-overlap256,0.6736063133273138,194590
+colbert,cap2048,Local Contextual,local_contextual-cap2048,0.3836953534008029,537426
+colbert,cap2048,Sticky ID Groups,sticky-cap2048,0.6724110553071576,184308
+colbert,cap2048,Content-Anchored,content_anchored-cap2048-k8-prefix1,0.7276789701497053,205444

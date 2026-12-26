@@ -1,0 +1,8 @@
+method,n,outside_full,filtered,paid_but_missed,full_bonus_rescues,excluded_rescues,missed_rescues
+M+B,4396,407,70,40,55,15,15
+R+B,4396,407,72,40,55,17,17
+C3+B,4396,407,76,40,55,17,17
+A2,4396,407,70,40,55,15,15
+A3,4396,407,70,69,55,15,41
+A4,4396,407,47,42,55,1,1
+A6,4396,407,70,40,55,15,15

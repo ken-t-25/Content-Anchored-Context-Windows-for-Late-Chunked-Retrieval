@@ -1,0 +1,332 @@
+{
+  "A3": {
+    "stage": "confirmation",
+    "n_queries": 1465,
+    "n_sources": 1465,
+    "split": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+    "submission": "a1238afe98fc3b1381e730239323e97e9c2c695aa9c4c595b05cb64fc0089190",
+    "metrics": {
+      "independent": {
+        "ndcg10": 0.7248278157936234,
+        "recall10": 0.8532423208191127,
+        "hit1": 0.5890784982935153,
+        "targets": 0.0,
+        "windows": 0.0,
+        "tokens": 0.0,
+        "active": 0.0,
+        "rescued": 0,
+        "lost": 0
+      },
+      "rrf3": {
+        "ndcg10": 0.7305481619251002,
+        "recall10": 0.8668941979522184,
+        "hit1": 0.5883959044368601,
+        "targets": 7.320136518771331,
+        "windows": 7.319453924914676,
+        "tokens": 3205.686689419795,
+        "active": 1.0,
+        "rescued": 33,
+        "lost": 13
+      },
+      "cos3": {
+        "ndcg10": 0.7412807496030663,
+        "recall10": 0.8723549488054607,
+        "hit1": 0.6020477815699659,
+        "targets": 13.447781569965871,
+        "windows": 13.447098976109215,
+        "tokens": 5902.180887372014,
+        "active": 1.0,
+        "rescued": 31,
+        "lost": 3
+      },
+      "cos10": {
+        "ndcg10": 0.7419349557234535,
+        "recall10": 0.8744027303754266,
+        "hit1": 0.6020477815699659,
+        "targets": 23.569283276450513,
+        "windows": 23.5679180887372,
+        "tokens": 10445.642320819112,
+        "active": 1.0,
+        "rescued": 36,
+        "lost": 5
+      },
+      "candidate": {
+        "ndcg10": 0.7469985654196123,
+        "recall10": 0.8771331058020477,
+        "hit1": 0.6068259385665529,
+        "targets": 13.987713310580205,
+        "windows": 13.987030716723549,
+        "tokens": 6206.1924914675765,
+        "active": 1.0,
+        "rescued": 43,
+        "lost": 8
+      }
+    },
+    "latency_ms": null,
+    "timing": "Offline replay. No GPU or end-to-end latency measurement.",
+    "paired_ndcg10": {
+      "independent": {
+        "delta": 0.022170749625988122,
+        "improved": 207,
+        "worsened": 88,
+        "ci95": [
+          0.015447794731444671,
+          0.02911709398639748
+        ]
+      },
+      "rrf3": {
+        "delta": 0.016450403494511018,
+        "improved": 196,
+        "worsened": 92,
+        "ci95": [
+          0.010494693854596867,
+          0.022489983935134468
+        ]
+      },
+      "cos3": {
+        "delta": 0.005717815816545625,
+        "improved": 97,
+        "worsened": 34,
+        "ci95": [
+          0.001917663240523517,
+          0.00963592311131145
+        ]
+      },
+      "cos10": {
+        "delta": 0.005063609696158119,
+        "improved": 96,
+        "worsened": 33,
+        "ci95": [
+          0.0013780614539439977,
+          0.008716043392386933
+        ]
+      }
+    },
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 0,
+      "unit": "source_doc_id"
+    },
+    "per_query_sha256": "b88a5b67505593c40f59c1bf1e9f2103a858de8e045266407c2d30a76c975531"
+  },
+  "A4": {
+    "stage": "confirmation",
+    "n_queries": 1465,
+    "n_sources": 1465,
+    "split": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+    "submission": "872839a48456bc0556db53dece07a83d910105a36b686e995bb7ce40c7ef3959",
+    "metrics": {
+      "independent": {
+        "ndcg10": 0.7248278157936234,
+        "recall10": 0.8532423208191127,
+        "hit1": 0.5890784982935153,
+        "targets": 0.0,
+        "windows": 0.0,
+        "tokens": 0.0,
+        "active": 0.0,
+        "rescued": 0,
+        "lost": 0
+      },
+      "rrf3": {
+        "ndcg10": 0.7305481619251002,
+        "recall10": 0.8668941979522184,
+        "hit1": 0.5883959044368601,
+        "targets": 7.320136518771331,
+        "windows": 7.319453924914676,
+        "tokens": 3205.686689419795,
+        "active": 1.0,
+        "rescued": 33,
+        "lost": 13
+      },
+      "cos3": {
+        "ndcg10": 0.7412807496030663,
+        "recall10": 0.8723549488054607,
+        "hit1": 0.6020477815699659,
+        "targets": 13.447781569965871,
+        "windows": 13.447098976109215,
+        "tokens": 5902.180887372014,
+        "active": 1.0,
+        "rescued": 31,
+        "lost": 3
+      },
+      "cos10": {
+        "ndcg10": 0.7419349557234535,
+        "recall10": 0.8744027303754266,
+        "hit1": 0.6020477815699659,
+        "targets": 23.569283276450513,
+        "windows": 23.5679180887372,
+        "tokens": 10445.642320819112,
+        "active": 1.0,
+        "rescued": 36,
+        "lost": 5
+      },
+      "candidate": {
+        "ndcg10": 0.7472288859994655,
+        "recall10": 0.879863481228669,
+        "hit1": 0.6040955631399317,
+        "targets": 13.987713310580205,
+        "windows": 13.987030716723549,
+        "tokens": 6206.1924914675765,
+        "active": 1.0,
+        "rescued": 47,
+        "lost": 8
+      }
+    },
+    "latency_ms": null,
+    "timing": "Offline replay. No GPU or end-to-end latency measurement.",
+    "paired_ndcg10": {
+      "independent": {
+        "delta": 0.022401070205841707,
+        "improved": 216,
+        "worsened": 108,
+        "ci95": [
+          0.01500748300126351,
+          0.0301005439059499
+        ]
+      },
+      "rrf3": {
+        "delta": 0.016680724074364606,
+        "improved": 218,
+        "worsened": 103,
+        "ci95": [
+          0.010160032916666752,
+          0.02323001332569656
+        ]
+      },
+      "cos3": {
+        "delta": 0.005948136396399212,
+        "improved": 138,
+        "worsened": 72,
+        "ci95": [
+          0.0011702555255929234,
+          0.010674245942656212
+        ]
+      },
+      "cos10": {
+        "delta": 0.005293930276011703,
+        "improved": 137,
+        "worsened": 73,
+        "ci95": [
+          0.0005774858854792908,
+          0.009900751213698784
+        ]
+      }
+    },
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 0,
+      "unit": "source_doc_id"
+    },
+    "per_query_sha256": "bcbe15131692e2182f06c74b7dddcea0a370627803d3d2073c6182bd64692769"
+  },
+  "A6": {
+    "stage": "confirmation",
+    "n_queries": 1465,
+    "n_sources": 1465,
+    "split": "a1a9e8ef81eceeeb4448c82a52c2d56dced11684571db87dbeeeb5aeee9047ef",
+    "submission": "db6ffd18799ed753818f918f7b75ab63e65cae43d774089c55cf90a53f64573f",
+    "metrics": {
+      "independent": {
+        "ndcg10": 0.7248278157936234,
+        "recall10": 0.8532423208191127,
+        "hit1": 0.5890784982935153,
+        "targets": 0.0,
+        "windows": 0.0,
+        "tokens": 0.0,
+        "active": 0.0,
+        "rescued": 0,
+        "lost": 0
+      },
+      "rrf3": {
+        "ndcg10": 0.7305481619251002,
+        "recall10": 0.8668941979522184,
+        "hit1": 0.5883959044368601,
+        "targets": 7.320136518771331,
+        "windows": 7.319453924914676,
+        "tokens": 3205.686689419795,
+        "active": 1.0,
+        "rescued": 33,
+        "lost": 13
+      },
+      "cos3": {
+        "ndcg10": 0.7412807496030663,
+        "recall10": 0.8723549488054607,
+        "hit1": 0.6020477815699659,
+        "targets": 13.447781569965871,
+        "windows": 13.447098976109215,
+        "tokens": 5902.180887372014,
+        "active": 1.0,
+        "rescued": 31,
+        "lost": 3
+      },
+      "cos10": {
+        "ndcg10": 0.7419349557234535,
+        "recall10": 0.8744027303754266,
+        "hit1": 0.6020477815699659,
+        "targets": 23.569283276450513,
+        "windows": 23.5679180887372,
+        "tokens": 10445.642320819112,
+        "active": 1.0,
+        "rescued": 36,
+        "lost": 5
+      },
+      "candidate": {
+        "ndcg10": 0.7441163819328498,
+        "recall10": 0.875085324232082,
+        "hit1": 0.6061433447098976,
+        "targets": 8.191808873720136,
+        "windows": 8.19112627986348,
+        "tokens": 3641.659385665529,
+        "active": 0.5856655290102389,
+        "rescued": 39,
+        "lost": 7
+      }
+    },
+    "latency_ms": null,
+    "timing": "Offline replay. No GPU or end-to-end latency measurement.",
+    "paired_ndcg10": {
+      "independent": {
+        "delta": 0.019288566139225548,
+        "improved": 191,
+        "worsened": 79,
+        "ci95": [
+          0.013043148382963006,
+          0.02579430449089813
+        ]
+      },
+      "rrf3": {
+        "delta": 0.013568220007748438,
+        "improved": 182,
+        "worsened": 97,
+        "ci95": [
+          0.007674220688276471,
+          0.01945372451680513
+        ]
+      },
+      "cos3": {
+        "delta": 0.0028356323297830423,
+        "improved": 93,
+        "worsened": 54,
+        "ci95": [
+          -0.0010546426331436785,
+          0.006760767517104449
+        ]
+      },
+      "cos10": {
+        "delta": 0.0021814262093955354,
+        "improved": 94,
+        "worsened": 55,
+        "ci95": [
+          -0.0015676625425376995,
+          0.005901227335104011
+        ]
+      }
+    },
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 0,
+      "unit": "source_doc_id"
+    },
+    "per_query_sha256": "cbe195da6ceb2941c195f5968dfc82593a4253872cfb28a06bb0f3983d215817"
+  }
+}

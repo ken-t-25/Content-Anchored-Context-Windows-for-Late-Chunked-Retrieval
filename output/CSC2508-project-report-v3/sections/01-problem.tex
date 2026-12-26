@@ -1,0 +1,28 @@
+\begin{center}
+{\fontsize{18}{21}\selectfont\bfseries\color{ink} Content-Anchored Context Windows\\[1pt] for Late-Chunked Retrieval\par}
+\vspace{2pt}
+\ifdefined\CourseSubmission
+\input{sections/authors.local.tex}
+\else
+{\normalsize Tianlei Pang\qquad Kent Chen\par}
+\fi
+\end{center}
+\vspace{-4pt}
+\topic{Abstract}
+How much of a retrieval index must change after a paragraph edit? We keep retrieval chunks fixed and let their text determine where contextual encoding restarts. On 900 MLDR edits, content anchors refreshed 49.3\% fewer tokens than tuned Long Late, reducing mean warm refresh time from 74.82 to 30.66~ms. Against a control with identical initial groups, the saving was 20.6\%, concentrated in insertions and removals. The original Jina quality difference was $+0.00190$ in \nd{} with a 95\% interval of $[-0.02333,+0.02807]$. Its lower bound missed the $-0.02$ retention criterion. In a follow-up with ModernColBERT and InSeNT, we gave isolated chunks neighbouring context and reranked passages within each document. With the same reranker on both indexes, anchors scored 0.00587 higher on MLDR and 0.01291 lower on COVID-QA. Both intervals included zero. On the repaired index the reranker added about half a millisecond per query. The revised index saved 47.9\% and 62.1\% of refresh tokens, respectively.
+
+\section{The maintenance problem}
+In a document index, a paragraph can keep its words and its identifier while its vector becomes stale. A joint encoder may have read a neighbouring paragraph that has since changed. An insertion can also shift the boundaries of later encoder inputs. We study these two sources of work separately, holding the units returned to the user fixed.
+
+\plot{insertion}
+\capfig{An observed insertion in MLDR training document 4350. Lines below the chunks mark encoder groups. The anchor after chunk 2 moves with its text, preserving ten downstream vectors. Keeping the cuts at their old positions requires rewriting all 14 vectors.}
+
+The insertion changes the first group's length from three to four chunks. A boundary that follows chunk 2 leaves the next group starting at chunk 3. A boundary after the third position now falls just before chunk 2. That single difference changes which neighbours the later chunks see.
+
+\topic{RQ1.}
+With the same encoder and retrieval chunks, how do document-wide, positional and local context compare in retrieval quality and exact refresh cost?
+
+\topic{RQ2.}
+Can content anchors reduce this cost while retaining quality relative to tuned Long Late? How do they compare with prefix enrichment and with a stored group map?
+
+We first isolate the effect of a moving boundary on exact cache reuse. We then ask how much ranking quality we can recover at indexing time and at query time, measuring the cost of each change separately.

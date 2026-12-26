@@ -1,0 +1,48 @@
+% CSC2508 course version. Use the standard ACM double-column proceedings layout.
+% nonacm suppresses conference publication metadata for a university report.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{tabularx}
+\settopmatter{printfolios=true}
+\newcommand{\ca}{Content-Anchored}
+\newcommand{\nd}{nDCG@10}
+\newcommand{\rec}{Recall@10}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\topic}[1]{\par\noindent\textbf{#1}\enspace}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Expand included rows between booktabs rules.
+\makeatletter
+\let\rowinput\@@input
+\makeatother
+
+\begin{document}
+\title[Content-Anchored Context Windows]{Content-Anchored Context Windows for Late-Chunked Retrieval}
+\subtitle{CSC2508 Advanced Data Systems, Fall 2026}
+\author{Tianlei Pang}
+\affiliation{\institution{University of Toronto}\city{Toronto}\state{Ontario}\country{Canada}}
+\author{Kent Chen}
+\affiliation{\institution{University of Toronto}\city{Toronto}\state{Ontario}\country{Canada}}
+\renewcommand{\shortauthors}{Pang and Chen}
+
+\begin{abstract}
+Editing one paragraph can invalidate embeddings of other passages that shared its context. We keep retrieval chunks fixed and use content hashes to decide where joint encoding restarts. On 900 MLDR edits, anchors saved 49.3\% of refresh tokens over tuned Long Late Chunking and reduced mean warm latency from 74.82 to 30.66\,ms. Against identical initial groups with fixed cut positions, the saving was 20.6\%, driven by insertions and removals. With Jina, the MLDR \nd{} gap was $+0.00190$ $[-0.02333,+0.02807]$, missing our $-0.02$ retention threshold. On Football, most passages omit the player's name. Giving both policies the same lead left anchors ahead by 0.0577 with Jina and behind by 0.0083 with ModernColBERT trained using InSeNT. With this second encoder, repairing isolated chunks and reranking within sources preserved substantial update savings on MLDR and COVID-QA. The evidence for cheaper updates is more consistent than the evidence for a ranking advantage.
+\end{abstract}
+
+\ccsdesc[500]{Information systems~Retrieval models and ranking}
+\ccsdesc[300]{Information systems~Indexing methods}
+\keywords{late chunking, incremental index maintenance, dense retrieval, context windows, multi-vector retrieval}
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-method}
+\input{sections/03-design}
+\input{sections/04-primary}
+\input{sections/05-transfer}
+\input{sections/06-boundaries}
+\input{sections/07-diagnostics}
+\input{sections/08-repair}
+\input{sections/09-followup}
+\input{sections/10-discussion}
+\input{sections/11-scope}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

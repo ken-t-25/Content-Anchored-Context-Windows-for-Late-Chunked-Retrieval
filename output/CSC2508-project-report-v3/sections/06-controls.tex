@@ -1,0 +1,32 @@
+\section{How much does the anchor itself save?}
+
+At a 4,096-token cap, the mean input was 793 tokens for \ca{} and 2,223 for Long Late. Weighting by owned target tokens gave 1,360 and 2,776. The primary comparison combines shorter inputs, overlap and boundary stability.
+
+\subsection{Holding the initial groups fixed}
+The replay control keeps each initial anchor at its original ordinal position. \ca{} recomputes marks from the current text. Both began with identical groups (296), vectors and rankings. We reapplied the same 900 edits under identical capacity and cache rules.
+
+\plot{work}
+\capfig{Refreshed tokens per edit. Dots show anchor minus replay with paired 95\% intervals. Each operation contributed 300 edits.}
+
+Across insertions and removals, \ca{} rewrote none of the 2,138 original chunk occurrences beyond a surviving downstream cut. Replay rewrote 2,116. For 227 of 300 replacements the mark stayed unchanged and costs tied. Losing a mark in 46 cases cost an extra 720 tokens on average. The other 27 gained a mark. With equally frequent insertions and removals, the token advantage vanishes near 82\% replacements in this workload.
+
+\subsection{Matching context more closely}
+We calibrated two Long Late windows on development data to match mean or target-weighted context. Their lengths drifted on evaluation. Only replay matches the entire initial partition.
+
+\tabtitle{Initial context lengths and per-edit savings of \ca{} against each control.}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Mean input & Weighted & Tokens/edit & Saved\\
+\midrule
+Content-Anchored & 793 & 1,360 & 1,185.8 & \textemdash\\
+Position replay & 793 & 1,360 & 1,493.5 & 20.6\%\\
+Random positions, 3 seeds & 807 & 1,354 & 1,473.0 & 19.5\%\\
+Fixed groups of 7 & 899 & 1,045 & 1,327.8 & 10.7\%\\
+Long Late 1,024/128 & 868 & 974 & 1,482.1 & 20.0\%\\
+Long Late 1,728/216 & 1,330 & 1,532 & 1,786.4 & 33.6\%\\
+\bottomrule
+\end{tabular*}\par}
+In this separate run, \ca{} averaged 31.58~ms versus replay's 43.66~ms. Against Long Late 1,024/128 the difference was $-3.87$~ms $[-7.55,+0.13]$. With similar mean input lengths the token saving persisted, but the latency interval included zero.
+
+The 20.6\% replay saving and the 49.3\% Long Late saving use different denominators. Subtracting them would not measure the contribution of shorter groups.

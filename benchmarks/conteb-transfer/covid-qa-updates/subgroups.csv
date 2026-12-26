@@ -1,0 +1,34 @@
+cap,subgroup,sources,edits,anchored_tokens_per_edit,long_late_tokens_per_edit,token_saving_percent
+cap4096,all,107,963,1450.22,3724.86,61.07
+cap4096,position=early,107,321,1413.64,4408.36,67.93
+cap4096,position=middle,107,321,1975.23,4420.35,55.32
+cap4096,position=late,107,321,961.79,2345.85,59.0
+cap4096,edit=replace,107,321,1456.45,3181.71,54.22
+cap4096,edit=insert,107,321,1521.05,4081.43,62.73
+cap4096,edit=delete,107,321,1373.15,3911.43,64.89
+cap4096,source has an original anchor (k=8),100,900,1418.08,3846.14,63.13
+cap4096,source has no original anchor,7,63,1909.37,1992.25,4.16
+cap4096,source over 4096 wrapped tokens,64,576,1555.36,4507.52,65.49
+cap4096,source within 4096,43,387,1293.73,2559.95,49.46
+cap2048,all,107,963,1198.6,2785.21,56.97
+cap2048,position=early,107,321,1341.27,4000.96,66.48
+cap2048,position=middle,107,321,1536.3,3080.63,50.13
+cap2048,position=late,107,321,718.24,1274.05,43.63
+cap2048,edit=replace,107,321,1178.09,1792.6,34.28
+cap2048,edit=insert,107,321,1282.83,3363.75,61.86
+cap2048,edit=delete,107,321,1134.88,3199.29,64.53
+cap2048,source has an original anchor (k=8),100,900,1193.16,2868.19,58.4
+cap2048,source has no original anchor,7,63,1276.38,1599.87,20.22
+cap2048,source over 2048 wrapped tokens,89,801,1258.01,3064.85,58.95
+cap2048,source within 2048,18,162,904.88,1402.55,35.48
+cap1024,all,107,963,891.97,2272.81,60.75
+cap1024,position=early,107,321,1115.44,3763.68,70.36
+cap1024,position=middle,107,321,1134.4,2419.15,53.11
+cap1024,position=late,107,321,426.06,635.61,32.97
+cap1024,edit=replace,107,321,785.15,931.26,15.69
+cap1024,edit=insert,107,321,1019.44,3028.92,66.34
+cap1024,edit=delete,107,321,871.31,2858.26,69.52
+cap1024,source has an original anchor (k=8),100,900,891.69,2342.45,61.93
+cap1024,source has no original anchor,7,63,895.9,1278.03,29.9
+cap1024,source over 1024 wrapped tokens,105,945,895.46,2300.5,61.08
+cap1024,source within 1024,2,18,708.44,819.22,13.52
